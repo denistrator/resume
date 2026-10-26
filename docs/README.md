@@ -10,6 +10,8 @@ It describes the checked-in implementation, including customizations to TARS 1.1
 | [Localization](i18n-pattern.md) | Translation data, Handlebars rendering and runtime switching |
 | [Operations and limitations](operations.md) | Deployment, repository checks and known maintenance risks |
 | [Agent instructions](../AGENTS.md) | Concise rules for automated contributors |
+| [Apple HIG audit](reviews/2026-10-26-apple-hig-audit.md) | Rendered-build findings, evidence and review limits |
+| [Apple HIG fix plan](superpowers/plans/2026-10-26-apple-hig-remediation.md) | Prioritized implementation tasks and acceptance checks |
 
 `en/` and `ru/` contain bundled upstream TARS reference documentation. Use them for builder
 concepts, then check current task/configuration files for project behavior.
