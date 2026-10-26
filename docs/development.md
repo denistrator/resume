@@ -139,7 +139,7 @@ Do not describe linting as an enforced build gate.
 | BrowserSync never starts | Use `--lr`; check port override and port 3004 availability |
 | Translation JSON changes but initial English HTML stays old in watch mode | Handlebars helper caches JSON; restart the dev process or use a fresh one-shot build |
 | `[missing: ...]` / `[missing lang: ...]` in HTML | Data root/schema, key casing and translation-task ordering |
-| Page remains hidden | `data-lang-ready`, localStorage availability, pre-init errors and language-switcher execution |
+| Page remains hidden | Check the `.js` visibility rule and five-second inline fallback in language-pre-init; storage errors should reveal immediately, while pending ru/uk startup reveals after the timer |
 | Translation differs after switching | Runtime escapes HTML except `<br>`; initial `SafeString`/triple-brace rendering differs |
 | Public-repository check reports old content | It reads indexed blobs, not unstaged edits; inspect staging intentionally |
 | Successful command but missing output | Look for swallowed task errors and inspect artifacts directly |

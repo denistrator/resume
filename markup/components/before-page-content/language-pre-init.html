@@ -1,18 +1,28 @@
-<style>:root:not([data-lang-ready]){visibility:hidden}</style>
+<style>:root:not([data-lang-ready]):is(.js) {
+    visibility: hidden
+}</style>
 <script>
     /**
-     * Language pre-initialization script.
-     * Sets data-lang-ready attribute when no translation needed (English default),
-     * or stores pending language in data-pending-lang attribute for language-switcher.js to process.
-     * Contract: language-switcher.js reads data-pending-lang on init.
+     * Pass a saved language to language-switcher.js without flashing English first.
+     * Reveal immediately on preference errors, or after five seconds if startup stalls.
      */
-    (function() {
-        const KEY = 'preferred-lang';
-        const saved = localStorage.getItem(KEY);
-        if (!saved || saved === 'en') {
-            document.documentElement.setAttribute('data-lang-ready', '');
-        } else {
-            document.documentElement.setAttribute('data-pending-lang', saved);
+    (function () {
+        const html = document.documentElement;
+        const fallback = () => html.setAttribute('data-lang-ready', '');
+
+        try {
+            const saved = localStorage.getItem('preferred-lang');
+
+            if (['ru', 'uk'].includes(saved)) {
+                html.setAttribute('data-pending-lang', saved);
+                setTimeout(() => {
+                    fallback();
+                }, 5000);
+            } else {
+                fallback();
+            }
+        } catch (error) {
+            fallback();
         }
     })();
 </script>

@@ -36,6 +36,21 @@ Severity: P1 = substantial access/content failure; P2 = usability or accessibili
 P3 = optional polish. Evidence: **confirmed** includes rendered or deterministic source evidence;
 **recommendation** is a design judgment; **validation gap** needs a specific additional test.
 
+## Resolution log
+
+2026-10-26 — **HIG-01 resolved using the user-approved approach on master.** The original
+findings below remain as the review baseline. The visibility rule now applies only to `.js`
+roots; pre-init catches storage errors and immediately sets `data-lang-ready`. Valid saved
+Russian/Ukrainian preferences start an independent five-second inline reveal timer, protecting
+against stalled translations and missing bundles while preserving the initial anti-flash behavior.
+Late translations can still apply; runtime storage guards and request cancellation were not
+part of this agreed change. Tasks 2–7 remain open.
+
+Evidence: production build passed; six preference/error/watchdog probes passed. HTTP browser
+checks confirmed no-JavaScript visibility, immediate reveal on throwing storage, normal en/ru
+startup and readable English after six seconds with a translation response deliberately delayed
+45 seconds. User source changes were retained. Browser scheduling can delay timers in inactive tabs.
+
 ## Findings
 
 ### HIG-01 — P1 — Page visibility depends on successful JavaScript initialization

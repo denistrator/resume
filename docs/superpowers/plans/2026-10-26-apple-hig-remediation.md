@@ -25,7 +25,7 @@ Phosphor SVGs and TARS SVG symbols.
   do not introduce a framework merely for this plan. Add focused automated regression coverage
   only if a specific state failure warrants it and the project adopts a test runner separately.
 - Treat 44×44 CSS pixels as the chosen touch target, not a blanket claim about WCAG AA or native points.
-- This plan is proposed work. No implementation task below has been performed by the audit.
+- Task 1 is complete on master using the user-approved inline reveal fallback. Tasks 2–7 remain open.
 
 ## Execution order and coverage
 
@@ -67,46 +67,34 @@ is always `light` or `dark`. This preserves old saved values while restoring sys
 The language select uses `.language-select`, values `en`, `ru`, `uk`, and a visible localized label.
 Both selects are ordinary native controls, not custom menus.
 
-### Task 1: Make initial rendering resilient
+### Task 1: Make initial rendering resilient — complete
 
-**Files:**
-- Modify: `markup/components/before-page-content/language-pre-init.html`
-- Modify: `markup/components/header/language-switcher.js`
-- Modify: `markup/components/before-page-content/theme-switcher.html`
-- Modify: `docs/development.md`, `docs/i18n-pattern.md`
+**Agreed scope:** preserve the user's `.js`-qualified visibility rule and hide content briefly
+for saved non-English preferences. Reveal on pre-init errors or after five seconds of stalled
+startup. This replaces the draft's broader always-visible/AbortController implementation.
 
-**Consumes:** existing preference keys and static English HTML.
-**Produces:** readable HTML independent of storage, script availability or translation latency.
+**Files:** `markup/components/before-page-content/language-pre-init.html`,
+`docs/i18n-pattern.md`, `docs/operations.md`, `docs/development.md`, this plan and the audit log.
 
-- [ ] Reproduce HIG-01 with three conditions: script disabled, throwing storage, and saved `ru`
-  with a translation fetch that remains pending. Record which condition hides the page.
-- [ ] Remove the unconditional root visibility rule. Keep `data-lang-ready` as an optional
-  initialization marker; do not use it as a condition for reading the resume.
-- [ ] Guard every localStorage read/write/remove in the three affected runtime files. Preference
-  failure must not prevent applying a language/theme for the current page session.
-- [ ] Give translation requests a 5-second AbortController deadline, check `response.ok`, clear
-  the timer in `finally`, and keep only one in-flight request. Validate that `en`, `ru`, `uk`
-  are objects before treating a response as usable. Missing requested locale means English fallback.
-- [ ] Complete initial readiness in `finally`; do not overwrite a saved non-English preference
-  when a transient network error forces English for this page view.
-- [ ] Preserve the existing supported runtime text/line-break handling. Do not add a second copy
-  of the entire translation dataset to the HTML to hide latency.
-- [ ] Run `DISABLE_NOTIFIER=1 tars build --min`. Inspect HTML and run the three failure conditions
-  again over HTTP. Expected: readable English immediately; no uncaught storage exception;
-  startup completes after the request deadline. Rejected/invalid JSON must have the same fallback.
-- [ ] Commit this deliverable separately: `fix: keep resume readable when preferences or translations fail`.
+- [x] Preserve `:root:not([data-lang-ready]):is(.js){visibility:hidden}` so no-JavaScript loads
+  remain visible.
+- [x] Catch pre-init storage exceptions and immediately set `data-lang-ready`.
+- [x] Treat English, missing and unsupported saved values as immediately ready.
+- [x] Use `['ru', 'uk'].includes(saved)` for supported translated preferences and retain
+  `data-pending-lang` for the runtime switcher.
+- [x] Start an independent five-second inline timer that sets `data-lang-ready`. It must run
+  even if the bundle is missing or the translation request never settles.
+- [x] Preserve normal successful translation rendering without a flash of English before the
+  fallback deadline. Allow late responses to apply; the reveal timer does not cancel fetch.
+- [x] Run the production build and six targeted preference/error/timer checks. Verify in the
+  generated HTTP page that storage errors reveal immediately and a stalled request reveals
+  English after the fallback. No-JavaScript and normal en/ru loads remain correct.
+- [x] Commit the visibility fallback and documentation separately before starting Task 2.
 
-Use this storage pattern at each small inline entry point instead of creating a dependency on
-an asynchronously loaded global:
-
-```js
-let saved = null;
-try {
-    saved = localStorage.getItem('preferred-lang');
-} catch (error) {
-    // Preferences are optional; the English resume remains readable.
-}
-```
+**Remaining boundaries:** runtime storage operations are not globally guarded; requests are
+not aborted, schema-validated or deduplicated by this change. Those draft mechanisms are not
+required for the agreed HIG-01 visibility fix. A background/tab timer can be throttled by the
+browser; five seconds is the requested foreground fallback, not a hard real-time guarantee.
 
 ### Task 2: Make header actions reachable and understandable
 

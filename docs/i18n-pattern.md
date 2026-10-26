@@ -88,10 +88,12 @@ If array structure changes, keep nested/parent indices aligned with the generate
 
 ## Browser initialization and switching
 
-1. `before-page-content/language-pre-init.html` inserts a rule hiding the root until
-   `data-lang-ready` is set. It reads localStorage key `preferred-lang`.
-2. With no saved preference or with English, it immediately marks the page ready.
-   Otherwise it stores the value in `data-pending-lang`.
+1. `before-page-content/language-pre-init.html` hides the root only when it has the `js` class
+   and lacks `data-lang-ready`. JavaScript-disabled pages remain visible.
+2. It reads localStorage key `preferred-lang` inside try/catch. Missing, English or unsupported
+   values, and storage errors, immediately set `data-lang-ready`. Saved `ru`/`uk` values are
+   passed through `data-pending-lang`, with a five-second inline timer that sets readiness if
+   startup stalls. This fallback also works when the main bundle fails to load.
 3. `header/language-switcher.js` initializes from that pending value or localStorage.
    Valid saved non-English values trigger a fetch of relative `translations.json`.
 4. The script sanitizes and caches the response for the page session, applies a supported
@@ -119,6 +121,8 @@ including reloads with saved preferences, metadata/ARIA attributes and PDF links
 The helper caches JSON once per Node process. Watchers regenerate JSON and recompile templates,
 but do not invalidate that cache, so initial helper-rendered strings can stay stale until restart.
 Runtime switching uses the newly generated file after a page reload.
-The pre-init localStorage access is unguarded, and without JavaScript the visibility rule stays
-active. A missing `.lang-toggle` also causes the runtime script to return before revealing a
-pending-language page. These are existing limitations; see [operations](operations.md).
+The inline fallback bounds hidden content to five seconds for saved non-English preferences,
+even if the bundle, control or translation request fails. It does not abort requests: a late
+response can still apply the saved language. Runtime storage operations remain unguarded and
+can interrupt language/theme controls, although the inline timer prevents an indefinitely hidden
+page. See [operations](operations.md).
