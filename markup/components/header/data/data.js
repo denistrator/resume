@@ -83,15 +83,40 @@ const data = {
             ru: 'Загрузить PDF версию этого резюме',
             uk: 'Завантажити PDF версію цього резюме'
         },
-        themeAria: {
-            en: 'Toggle reading mode (light or dark)',
-            ru: 'Переключить режим чтения (светлый или тёмный)',
-            uk: 'Перемкнути режим читання (світлий або темний)'
+        appearanceLabel: {
+            en: 'Appearance',
+            ru: 'Оформление',
+            uk: 'Оформлення'
         },
-        themeLabel: {
-            en: 'Toggle reading mode (light or dark)',
-            ru: 'Переключить режим чтения (светлый или тёмный)',
-            uk: 'Перемкнути режим читання (світлий або темний)'
+        appearanceSystem: {
+            en: 'System',
+            ru: 'Системное',
+            uk: 'Системне'
+        },
+        appearanceLight: {
+            en: 'Light',
+            ru: 'Светлое',
+            uk: 'Світле'
+        },
+        appearanceDark: {
+            en: 'Dark',
+            ru: 'Тёмное',
+            uk: 'Темне'
+        },
+        appearanceNextLight: {
+            en: 'Switch to Light.',
+            ru: 'Переключить на светлое.',
+            uk: 'Перемкнути на світле.'
+        },
+        appearanceNextDark: {
+            en: 'Switch to Dark.',
+            ru: 'Переключить на тёмное.',
+            uk: 'Перемкнути на темне.'
+        },
+        appearanceNextSystem: {
+            en: 'Switch to System.',
+            ru: 'Переключить на системное.',
+            uk: 'Перемкнути на системне.'
         },
         langAria: {
             en: 'Switch language',

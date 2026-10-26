@@ -127,7 +127,7 @@ $links-size: 40px !default;
         background: transparent;
         border: none;
         padding: 0;
-        transition: color .25s linear;
+        transition: color var(--transition-theme);
 
         &:focus-visible {
             outline-offset: -2px;
@@ -204,20 +204,8 @@ $links-size: 40px !default;
     }
 }
 
-.reading-mode-toggle {
-    .icon-moon {
-        display: none;
-    }
-
-    [data-theme="dark"] & {
-        .icon-sun {
-            display: none;
-        }
-
-        .icon-moon {
-            display: table-cell;
-        }
-    }
+.appearance-text {
+    @include visually-hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

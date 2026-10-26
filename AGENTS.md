@@ -97,6 +97,24 @@ Keep these contracts synchronized across inline scripts, component JS and styles
 | `theme` localStorage / `data-theme` | persisted light/dark preference and CSS theme selector |
 | `Resume-en.pdf`, `Resume-ru.pdf`, `Resume-uk.pdf` suffixes | runtime PDF link rewriting |
 
+## Accessibility and contrast
+
+Always target **WCAG 2.2 AAA contrast**, in both themes and every settled authored interaction state.
+Per the user’s decision, intermediate frames during theme color transitions are excluded.
+Normal text needs >=7:1; large text needs >=4.5:1. Prefer >=7:1 for all text. AAA focus appearance
+also requires an indicator area at least a 2px perimeter and >=3:1 focused/unfocused change;
+the project targets >=7:1 focus-color contrast. Measure outline area and clipping rather
+than assuming a 2px inset ring passes. Meaningful non-text
+cues still require >=3:1; do not invent a separate AAA 7:1 icon requirement.
+Check alpha, inherited opacity, hover/selected/feedback/print surfaces, and focus clipping.
+Run `npm run check:contrast` plus the production build after contrast-related changes.
+Read [docs/accessibility.md](docs/accessibility.md) for thresholds, coverage and verification limits.
+
+The pre-render `before-page-content/theme-switcher.html` applies the stored/system theme.
+Runtime logic lives in `header/reading-mode-toggle.js` and owns the native
+`[data-appearance-toggle]` (system/light/dark), optional storage, system changes, color-scheme,
+theme-color metadata and temporary print appearance. Keep that state synchronized.
+
 ## Builder and style conventions
 
 `gulpfile.js` initializes the global `tars` through `tars/tars.js`, then registers system and

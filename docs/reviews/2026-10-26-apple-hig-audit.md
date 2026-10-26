@@ -51,6 +51,25 @@ checks confirmed no-JavaScript visibility, immediate reveal on throwing storage,
 startup and readable English after six seconds with a translation response deliberately delayed
 45 seconds. User source changes were retained. Browser scheduling can delay timers in inactive tabs.
 
+2026-10-26 — **Task 3 complete for the user-agreed scope.** All future contrast work
+must use the [AAA policy](../accessibility.md). Settled palette checks (29) and current
+pre-render/runtime checks (8) pass. The icon-only System/Light/Dark button uses
+`header/reading-mode-toggle.js`; pre-render resolution stays in `theme-switcher.html`.
+All nine locale/preference combinations fit at 320px; explicit preference persists after reload.
+A settled browser sample of 130 visible text-bearing elements per theme has minima about
+7.54:1 light / 8.12:1 dark, with no ratios below 7:1 in that sample.
+
+The current user-edited stylesheet has a green copy checkmark at about 2.15:1 in light mode
+and a 40×40px header button with a 2px inset focus ring (at most 304px² vs the 320px² reference).
+Intermediate 13px text during a retained color transition sampled about 4.24:1 against the
+dark page surface. The remaining HIG-03 feedback/focus work is tracked under Task 1; HIG-11 runtime behavior passes the checked
+cases. Safari chrome, actual print and assistive-technology verification remain open.
+After reviewing these results, the user moved the copy-checkmark and header-focus issues to
+Task 1 follow-ups and explicitly excluded transition frames from contrast requirements.
+Task 3 is accepted as complete; Task 2 remains stashed. Details and coverage limits are in
+the [latest recheck](../accessibility.md#latest-recheck-2026-10-26).
+The original findings below remain historical baseline evidence.
+
 ## Findings
 
 ### HIG-01 — P1 — Page visibility depends on successful JavaScript initialization
@@ -91,8 +110,8 @@ replace hover-only expansion with a stable layout. Preserve the mailto action.
 The dark-theme pair is approximately 10.48:1. The light focus indicator needs a darker token
 or a two-color treatment that stays distinct on its adjacent backgrounds.
 
-**Fix:** target at least 3:1 for authored focus cues and test every keyboard-focusable control.
-Do not infer that all text fails contrast: muted light text is about 4.63:1 on the base background.
+**Updated target:** WCAG AAA contrast and focus appearance, as defined in the project policy.
+The baseline muted light text was about 4.63:1, which does not meet the required 7:1 for normal text.
 **Basis:** [Apple accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility),
 [W3C non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).
 
@@ -264,8 +283,8 @@ to preserving readable content across output contexts; print pagination is a web
 - Skip link and visible-focus styles exist; they need contrast/locale improvements, not replacement.
 - All profile links have descriptive accessible names and safe new-tab attributes.
 - The Phosphor/local-symbol split works without shipping a browser icon library.
-- Both palettes have good base text contrast; muted base text is approximately 4.63:1 light,
-  7.27:1 dark. The 2.32:1 light border is not automatically a failure when the icon identifies a control.
+- Baseline primary text contrast was strong, but muted text was approximately 4.63:1 light,
+  7.27:1 dark; the light value required improvement for the now-mandatory AAA target. The 2.32:1 light border is not automatically a failure when the icon identifies a control.
 - No viewport setting disables zoom. Header and tooltip include reduced-motion rules; remaining
   short fades were not treated as a proven motion defect.
 - Language switching updates page title, root language and PDF suffix; TOEFL opens and closes

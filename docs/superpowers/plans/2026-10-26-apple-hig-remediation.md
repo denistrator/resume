@@ -19,13 +19,22 @@ Phosphor SVGs and TARS SVG symbols.
 - Preserve `preferred-lang`, `data-theme` and `theme` preference compatibility.
 - Keep `PhosphorIcon` for package icons and `Icon` for local symbols, including Djinni.
 - Keep the warm palette and system font stack; do not add a frontend framework or icon runtime.
+- Always target WCAG 2.2 AAA contrast: >=7:1 normal text, >=4.5:1 large text, and AAA focus
+  appearance (>=2px-perimeter area and >=3:1 focused/unfocused change). Prefer >=7:1 all text
+  and focus color. Meaningful non-text cues require >=3:1. Include alpha and settled authored states; intermediate theme-transition frames are excluded
+  by the user’s decision. Preserve the requested color transitions.
+- Run `npm run check:contrast` after color, opacity, state or surface changes; rendered checks
+  remain necessary. See [accessibility policy](../../accessibility.md).
 - Build generated files only; never edit `dev/` or `builds/` as source.
 - Use four-space indentation and existing JS/SCSS conventions.
 - There is no test suite. Use targeted reproductions, builds and documented browser checks;
   do not introduce a framework merely for this plan. Add focused automated regression coverage
   only if a specific state failure warrants it and the project adopts a test runner separately.
 - Treat 44×44 CSS pixels as the chosen touch target, not a blanket claim about WCAG AA or native points.
-- Task 1 is complete on master using the user-approved inline reveal fallback. Tasks 2–7 remain open.
+- Task 1’s visibility fix is complete on master; copy-feedback contrast and header focus area
+  were added as open follow-ups by the user.
+- Task 2 is stashed for discussion. Task 3 is complete for the agreed scope.
+- Task 4 is next; Tasks 5–7 remain open.
 
 ## Execution order and coverage
 
@@ -61,13 +70,15 @@ Task 2 creates `header.copySuccess` / `header.copyFailure` in component data, an
 existing attribute translation mechanism keeps them current. The clipboard script writes text
 into this persistent node; it never changes the button's accessible name to announce success.
 
-The appearance select uses class `.appearance-select` and values `system`, `light`, `dark`.
+The appearance button uses `[data-appearance-toggle]` and cycles `system` → `light` → `dark`.
+State spans use `data-appearance-state`; show only the current preference’s Phosphor icon.
+Keep purpose, current preference and next-action text visually hidden for screen readers. Do not use `aria-pressed` for three states.
 Persist `light` or `dark` in `theme`; System removes that storage key. The resolved root theme
 is always `light` or `dark`. This preserves old saved values while restoring system tracking.
 The language select uses `.language-select`, values `en`, `ru`, `uk`, and a visible localized label.
-Both selects are ordinary native controls, not custom menus.
+Use native button semantics for appearance and native select semantics for language.
 
-### Task 1: Make initial rendering resilient — complete
+### Task 1: Initial rendering — visibility complete; accessibility follow-ups open
 
 **Agreed scope:** preserve the user's `.js`-qualified visibility rule and hide content briefly
 for saved non-English preferences. Reveal on pre-init errors or after five seconds of stalled
@@ -90,6 +101,14 @@ startup. This replaces the draft's broader always-visible/AbortController implem
   generated HTTP page that storage errors reveal immediately and a stalled request reveals
   English after the fallback. No-JavaScript and normal en/ru loads remain correct.
 - [x] Commit the visibility fallback and documentation separately before starting Task 2.
+
+**Added follow-ups (moved from Task 3 at the user’s request):**
+
+- [ ] Fix the light-theme copy checkmark: current `#22c55e` measures about 2.15:1, below
+  the 3:1 meaningful-icon threshold. Scope: `header/header.scss`.
+- [ ] Fix header focus area: a 40×40px control with a 2px inset ring has at most 304px²,
+  below the 320px² reference. Preserve the user's compact icon-only layout.
+  Scope: `header/header.scss` and shared focus styles if necessary.
 
 **Remaining boundaries:** runtime storage operations are not globally guarded; requests are
 not aborted, schema-validated or deduplicated by this change. Those draft mechanisms are not
@@ -136,41 +155,53 @@ browser; five seconds is the requested foreground fallback, not a hard real-time
   API and repeat after each locale switch. Use a screen reader to confirm the status announcement.
 - [ ] Commit: `fix: expose accessible contact actions and clipboard feedback`.
 
-### Task 3: Fix focus contrast and appearance state
+### Task 3: Fix AAA contrast and appearance state — complete (agreed scope)
 
-**Files:**
-- Modify: `markup/static/scss/vars.scss`
-- Modify: `markup/static/scss/common/_global.scss`
-- Modify: `markup/components/header/header.html`, `header.scss`, `reading-mode-toggle.js`
-- Modify: `markup/components/header/data/data.js`
-- Modify: `markup/components/before-page-content/theme-switcher.html`
-- Modify: `markup/components/head/head.html`
+**Files:** `markup/static/scss/vars.scss`, `common/_global.scss`,
+`markup/components/header/header.html`, `header.scss`, `data/data.js`,
+`markup/components/languages/languages.scss`,
+`markup/components/before-page-content/theme-switcher.html`, `markup/components/head/head.html`,
+`scripts/check-contrast.js`, `package.json`, project docs.
+**Runtime:** restore `markup/components/header/reading-mode-toggle.js` as the runtime controller;
+keep pre-render theme resolution separate and remove only obsolete two-state icon CSS.
 
-**Consumes:** existing `theme` key and optional storage behavior from Task 1.
-**Produces:** one resolved appearance reflected in controls, CSS and metadata.
+**Consumes:** the current master header; Task 2 remains stashed.
+**Produces:** AAA-target text palette, visible focus and one synchronized appearance controller.
 
-- [ ] Change the light focus token to `#92400e` (about 6.8:1 against the current cream surface);
-  retain `#fbbf24` for dark focus. Recalculate exact ratios on actual adjacent surfaces rather
-  than treating the proposed token as a guarantee in every component.
-- [ ] Apply a visible 2px outline with 3px offset to anchors, buttons and selects. Ensure no
-  parent clips it. Do not remove the ring on pointer-focusable custom disclosures unless a native
-  button with the same ring replaces them.
-- [ ] Replace the boolean theme toggle with the labeled `.appearance-select` described above.
-  Add translated label “Appearance” / “Оформление” / “Оформлення” and options
-  “System” / “Системное” / “Системне”, “Light” / “Светлое” / “Світле”,
-  “Dark” / “Тёмное” / “Темне” in header data. Add data-i18n hooks to labels/options.
-- [ ] Inline pre-init resolves the stored explicit value, otherwise system media. In the runtime
-  script, recompute from the current select on input and from media changes only in System mode.
-  Each application updates `data-theme`, `document.documentElement.style.colorScheme`, the select
-  and a single theme-color meta value: cream `#fffbeb` or dark `#1c1917`.
-- [ ] Remove the two obsolete media-specific theme-color values. Preserve light print rendering
-  and restore the resolved preference after print; do not persist the temporary print choice.
-- [ ] Reproduce a system-theme change with no stored value. Expected: appearance select stays
-  System, root theme changes, and native-control color scheme follows. Explicit Light/Dark
-  overrides the media change; selecting System removes the old override and follows the system.
-- [ ] Build; inspect focus for every control in both themes, including copy/select/disclosure.
-  Verify actual Safari chrome separately and test print restoration.
-- [ ] Commit: `fix: synchronize appearance preferences and improve focus contrast`.
+- [x] Set settled palette text >=7:1 in both themes, including muted captions and tinted
+  badge/link states. Focus colors are `#6b2d0d` light / `#fcd34d` dark; meaningful control
+  borders and scrollbar thumbs pass >=3:1 token checks.
+- [x] Move light copy-feedback contrast and header focus-area remediation to Task 1 follow-ups,
+  per the user’s scope decision; preserve their current CSS in this commit.
+- [x] Add an icon-only native button cycling System/Light/Dark with translated accessible text in `[data-appearance-toggle]`. Keep old saved
+  light/dark values; System removes the `theme` key.
+- [x] Refactor pre-render theme resolution in `theme-switcher.html`: reuse one function on startup
+  and system changes, guard storage reads, and accept only saved light/dark values.
+  Move runtime button activation, initialization, guarded storage, system changes, color-scheme,
+  metadata and print restoration into `header/reading-mode-toggle.js` using `[data-appearance-toggle]`.
+  Preserve the user's simplified markup/CSS; remove the obsolete two-state icon visibility block.
+- [x] Keep 200ms eased theme color transitions, with a `prefers-reduced-motion: reduce`
+  override to 0ms, as requested. Keep unrelated reduced-motion handling intact.
+- [x] Assess transition frames: rendered 13px language-level text sampled about 4.24:1.
+- [x] Retain color transitions and exclude intermediate frames from the contrast target,
+  per the user’s explicit decision. Settled normal-text states still require >=7:1.
+- [x] Add `npm run check:contrast` with 29 conservative token/state checks including alpha/gradient
+  endpoint surfaces, and document AAA as the mandatory project target.
+- [x] Re-run eight scratch pre-render/runtime checks after the split: initialization, full cycle,
+  System tracking, explicit override, invalid preference, blocked storage, System print/restore,
+  and explicit Dark print/restore. All pass with both media listeners active.
+- [x] Recheck current browser build: all nine en/ru/uk × preference combinations fit at 320px;
+  icon state, resolved theme, native scheme and metadata agree. Explicit Dark survives reload.
+  Settled 1280px samples contain 130 visible text-bearing elements per theme, minima about
+  7.54:1 light / 8.12:1 dark. Focus/feedback/transition failures are recorded above.
+- [ ] Address 40×40px button hit target in Task 2 (stashed); the surrounding 46×46px item
+  does not enlarge the actual button hit region.
+- [ ] Verify actual Safari chrome, real print output and platform assistive rendering;
+  metadata and simulated print restoration are verified, but these platform checks were not run.
+- [x] Commit the accepted Task 3 palette/appearance implementation after scope reconciliation.
+
+**Integration note:** when discussing/reapplying the Task 2 stash, preserve the new appearance
+cycling button/controller and AAA tokens; do not resurrect its older two-state script.
 
 ### Task 4: Improve reading order and text adaptability
 

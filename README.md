@@ -9,7 +9,7 @@ in English, Russian and Ukrainian.
 ## Features
 
 - Language switching with a saved browser preference.
-- Light and dark themes, with system preference detection and a manual toggle.
+- An icon-only button cycling System, Light and Dark appearance, with saved preferences.
 - Responsive resume layout and print styles.
 - PDF downloads in all three languages.
 - Interactive TOEFL score details and email copying.
@@ -43,6 +43,7 @@ when source files change. Use `BROWSERSYNC_PORT` to override the port.
 | --- | --- |
 | `tars dev --lr` | Development build, file watchers and BrowserSync |
 | `tars dev` | Development build and file watchers without BrowserSync |
+| `npm run check:contrast` | Check AAA text contrast and focus/non-text palette targets |
 | `tars build-dev` | One-shot development build in `dev/` |
 | `tars build` | Production output in `builds/`, with ordinary CSS/JS references |
 | `tars build --min` | Production output with minified CSS/JS; used by CI |
@@ -94,6 +95,7 @@ Update each language version when changing the resume; the build copies PDFs wit
 Run the production build before submitting source changes:
 
 ```bash
+npm run check:contrast
 DISABLE_NOTIFIER=1 tars build --min
 ```
 
@@ -118,6 +120,7 @@ See [operations](docs/operations.md) for deployment configuration and known limi
 - [Documentation index](docs/README.md)
 - [Architecture and build pipeline](docs/architecture.md)
 - [Development and verification](docs/development.md)
+- [Accessibility and AAA contrast policy](docs/accessibility.md)
 - [Localization](docs/i18n-pattern.md)
 - [Operations and limitations](docs/operations.md)
 - [Agent contribution instructions](AGENTS.md)

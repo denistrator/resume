@@ -6,6 +6,7 @@ It describes the checked-in implementation, including customizations to TARS 1.1
 | Document | Purpose |
 | --- | --- |
 | [Architecture](architecture.md) | Source boundaries, rendering, build pipeline, styling and browser behavior |
+| [Accessibility and AAA contrast](accessibility.md) | Required contrast targets, palette checks and theme behavior |
 | [Development](development.md) | Setup, editing workflows, build verification and troubleshooting |
 | [Localization](i18n-pattern.md) | Translation data, Handlebars rendering and runtime switching |
 | [Operations and limitations](operations.md) | Deployment, repository checks and known maintenance risks |

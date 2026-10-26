@@ -1,15 +1,23 @@
 <script>
     (() => {
         const html = document.documentElement;
-        const stored = localStorage.getItem('theme');
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-        const theme = stored || (prefersDark.matches ? 'dark' : 'light');
-        html.setAttribute('data-theme', theme);
 
-        prefersDark.addEventListener('change', (e) => {
-            if (!localStorage.getItem('theme')) {
-                html.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+        function applyTheme() {
+            let stored;
+            try {
+                stored = localStorage.getItem('theme');
+            } catch (error) {
+                // Fall back to the system appearance when storage is unavailable.
             }
-        });
+
+            const theme = ['light', 'dark'].includes(stored)
+                ? stored
+                : (prefersDark.matches ? 'dark' : 'light');
+            html.setAttribute('data-theme', theme);
+        }
+
+        prefersDark.addEventListener('change', applyTheme);
+        applyTheme();
     })();
 </script>

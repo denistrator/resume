@@ -106,6 +106,7 @@ There is no automated unit/E2E suite. `npm test` always fails with the placehold
 For source/build changes, run:
 
 ```bash
+npm run check:contrast
 DISABLE_NOTIFIER=1 tars build --min
 ```
 
@@ -119,7 +120,9 @@ For interactive/style changes, serve output over HTTP and check:
 
 - Initial English render and fresh loads with saved Russian/Ukrainian preferences.
 - Full language cycle, translated attributes/title, root `lang` and PDF link suffixes.
-- Light/dark toggle, persisted state and system preference behavior.
+- System/Light/Dark appearance selection, persisted explicit choices and live system preference behavior.
+- AAA text contrast and focus indicator area/visibility in both themes and hover/selected/feedback states;
+  see [accessibility policy](accessibility.md) for exact text, non-text and focus thresholds.
 - Desktop and narrow layouts, including the 768px panel transition and print preview.
 - Keyboard navigation, skip link, tooltip Enter/Space/Escape and outside-click closing.
 - Email copying in an environment where the Clipboard API is available.

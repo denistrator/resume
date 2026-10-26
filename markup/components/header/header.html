@@ -53,10 +53,23 @@
                     </a>
                 </li>
                 <li class="header-links-item no-print only-js">
-                    <button class="reading-mode-toggle header-link" aria-pressed="false" data-i18n-attr="aria-label:header.themeAria" aria-label="{{t 'header.themeAria'}}">
-                        {{PhosphorIcon iconName="sun" className="header-icon icon-sun" iconWidth="24" iconHeight="24"}}
-                        {{PhosphorIcon iconName="moon" className="header-icon icon-moon" iconWidth="24" iconHeight="24"}}
-                        <span class="label" data-i18n="header.themeLabel">{{t 'header.themeLabel'}}</span>
+                    <button type="button" data-appearance-toggle class="reading-mode-toggle header-link">
+                        <span class="appearance-text" data-i18n="header.appearanceLabel">{{t 'header.appearanceLabel'}}</span>
+                        <span data-appearance-state="system">
+                            {{PhosphorIcon iconName="desktop" className="header-icon icon-desktop" iconWidth="24" iconHeight="24"}}
+                            <span class="appearance-text" data-i18n="header.appearanceSystem">{{t 'header.appearanceSystem'}}</span>
+                            <span class="appearance-text" data-i18n="header.appearanceNextLight">{{t 'header.appearanceNextLight'}}</span>
+                        </span>
+                        <span data-appearance-state="light" hidden>
+                            {{PhosphorIcon iconName="sun" className="header-icon icon-sun" iconWidth="24" iconHeight="24"}}
+                            <span class="appearance-text" data-i18n="header.appearanceLight">{{t 'header.appearanceLight'}}</span>
+                            <span class="appearance-text" data-i18n="header.appearanceNextDark">{{t 'header.appearanceNextDark'}}</span>
+                        </span>
+                        <span data-appearance-state="dark" hidden>
+                            {{PhosphorIcon iconName="moon" className="header-icon icon-moon" iconWidth="24" iconHeight="24"}}
+                            <span class="appearance-text" data-i18n="header.appearanceDark">{{t 'header.appearanceDark'}}</span>
+                            <span class="appearance-text" data-i18n="header.appearanceNextSystem">{{t 'header.appearanceNextSystem'}}</span>
+                        </span>
                     </button>
                 </li>
                 <li class="header-links-item no-print only-js">

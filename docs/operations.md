@@ -51,8 +51,8 @@ normal workflow before this gate can assess them; do not stage unrelated files o
 
 ## Observed maintenance risks
 
-These findings describe the checked-in source; they are not runtime fixes or claims of exploited
-vulnerabilities. The documentation change does not alter application behavior.
+These notes track current maintenance risks and remaining checks, not claims of exploited
+vulnerabilities. Implemented UI mitigations are recorded in the HIG audit resolution log.
 
 | Area | Evidence and implication |
 | --- | --- |
@@ -64,7 +64,8 @@ vulnerabilities. The documentation change does not alter application behavior.
 | Employment translation hooks | Five date attribute paths reference scalar dates absent from generated translations. Runtime skips those updates and keeps the initial datetime values. The company translation hook wraps the initially rendered company plus location, so switching language replaces that combined content with company alone. |
 | HTML handling | Build helpers return trusted HTML; runtime sanitization permits only line breaks. Markup can differ between initial rendering and switched content. Data files themselves execute during builds. |
 | Clipboard feedback | Copy-email has no rejection handler and resets feedback to hardcoded English. Its button also has `tabindex="-1"`, so ordinary Tab navigation skips it. |
-| Theme accessibility state | The pre-init system-theme listener changes the root attribute; the toggle's `aria-pressed` is initialized and updated on click, not synchronized by that listener. |
+| Appearance state | The pre-render partial applies the stored/system theme; `reading-mode-toggle.js` owns runtime cycling, native color-scheme, metadata and print restoration. Both phases guard storage; invalid saved values fall back to System. Safari chrome and real print output still need platform-specific checks. |
+| Task 3 accessibility recheck | Settled palette/runtime checks pass, but light copy feedback (~2.15:1), the 2px inset header focus area and intermediate theme-transition text (~4.24:1 sampled) fail current targets. See [accessibility policy and recheck](accessibility.md#latest-recheck-2026-10-26). The user moved feedback/focus fixes to Task 1 and excluded transition frames from contrast scope; Task 3 is complete for the agreed scope. |
 | PDF drift | Download PDFs are maintained independently of HTML/data. A successful build does not establish that PDF content matches the page. |
 | Custom task paths | `inline-source`, `minify-html` and FTP tasks hardcode `./builds`; enabling build versioning or changing output paths requires reviewing those tasks. |
 | Verification coverage | No automated test suite, enforced lint gate or browser CI is configured. Build success cannot establish interaction, accessibility, print or cross-browser correctness. |

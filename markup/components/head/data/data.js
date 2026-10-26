@@ -9,7 +9,6 @@ const data = {
             en: 'Senior Frontend Developer with 10+ years in Magento. Specializing in Hyvä Themes, Alpine.js, Tailwind CSS. Skills, experience, and achievements.',
             ru: 'Senior Фронтенд Разработчик с 10+ годами опыта в Magento. Специализация на Hyvä Themes, Alpine.js, Tailwind CSS. Навыки, опыт и достижения.',
             uk: 'Senior Фронтенд Розробник з 10+ роками досвіду в Magento. Спеціалізація на Hyvä Themes, Alpine.js, Tailwind CSS. Навички, досвід та досягнення.'
-        },
-        themeColor: '#f0eef1'
+        }
     }
 };

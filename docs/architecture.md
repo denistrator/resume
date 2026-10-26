@@ -3,7 +3,7 @@
 ## Purpose and boundaries
 
 The application is a static, single-page resume with English, Russian and Ukrainian content,
-light/dark themes, contact links, PDF downloads and language-proficiency details.
+system/light/dark appearance, contact links, PDF downloads and language-proficiency details.
 The browser receives pre-rendered HTML, CSS, a small JavaScript bundle and a translation JSON file.
 There is no server application, API, database, client router, authentication or runtime UI framework.
 Node is required for authoring/building, not for serving the result.
@@ -114,8 +114,8 @@ Console/debugger removal is enabled through plugin settings for that minificatio
 | --- | --- |
 | `before-page-content/language-pre-init.html` | Reads `preferred-lang`; sets `data-pending-lang` or `data-lang-ready` |
 | `header/language-switcher.js` | Fetches/caches translations, cycles en → ru → uk, updates text/attributes, root `lang`, preference and PDF URL |
-| `before-page-content/theme-switcher.html` | Chooses stored theme or system preference; listens to system theme changes when no preference is stored |
-| `header/reading-mode-toggle.js` | Toggles `data-theme`/`theme`, sets pressed state, temporarily uses light theme for print |
+| `before-page-content/theme-switcher.html` | Pre-render theme resolution with guarded storage, valid light/dark values and system-preference listener |
+| `header/reading-mode-toggle.js` | Runtime System/Light/Dark cycling, guarded storage, system changes, native color-scheme, theme-color metadata and print restoration |
 | `header/copy-email.js` | Copies the mailto address using Clipboard API and briefly updates feedback |
 | `languages/languages.js` | Opens TOEFL details, closes on outside click/Escape and updates ARIA state |
 
@@ -133,7 +133,9 @@ Register new component imports in `entry/partials/_components.scss`.
 Do not hand-edit generated sprite styles or the builder-managed service partial.
 
 `vars.scss` defines light tokens on `:root`, dark overrides on `[data-theme="dark"]`,
-SCSS typography values and reduced-motion transition behavior. The page uses system fonts.
+SCSS typography values and 200ms theme color transitions, disabled when reduced motion is requested.
+All color work targets [WCAG AAA contrast](accessibility.md); the contrast checker covers palette
+tokens and authored state overlays, while focus geometry requires browser verification. The page uses system fonts.
 At 768px the page becomes an inset scrolling panel; section layouts also change at larger widths.
 Shared styles provide skip/focus affordances, `.only-js`, `.only-print` and `.no-print` behavior,
 with print rules alongside component styles. Inspect print preview as well as screen layouts

@@ -23,6 +23,7 @@
     "vinyl-ftp": "^0.6.0"
   },
   "scripts": {
+    "check:contrast": "node scripts/check-contrast.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "Denis Belevtsov",
