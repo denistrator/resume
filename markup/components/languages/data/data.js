@@ -5,15 +5,10 @@ const data = {
             ru: 'Языки',
             uk: 'Мови'
         },
-        description: {
-            en: 'Language proficiency',
-            ru: 'Владение языками',
-            uk: 'Володіння мовами'
-        },
         items: [
             {
                 name: {en: 'English', ru: 'Английский', uk: 'Англійська'},
-                level: {en: 'B2 — Upper Intermediate', ru: 'B2 — Выше среднего', uk: 'B2 — Вище середнього'},
+                level: {en: 'B2 (upper intermediate)', ru: 'B2 (выше среднего)', uk: 'B2 (вище середнього)'},
                 toefl: {
                     title: {
                         en: 'CEFR Level B2 and TOEFL iBT 90 / 120',

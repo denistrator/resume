@@ -6,9 +6,9 @@ const data = {
             uk: 'Денис Белевцов'
         },
         offer: {
-            en: 'Open to suggestions',
-            ru: 'Открыт для предложений',
-            uk: 'Відкритий для пропозицій'
+            en: 'Open to Magento development opportunities',
+            ru: 'Рассматриваю предложения о работе с Magento',
+            uk: 'Розглядаю пропозиції роботи з Magento'
         }
     }
 };

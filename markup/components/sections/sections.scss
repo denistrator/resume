@@ -50,14 +50,18 @@
         gap: 50px;
     }
 
+    @media print {
+        display: block;
+    }
+
     &-main {
 
     }
 
     &-aside {
-        @media (min-width: 768px) {
+        @media screen and (min-width: 768px) {
             position: relative;
-            width: 290px;
+            width: 305px;
             flex-shrink: 0;
 
             &::before {
@@ -65,7 +69,7 @@
                 position: absolute;
                 top: 3px;
                 bottom: 3px;
-                right: -15px;
+                left: -15px;
                 border-right: 1px dashed var(--color-border);
 
                 [data-theme="dark"] & {
@@ -80,7 +84,7 @@
 
         @media (min-width: 1280px) {
             &::before {
-                right: -25px;
+                left: -25px;
             }
         }
     }

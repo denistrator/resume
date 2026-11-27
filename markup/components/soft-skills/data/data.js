@@ -1,62 +1,45 @@
 const data = {
     ['soft-skills']: {
         title: {
-            en: 'Soft Skills',
-            ru: 'Профессиональные качества',
-            uk: 'Професійні якості'
-        },
-        description: {
-            en: 'Professional Soft Skills',
-            ru: 'Навыки, которые делают меня эффективным техническим лидером',
-            uk: 'Навички, які роблять мене ефективним технічним лідером'
+            en: 'Technical Leadership',
+            ru: 'Техническое руководство',
+            uk: 'Технічне керівництво'
         },
         items: [
             {
                 title: {
-                    en: 'Technical Leadership & Mentorship',
-                    ru: 'Техническое лидерство и менторство',
-                    uk: 'Технічне лідерство та менторство'
+                    en: 'Code review and mentoring',
+                    ru: 'Проверка кода и наставничество',
+                    uk: 'Перевірка коду й наставництво'
                 },
                 description: {
-                    en: 'Spearhead architectural direction and provide technical mentorship to elevate team capabilities across Magento PHP modules, Hyvä, Alpine.js, and complex backend debugging.',
-                    ru: 'Задаю архитектурное направление и провожу техническое менторство, повышая компетенции команды в PHP-модулях Magento, Hyvä, Alpine.js и отладке сложных бэкенд-проблем.',
-                    uk: 'Визначаю архітектурний напрямок та провожу технічне менторство, підвищуючи компетенції команди у PHP-модулях Magento, Hyvä, Alpine.js та налагодженні складних бекенд-проблем.'
+                    en: 'Reviewed Magento code, mentored 4 developers in PHP debugging, Hyvä, and Alpine.js, and set performance standards for the storefront team.',
+                    ru: 'Проверял код Magento и помогал 4 разработчикам освоить отладку PHP и работу с Hyvä и Alpine.js. Установил для команды требования к производительности фронтенда.',
+                    uk: 'Перевіряв код Magento й допомагав 4 розробникам опанувати налагодження PHP і роботу з Hyvä та Alpine.js. Визначив для команди вимоги до продуктивності фронтенду.'
                 }
             },
             {
                 title: {
-                    en: 'Stakeholder & Business Alignment',
-                    ru: 'Взаимодействие с бизнесом',
-                    uk: 'Взаємодія з бізнесом'
+                    en: 'Technical communication',
+                    ru: 'Работа с бизнесом',
+                    uk: 'Співпраця з бізнесом'
                 },
                 description: {
-                    en: 'Proven ability to translate complex technical metrics (Core Web Vitals, conversion rates) into clear business value for non-technical stakeholders.',
-                    ru: 'Умею переводить сложные технические метрики (Core Web Vitals, коэффициенты конверсии) на язык бизнеса, делая их понятными для нетехнических стейкхолдеров.',
-                    uk: 'Вмію перекладати складні технічні метрики (Core Web Vitals, коефіцієнти конверсії) мовою бізнесу, роблячи їх зрозумілими для нетехнічних стейкхолдерів.'
+                    en: 'Explained Core Web Vitals and conversion metrics to business stakeholders to help them prioritize storefront improvements.',
+                    ru: 'Объяснял представителям бизнеса, как интерпретировать Core Web Vitals и показатели конверсии, чтобы помочь им расставить приоритеты в доработке фронтенда.',
+                    uk: 'Пояснював представникам бізнесу, як тлумачити Core Web Vitals і показники конверсії, щоб допомогти їм визначити першочергові поліпшення фронтенду.'
                 }
             },
             {
                 title: {
-                    en: 'Decision Making & Prioritization',
-                    ru: 'Принятие решений и приоритизация',
-                    uk: 'Прийняття рішень та пріоритизація'
+                    en: 'Delivery decisions',
+                    ru: 'Планирование и выпуск изменений',
+                    uk: 'Планування й випуск змін'
                 },
                 description: {
-                    en: 'Skilled at evaluating technical trade-offs and prioritizing high-impact solutions, balancing business goals with engineering constraints to drive the best outcomes.',
-                    ru: 'Оцениваю технические компромиссы и приоритизирую решения с максимальным impact, балансируя бизнес-цели с инженерными ограничениями.',
-                    uk: 'Оцінюю технічні компроміси та пріоритизую рішення з максимальним impact, балансуючи бізнес-цілі з інженерними обмеженнями.'
-                }
-            },
-            {
-                title: {
-                    en: 'Ownership & Accountability',
-                    ru: 'Ответственность за результат',
-                    uk: 'Відповідальність за результат'
-                },
-                description: {
-                    en: 'Take full ownership of Magento backend and storefront delivery from discovery through deployment, proactively communicating risks and ensuring alignment with business objectives.',
-                    ru: 'Беру полную ответственность за разработку серверной части и витрины Magento — от исследования до деплоя. Проактивно коммуницирую риски и обеспечиваю соответствие решений бизнес-целям.',
-                    uk: 'Беру повну відповідальність за розробку серверної частини та вітрини Magento — від дослідження до деплою. Проактивно комунікую ризики та забезпечую відповідність рішень бізнес-цілям.'
+                    en: 'Led backend and storefront work from requirements through deployment. Balanced technical constraints with business goals and flagged delivery risks early.',
+                    ru: 'Вёл разработку серверной части и фронтенда от сбора требований до выпуска. Учитывал технические ограничения и цели бизнеса, заранее сообщал о рисках.',
+                    uk: 'Керував розробкою серверної частини й фронтенду від збору вимог до випуску. Враховував технічні обмеження й цілі бізнесу, завчасно повідомляв про ризики.'
                 }
             }
         ]

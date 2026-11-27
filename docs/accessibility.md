@@ -60,7 +60,7 @@ DISABLE_NOTIFIER=1 tars build --min
 
 `check:contrast` performs 29 token/state checks. It reads the SCSS theme tokens and tests base
 text, links, hover/badge text, skip text, focus color, control borders, scrollbar thumbs and
-print badge text. It accounts for the page's 98% surface over both background-gradient
+printed language levels. It accounts for the page's 98% surface over both background-gradient
 endpoints. Its alpha values describe the current component CSS; update the checker if those
 surfaces or opacities change. It is a focused regression guard, not a browser-wide accessibility
 scanner or a full AAA certification. It currently excludes the hardcoded copy checkmark,

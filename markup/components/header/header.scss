@@ -48,14 +48,15 @@ $links-size: 40px !default;
         font-size: 20px;
         letter-spacing: .75px;
 
-        & + & {
-            margin-top: -2px;
-        }
-
         @media (min-width: 768px) {
             font-size: 24px;
             text-align: center;
         }
+    }
+
+    &-summary {
+        max-width: 72ch;
+        margin: 10px auto 0;
     }
 
     &-links {
@@ -228,5 +229,9 @@ $links-size: 40px !default;
 
     .header-link {
         height: auto;
+
+        &-text {
+            font-family: inherit;
+        }
     }
 }

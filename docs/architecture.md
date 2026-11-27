@@ -61,8 +61,8 @@ See [localization](i18n-pattern.md) for exact schema and constraints.
 
 The document head runs JS detection, language pre-init and theme selection before body rendering.
 The body injects the SVG symbols token and includes the header, main content and footer, then references the
-asynchronous concatenated JS bundle. `sections/sections.html` places languages, hard skills and
-employment in the sidebar, with experience, achievements and soft skills in the main column.
+asynchronous concatenated JS bundle. `sections/sections.html` places employment, achievements,
+engineering experience and leadership in the main column, followed by skills and languages in the sidebar.
 
 ## Build composition
 

@@ -25,6 +25,11 @@ body {
     line-height: $line-height-base;
     font-family: $font-family-base;
     transition: color var(--transition-theme), background-color var(--transition-theme);
+
+    @media print {
+        // Avoid system-font glyph mappings that corrupt Cyrillic in PDF text extraction.
+        font-family: Arial, sans-serif;
+    }
 }
 
 p,

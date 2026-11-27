@@ -27,4 +27,11 @@
         font-size: 14px;
         color: var(--color-text-secondary);
     }
+
+    &-highlights {
+        margin: 0 0 14px;
+        padding-inline-start: 20px;
+        list-style: disc;
+        font-size: 15px;
+    }
 }

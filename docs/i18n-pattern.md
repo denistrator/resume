@@ -16,8 +16,10 @@ const data = {
             ru: 'Денис',
             uk: 'Денис'
         },
-        title1: {
-            default: 'Senior Magento 2 Full-Stack Developer | Hyvä Expert | Performance Engineer'
+        role: {
+            en: 'Senior Magento 2 Full-Stack Developer',
+            ru: 'Senior Magento 2 Full-stack разработчик',
+            uk: 'Senior Magento 2 Full-stack розробник'
         }
     }
 };

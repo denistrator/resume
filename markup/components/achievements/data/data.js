@@ -1,16 +1,23 @@
 const data = {
     achievements: {
         title: {
-            en: 'Achievements',
+            en: 'Selected Achievements',
             ru: 'Ключевые достижения',
             uk: 'Ключові досягнення'
         },
-        description: {
-            en: 'Key results and contributions to projects',
-            ru: 'Результаты, которых удалось достичь',
-            uk: 'Результати, яких вдалося досягти'
-        },
         items: [
+            {
+                title: {
+                    en: 'Storefront delivery',
+                    ru: 'Разработка фронтенда',
+                    uk: 'Розробка фронтенду'
+                },
+                description: {
+                    en: 'Delivered 20+ Magento 2 storefronts, including new stores and enterprise platforms.',
+                    ru: 'Разработал и запустил фронтенд для 20+ магазинов на Magento 2 — от новых магазинов до платформ для крупных компаний.',
+                    uk: 'Розробив і запустив фронтенд для 20+ магазинів на Magento 2 — від нових магазинів до платформ для великих компаній.'
+                }
+            },
             {
                 title: {
                     en: 'Performance Restoration',
@@ -18,57 +25,57 @@ const data = {
                     uk: 'Відновлення продуктивності'
                 },
                 description: {
-                    en: 'Led the architectural overhaul of legacy Magento 2 installations, resolving deep-seated bottlenecks and modernizing outdated frontend stacks. Migrated 5+ Luma projects to Hyvä, pulling websites out of the "red" performance zone and into the "green" — zero CLS and measurable, sustained improvement across Core Web Vitals.',
-                    ru: 'Провёл архитектурную перестройку legacy-установок Magento 2: устранил критические узкие места и модернизировал устаревшие фронтенд-стеки. Мигрировал 5+ проектов с Luma на Hyvä, выведя сайты из красной зоны производительности в зелёную — ноль CLS и устойчивое улучшение Core Web Vitals.',
-                    uk: 'Провів архітектурну перебудову legacy-встановлень Magento 2: усунув критичні вузькі місця та модернізував застарілі фронтенд-стеки. Мігрував 5+ проєктів з Luma на Hyvä, вивівши сайти з червоної зони продуктивності в зелену — нуль CLS та стійке покращення Core Web Vitals.'
+                    en: 'Led performance optimization across 10+ enterprise Magento 2 projects. Overhauled legacy installations, refactored bottleneck modules, and modernized Luma and Hyvä frontends. Raised mobile Lighthouse performance scores from around 30 to around 90 across homepages, catalog listings, and product detail pages. Sustained improvements in Core Web Vitals, with measured Cumulative Layout Shift (CLS) as low as 0.',
+                    ru: 'Руководил оптимизацией производительности в 10+ корпоративных проектах на Magento 2. Переработал архитектуру устаревших проектов, устранил узкие места в модулях и модернизировал фронтенд на Luma и Hyvä. Повысил оценки производительности в мобильных тестах Lighthouse примерно с 30 до 90 баллов на главных страницах, в каталогах и на страницах товаров. Замеры показали устойчивое улучшение Core Web Vitals, а показатель Cumulative Layout Shift (CLS) в отдельных случаях снизился до 0.',
+                    uk: 'Керував оптимізацією продуктивності в 10+ корпоративних проєктах на Magento 2. Переробив архітектуру застарілих проєктів, усунув вузькі місця в модулях і модернізував фронтенд на Luma та Hyvä. Підвищив оцінки продуктивності в мобільних тестах Lighthouse приблизно з 30 до 90 балів на головних сторінках, у каталогах і на сторінках товарів. Вимірювання показали стійке поліпшення Core Web Vitals, а показник Cumulative Layout Shift (CLS) в окремих випадках знизився до 0.'
                 }
             },
             {
                 title: {
-                    en: 'Project Scale',
-                    ru: 'Масштаб проектов',
-                    uk: 'Масштаб проєктів'
+                    en: 'Luma to Hyvä migrations',
+                    ru: 'Переход с Luma на Hyvä',
+                    uk: 'Перехід із Luma на Hyvä'
                 },
                 description: {
-                    en: 'Delivered the full lifecycle of 20+ Magento 2 storefronts, from greenfield implementations to enterprise-scale platforms, successfully adapting each solution to unique business requirements.',
-                    ru: 'Реализовал полный цикл разработки 20+ витрин Magento 2 — от создания с нуля до enterprise-платформ, адаптируя каждое решение под конкретные бизнес-требования.',
-                    uk: 'Реалізував повний цикл розробки 20+ вітрин Magento 2 — від створення з нуля до enterprise-платформ, адаптуючи кожне рішення під конкретні бізнес-вимоги.'
+                    en: 'Migrated 5+ projects from Luma to Hyvä. Results included storefront cutovers without downtime.',
+                    ru: 'Перевёл 5+ проектов с Luma на Hyvä. Среди результатов — переход без остановки магазинов.',
+                    uk: 'Перевів 5+ проєктів із Luma на Hyvä. Серед результатів — перехід без зупинки магазинів.'
                 }
             },
             {
                 title: {
-                    en: 'Compatibility Architecture',
-                    ru: 'Архитектура совместимости',
-                    uk: 'Архітектура сумісності'
+                    en: 'Hyvä compatibility',
+                    ru: 'Совместимость с Hyvä',
+                    uk: 'Сумісність із Hyvä'
                 },
                 description: {
-                    en: 'Engineered Hyvä compatibility modules for complex 3rd-party extensions and successfully migrated internal legacy Luma modules to the Hyvä ecosystem — eliminating compatibility blockers and preserving the connection between PHP module logic and storefront behavior with full feature parity.',
-                    ru: 'Разработал модули совместимости Hyvä для сложных сторонних расширений и провёл миграцию legacy-модулей Luma в экосистему Hyvä — устранены все блокеры совместимости, связь PHP-логики модулей с работой витрины и вся функциональность сохранены.',
-                    uk: 'Розробив модулі сумісності Hyvä для складних сторонніх розширень та провів міграцію legacy-модулів Luma в екосистему Hyvä — усунено всі блокери сумісності, зв’язок PHP-логіки модулів із роботою вітрини та всю функціональність збережено.'
+                    en: 'Built 25+ Hyvä compatibility modules for third-party extensions and ported internal Luma modules to Hyvä, preserving existing storefront features.',
+                    ru: 'Разработал 25+ модулей совместимости с Hyvä для сторонних расширений и перенёс внутренние модули с Luma на Hyvä, сохранив функции фронтенда.',
+                    uk: 'Розробив 25+ модулів сумісності з Hyvä для сторонніх розширень і переніс внутрішні модулі з Luma на Hyvä, зберігши функції фронтенду.'
                 }
             },
             {
                 title: {
-                    en: 'Checkout Specialization',
-                    ru: 'Экспертиза в Checkout',
-                    uk: 'Експертиза в Checkout'
+                    en: 'Checkout integrations',
+                    ru: 'Чекаут интеграции',
+                    uk: 'Чекаут інтеграції'
                 },
                 description: {
-                    en: 'Designed and implemented complex Magento 2 Checkout customizations, extending and refactoring PHP business logic and storefront checkout flows to support sophisticated business requirements, third-party integrations, and high-conversion user experiences.',
-                    ru: 'Спроектировал и реализовал кастомизации Magento 2 Checkout: переработал бизнес-логику на PHP и процессы оформления заказа на витрине под сложные бизнес-требования, интеграции сторонних сервисов и высококонверсионный UX.',
-                    uk: 'Спроєктував та реалізував кастомізації Magento 2 Checkout: переробив бізнес-логіку на PHP та процеси оформлення замовлення на вітрині під складні бізнес-вимоги, інтеграції сторонніх сервісів та висококонверсійний UX.'
+                    en: 'Extended PHP business rules and redesigned Magento 2 checkout flows to integrate third-party services.',
+                    ru: 'Доработал бизнес-логику на PHP и изменил процесс оформления заказа в Magento 2, чтобы подключить сторонние сервисы.',
+                    uk: 'Доопрацював бізнес-логіку на PHP і змінив процес оформлення замовлення в Magento 2, щоб підключити сторонні сервіси.'
                 }
             },
             {
                 title: {
-                    en: 'CMS Innovation',
-                    ru: 'Инновации в CMS',
-                    uk: 'Інновації в CMS'
+                    en: 'Magento Page Builder',
+                    ru: 'Magento Page Builder',
+                    uk: 'Magento Page Builder'
                 },
                 description: {
-                    en: 'Implemented advanced PageBuilder extensions and custom content types, empowering marketing teams to manage sophisticated layouts independently — eliminating developer bottleneck for content updates.',
-                    ru: 'Внедрил расширения PageBuilder и кастомные типы контента, которые позволили маркетинговым командам самостоятельно управлять сложными макетами — обновление контента больше не зависит от разработчиков.',
-                    uk: 'Впровадив розширення PageBuilder та кастомні типи контенту, які дозволили маркетинговим командам самостійно керувати складними макетами — оновлення контенту більше не залежить від розробників.'
+                    en: 'Built 5 custom Page Builder content types so marketing teams could update page layouts without developer support.',
+                    ru: 'Разработал 5 собственных типов контента для Page Builder. Теперь маркетинговые команды могут менять макеты страниц без помощи разработчиков.',
+                    uk: 'Розробив 5 власних типів вмісту для Page Builder. Тепер маркетингові команди можуть змінювати макети сторінок без допомоги розробників.'
                 }
             }
         ]

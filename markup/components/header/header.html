@@ -22,10 +22,11 @@
                         <span class="label" data-i18n="header.githubLabel">{{t 'header.githubLabel'}}</span>
                     </a>
                 </li>
-                <li class="header-links-item no-print">
+                <li class="header-links-item">
                     <a href="https://www.linkedin.com/in/denistrator/" target="_blank" class="header-link" rel="noopener" data-i18n-attr="aria-label:header.linkedinAria" aria-label="{{t 'header.linkedinAria'}}">
-                        {{PhosphorIcon iconName="linkedin-logo" className="header-icon" iconWidth="24" iconHeight="24"}}
+                        {{PhosphorIcon iconName="linkedin-logo" className="header-icon no-print" iconWidth="24" iconHeight="24"}}
                         <span class="label" data-i18n="header.linkedinLabel">{{t 'header.linkedinLabel'}}</span>
+                        <span class="header-link-text only-print">linkedin.com/in/denistrator</span>
                     </a>
                 </li>
                 <li class="header-links-item no-print">
@@ -82,10 +83,8 @@
     </div>
 
     <p class="header-pos">
-        <span data-i18n="header.title1">{{t 'header.title1'}}</span>
+        <span data-i18n="header.role">{{t 'header.role'}}</span>
     </p>
 
-    <p class="header-pos">
-        <span data-i18n="header.title2">{{t 'header.title2'}}</span>
-    </p>
+    <p class="header-summary" data-i18n="header.summary">{{t 'header.summary'}}</p>
 </header>

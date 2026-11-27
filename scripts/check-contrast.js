@@ -61,8 +61,8 @@ for (const [theme, values] of [['light', light], ['dark', dark]]) {
     check('focus color', color('focus'), [...surfaces, ...hover], 7);
     check('control boundary', color('border'), surfaces, 3);
     check('scrollbar thumb', color('scrollbar-thumb'), [color('scrollbar-track')], 3);
-    // Print uses the light palette and muted badge text instead of a link color.
-    if (theme === 'light') check('print badge text', color('text-muted'), [...badge, ...badgeHover], 7);
+    // Native language levels use muted text on the white printed page.
+    if (theme === 'light') check('printed language level', color('text-muted'), [rgb('#fff')], 7);
 
     console.log(`${theme}: ${results.join('; ')}`);
 }

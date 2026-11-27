@@ -2,22 +2,30 @@
     <h2 class="title section-title" data-i18n="employment.title">
         {{t 'employment.title'}}
     </h2>
-    <p class="desc" data-i18n="employment.description">
-        {{t 'employment.description'}}
-    </p>
-    <ul class="employment-list">
+    <ul class="section-list employment-list">
         {{#with (lookup this "employment")}}
         {{#each items}}
         <li class="employment-item">
             <h3 class="employment-title" data-i18n="employment.items.{{@index}}.title">{{{title.en}}}</h3>
             <span class="employment-date">
-                <time data-i18n-attr="datetime:employment.items.{{@index}}.startDate" datetime="{{startDate}}">{{startDate}}</time>
-                {{#if endDate}} — <time data-i18n-attr="datetime:employment.items.{{@index}}.endDate" datetime="{{endDate}}">{{endDate}}</time>{{else}} — <span data-i18n="employment.items.{{@index}}.present">present</span>{{/if}}
+                <time datetime="{{startDate}}"{{#if startDateLabel}} data-i18n="employment.items.{{@index}}.startDateLabel"{{/if}}>{{#if startDateLabel}}{{startDateLabel.en}}{{else}}{{startDate}}{{/if}}</time>
+                {{#if endDate}}
+                — <time datetime="{{endDate}}"{{#if endDateLabel}} data-i18n="employment.items.{{@index}}.endDateLabel"{{/if}}>{{#if endDateLabel}}{{endDateLabel.en}}{{else}}{{endDate}}{{/if}}</time>
+                {{else}}
+                — <span data-i18n="employment.items.{{@index}}.present">{{present.en}}</span>
+                {{/if}}
             </span>
             {{#if company}}
             <p class="employment-company">
                 <span data-i18n="employment.items.{{@index}}.company">{{{company.en}}}</span>{{#if location}}, <span data-i18n="employment.items.{{@index}}.location">{{{location.en}}}</span>{{/if}}
             </p>
+            {{/if}}
+            {{#if highlights}}
+            <ul class="employment-highlights">
+                {{#each highlights}}
+                <li data-i18n="employment.items.{{@../index}}.highlights.{{@index}}">{{en}}</li>
+                {{/each}}
+            </ul>
             {{/if}}
         </li>
         {{/each}}

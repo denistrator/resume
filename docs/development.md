@@ -54,8 +54,9 @@ not outputs of the TARS build. After changing resume content:
    footers and background graphics off. The 2026-11-27 exports use these settings and are four
    pages per locale. Restore the browser's default scale after exporting.
 3. Inspect every rendered page for glyphs, clipping and heading/item breaks, and verify the
-   extracted text and email link. Print-only fragmentation guards keep section summaries and
-   list items together where possible.
+   extracted text, email and LinkedIn links. Confirm that language names stay beside their levels
+   and that Cyrillic к (U+043A) extracts correctly with the Arial print font. Print styles keep
+   headings with the following content and list items together where possible.
 4. Replace each existing `Belevtsov Denis - Resume-<locale>.pdf` source file, then rebuild to
    copy the replacements into production output. A successful build alone does not verify PDFs.
 

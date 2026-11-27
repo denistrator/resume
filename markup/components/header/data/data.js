@@ -10,16 +10,18 @@ const data = {
             ru: 'Белевцов',
             uk: 'Белевцов'
         },
-        title1: {
-            default: 'Senior Magento 2 Full-Stack Developer | Hyvä Expert | Performance Engineer'
+        role: {
+            en: 'Senior Magento 2 Full-Stack Developer',
+            ru: 'Старший full-stack разработчик Magento 2',
+            uk: 'Старший full-stack розробник Magento 2'
         },
-        title2: {
-            en: '10+ Years Experience',
-            ru: '10+ лет опыта',
-            uk: '10+ років досвіду'
+        summary: {
+            en: '10+ years in Magento development, from PHP modules and MySQL to third-party integrations and storefronts. Delivered 20+ Magento 2 storefronts and migrated 5+ projects from Luma to Hyvä.',
+            ru: '10+ лет занимаюсь разработкой на Magento: пишу модули на PHP, работаю с MySQL, подключаю сторонние сервисы и разрабатываю фронтенд. Реализовал фронтенд для 20+ магазинов на Magento 2 и перевёл не менее пяти проектов с Luma на Hyvä.',
+            uk: '10+ років розробляю рішення на Magento: пишу модулі на PHP, працюю з MySQL, інтегрую сторонні сервіси й розробляю фронтенд. Реалізував фронтенд для 20+ магазинів на Magento 2 і перевів щонайменше п’ять проєктів із Luma на Hyvä.'
         },
         locationText: {
-            en: 'Remote, Odessa, Ukraine',
+            en: 'Remote, Odesa, Ukraine',
             ru: 'Удалённо, Одесса, Украина',
             uk: 'Віддалено, Одеса, Україна'
         },

@@ -2,19 +2,17 @@
     <h2 class="title languages-title section-title" data-i18n="languages.title">
         {{t 'languages.title' }}
     </h2>
-    <p class="desc languages-desc" data-i18n="languages.description">
-        {{t 'languages.description' }}
-    </p>
-    <ul class="languages-list">
+    <ul class="section-list languages-list">
         {{#each languages.items}}
         <li class="languages-item">
-            <span class="languages-name" data-i18n="languages.items.{{@index}}.name">{{name.en}}</span>
+            <span class="languages-name" data-i18n="languages.items.{{@index}}.name">{{name.en}}</span> —
             {{#unless toefl}}
             <span class="languages-level" data-i18n="languages.items.{{@index}}.level">{{level.en}}</span>
             {{/unless}}
 
             {{#if toefl}}
-            <span class="toefl">
+            <span class="only-print" data-i18n="languages.items.{{@index}}.level">{{level.en}}</span>
+            <span class="toefl no-print">
                 <span class="toefl-trigger" tabindex="0" role="button"
                       aria-expanded="false">
                     <span class="toefl-badge" data-i18n="languages.items.{{@index}}.level">{{level.en}}</span>
