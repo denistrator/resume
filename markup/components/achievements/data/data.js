@@ -42,9 +42,9 @@ const data = {
                     uk: 'Архітектура сумісності'
                 },
                 description: {
-                    en: 'Engineered Hyvä compatibility modules for complex 3rd-party extensions and successfully migrated internal legacy Luma modules to the Hyvä ecosystem — eliminating compatibility blockers and ensuring feature parity.',
-                    ru: 'Разработал модули совместимости Hyvä для сложных сторонних расширений и провёл миграцию legacy-модулей Luma в экосистему Hyvä — устранены все блокеры совместимости, функциональность сохранена полностью.',
-                    uk: 'Розробив модулі сумісності Hyvä для складних сторонніх розширень та провів міграцію legacy-модулів Luma в екосистему Hyvä — усунено всі блокери сумісності, функціональність збережено повністю.'
+                    en: 'Engineered Hyvä compatibility modules for complex 3rd-party extensions and successfully migrated internal legacy Luma modules to the Hyvä ecosystem — eliminating compatibility blockers and preserving the connection between PHP module logic and storefront behavior with full feature parity.',
+                    ru: 'Разработал модули совместимости Hyvä для сложных сторонних расширений и провёл миграцию legacy-модулей Luma в экосистему Hyvä — устранены все блокеры совместимости, связь PHP-логики модулей с работой витрины и вся функциональность сохранены.',
+                    uk: 'Розробив модулі сумісності Hyvä для складних сторонніх розширень та провів міграцію legacy-модулів Luma в екосистему Hyvä — усунено всі блокери сумісності, зв’язок PHP-логіки модулів із роботою вітрини та всю функціональність збережено.'
                 }
             },
             {
@@ -54,9 +54,9 @@ const data = {
                     uk: 'Експертиза в Checkout'
                 },
                 description: {
-                    en: 'Designed and implemented complex Magento 2 Checkout customizations, extending and refactoring core checkout flows to support sophisticated business requirements, third-party integrations, and high-conversion user experiences.',
-                    ru: 'Спроектировал и реализовал кастомизации Magento 2 Checkout: переработал стандартные процессы оформления заказа под сложную бизнес-логику, интеграции сторонних сервисов и высококонверсионный UX.',
-                    uk: 'Спроєктував та реалізував кастомізації Magento 2 Checkout: переробив стандартні процеси оформлення замовлення під складну бізнес-логіку, інтеграції сторонніх сервісів та висококонверсійний UX.'
+                    en: 'Designed and implemented complex Magento 2 Checkout customizations, extending and refactoring PHP business logic and storefront checkout flows to support sophisticated business requirements, third-party integrations, and high-conversion user experiences.',
+                    ru: 'Спроектировал и реализовал кастомизации Magento 2 Checkout: переработал бизнес-логику на PHP и процессы оформления заказа на витрине под сложные бизнес-требования, интеграции сторонних сервисов и высококонверсионный UX.',
+                    uk: 'Спроєктував та реалізував кастомізації Magento 2 Checkout: переробив бізнес-логіку на PHP та процеси оформлення замовлення на вітрині під складні бізнес-вимоги, інтеграції сторонніх сервісів та висококонверсійний UX.'
                 }
             },
             {

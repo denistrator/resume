@@ -2,8 +2,8 @@
 
 English | [Русский](README_RU.md)
 
-Personal resume website for a Senior Magento Frontend Architect, Hyvä expert and performance
-engineer. The site presents professional experience, skills, achievements and contact details
+Personal resume website for a Senior Magento 2 Full-Stack Developer, Hyvä expert and performance
+engineer. The resume covers PHP modules, business logic, integrations and storefront development. The site presents professional experience, skills, achievements and contact details
 in English, Russian and Ukrainian.
 
 ## Features

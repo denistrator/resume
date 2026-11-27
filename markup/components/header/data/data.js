@@ -11,7 +11,7 @@ const data = {
             uk: 'Белевцов'
         },
         title1: {
-            default: 'Senior Magento Frontend Architect | Hyvä Expert | Performance Engineer'
+            default: 'Senior Magento 2 Full-Stack Developer | Hyvä Expert | Performance Engineer'
         },
         title2: {
             en: '10+ Years Experience',

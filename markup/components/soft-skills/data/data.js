@@ -18,9 +18,9 @@ const data = {
                     uk: 'Технічне лідерство та менторство'
                 },
                 description: {
-                    en: 'Spearhead architectural direction and provide technical mentorship to elevate team capabilities in Hyvä, Alpine.js, and complex backend debugging.',
-                    ru: 'Задаю архитектурное направление и провожу техническое менторство, повышая компетенции команды в Hyvä, Alpine.js и отладке сложных бэкенд-проблем.',
-                    uk: 'Визначаю архітектурний напрямок та провожу технічне менторство, підвищуючи компетенції команди в Hyvä, Alpine.js та налагодженні складних бекенд-проблем.'
+                    en: 'Spearhead architectural direction and provide technical mentorship to elevate team capabilities across Magento PHP modules, Hyvä, Alpine.js, and complex backend debugging.',
+                    ru: 'Задаю архитектурное направление и провожу техническое менторство, повышая компетенции команды в PHP-модулях Magento, Hyvä, Alpine.js и отладке сложных бэкенд-проблем.',
+                    uk: 'Визначаю архітектурний напрямок та провожу технічне менторство, підвищуючи компетенції команди у PHP-модулях Magento, Hyvä, Alpine.js та налагодженні складних бекенд-проблем.'
                 }
             },
             {
@@ -54,9 +54,9 @@ const data = {
                     uk: 'Відповідальність за результат'
                 },
                 description: {
-                    en: 'Take full ownership of project outcomes from discovery through deployment, proactively communicating risks and ensuring alignment with business objectives.',
-                    ru: 'Беру полную ответственность за результаты проектов — от исследования до деплоя. Проактивно коммуницирую риски и обеспечиваю соответствие решений бизнес-целям.',
-                    uk: 'Беру повну відповідальність за результати проєктів — від дослідження до деплою. Проактивно комунікую ризики та забезпечую відповідність рішень бізнес-цілям.'
+                    en: 'Take full ownership of Magento backend and storefront delivery from discovery through deployment, proactively communicating risks and ensuring alignment with business objectives.',
+                    ru: 'Беру полную ответственность за разработку серверной части и витрины Magento — от исследования до деплоя. Проактивно коммуницирую риски и обеспечиваю соответствие решений бизнес-целям.',
+                    uk: 'Беру повну відповідальність за розробку серверної частини та вітрини Magento — від дослідження до деплою. Проактивно комунікую ризики та забезпечую відповідність рішень бізнес-цілям.'
                 }
             }
         ]

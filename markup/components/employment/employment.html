@@ -15,8 +15,8 @@
                 {{#if endDate}} — <time data-i18n-attr="datetime:employment.items.{{@index}}.endDate" datetime="{{endDate}}">{{endDate}}</time>{{else}} — <span data-i18n="employment.items.{{@index}}.present">present</span>{{/if}}
             </span>
             {{#if company}}
-            <p class="employment-company" data-i18n="employment.items.{{@index}}.company">
-                {{{company.en}}}{{#if location}}, {{{location.en}}}{{/if}}
+            <p class="employment-company">
+                <span data-i18n="employment.items.{{@index}}.company">{{{company.en}}}</span>{{#if location}}, <span data-i18n="employment.items.{{@index}}.location">{{{location.en}}}</span>{{/if}}
             </p>
             {{/if}}
         </li>

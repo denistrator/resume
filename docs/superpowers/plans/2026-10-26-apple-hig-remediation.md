@@ -248,8 +248,9 @@ wide layout. This is the plan's explicit layout recommendation, subject to visua
 **Consumes:** bounded translation loading and shared status-node contract.
 **Produces:** `.language-select`, locale-preserving content and accurate structural labels.
 
-- [ ] Reproduce company/location loss through en → ru → uk → en before modifying the template.
-- [ ] Translate company and location in separate child spans. Keep the comma outside the
+- [x] Reproduce company/location loss through en → ru → uk → en before modifying the template.
+- [x] Translate company and location in separate child spans (completed during the 2026-11-27
+  full-stack content/PDF alignment). Keep the comma outside the
   translated values and only render it when location exists:
 
 ```handlebars

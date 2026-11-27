@@ -6,11 +6,23 @@ const data = {
             uk: 'Досвід роботи'
         },
         description: {
-            en: 'Magento 2 Frontend Developer | 10+ Years Experience',
-            ru: 'Magento 2 Frontend-разработчик | 10+ лет опыта',
-            uk: 'Magento 2 Frontend-розробник | 10+ років досвіду'
+            en: 'Magento full-stack development with 10+ years of experience: PHP modules and business logic, third-party integrations, and Magento 2 Luma/Hyvä storefronts.',
+            ru: 'Full-stack разработка на Magento: 10+ лет опыта, PHP-модули и бизнес-логика, сторонние интеграции и витрины Magento 2 на Luma/Hyvä.',
+            uk: 'Full-stack розробка на Magento: 10+ років досвіду, PHP-модулі та бізнес-логіка, сторонні інтеграції й вітрини Magento 2 на Luma/Hyvä.'
         },
         items: [
+            {
+                title: {
+                    en: 'Magento Modules & Storefront Behavior',
+                    ru: 'Модули Magento и работа витрины',
+                    uk: 'Модулі Magento та робота вітрини'
+                },
+                description: {
+                    en: 'Developed custom Magento 2 modules and PHP business logic, using dependency injection, plugins and ViewModels to connect backend functionality and data with storefront behavior. Worked with MySQL and debug issues across PHP modules and the storefront to meet business requirements.',
+                    ru: 'Разрабатываю собственные модули Magento 2 и бизнес-логику на PHP, используя внедрение зависимостей, плагины и ViewModels для связи серверной функциональности и данных с поведением витрины. Работаю с MySQL и отлаживаю проблемы в PHP-модулях и витрине с учётом бизнес-требований.',
+                    uk: 'Розробляю власні модулі Magento 2 та бізнес-логіку на PHP, використовуючи впровадження залежностей, плагіни й ViewModels для зв’язку серверної функціональності та даних із поведінкою вітрини. Працюю з MySQL і налагоджую проблеми в PHP-модулях та вітрині з урахуванням бізнес-вимог.'
+                }
+            },
             {
                 title: {
                     en: 'Themes Architecture',
@@ -30,9 +42,9 @@ const data = {
                     uk: 'Управління екосистемою модулів'
                 },
                 description: {
-                    en: 'Spearheaded integration and deep customization of complex 3rd-party modules and themes, ensuring seamless compatibility with core business logic and frontend requirements — zero breaking changes across deployments.',
-                    ru: 'Вёл интеграцию и глубокую кастомизацию сложных сторонних модулей и тем, обеспечивая бесшовную совместимость с бизнес-логикой и фронтенд-требованиями — ноль критических изменений при деплоях.',
-                    uk: 'Керував інтеграцією та глибокою кастомізацією складних сторонніх модулів і тем, забезпечуючи безшовну сумісність з бізнес-логікою та фронтенд-вимогами — нуль критичних змін при деплоях.'
+                    en: 'Spearheaded integration and deep customization of complex 3rd-party modules and themes, aligning PHP business logic with storefront requirements and debugging integration issues — zero breaking changes across deployments.',
+                    ru: 'Вёл интеграцию и глубокую кастомизацию сложных сторонних модулей и тем, согласуя бизнес-логику на PHP с требованиями витрины и отлаживая проблемы интеграции — ноль критических изменений при деплоях.',
+                    uk: 'Керував інтеграцією та глибокою кастомізацією складних сторонніх модулів і тем, узгоджуючи бізнес-логіку на PHP з вимогами вітрини та налагоджуючи проблеми інтеграції — нуль критичних змін при деплоях.'
                 }
             },
             {

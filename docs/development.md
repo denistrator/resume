@@ -45,7 +45,19 @@ Edit `markup/components/<component>/data/data.js`. Add English, Russian and Ukra
 or a sole `default` value for content shared across languages. Keep the component root key
 identical to its folder. Follow [the localization guide](i18n-pattern.md), including the camelCase
 runtime namespace for a hyphenated folder. Keep template array positions and translation keys aligned.
-PDF content must be updated separately under `markup/static/misc/media/`.
+PDF downloads under `markup/static/misc/media/` are manual exports of the built resume page,
+not outputs of the TARS build. After changing resume content:
+
+1. Build and serve `builds/` over HTTP; choose the required locale and reload to verify its
+   saved-language load, title and complete employment location.
+2. In Chrome, use Save as PDF, A4 portrait, default margins, 95% custom scale, with headers,
+   footers and background graphics off. The 2026-11-27 exports use these settings and are four
+   pages per locale. Restore the browser's default scale after exporting.
+3. Inspect every rendered page for glyphs, clipping and heading/item breaks, and verify the
+   extracted text and email link. Print-only fragmentation guards keep section summaries and
+   list items together where possible.
+4. Replace each existing `Belevtsov Denis - Resume-<locale>.pdf` source file, then rebuild to
+   copy the replacements into production output. A successful build alone does not verify PDFs.
 
 ### Components and interactions
 

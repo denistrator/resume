@@ -103,6 +103,21 @@ button {
         page-break-inside: avoid;
     }
 
+    .section-title,
+    .section .desc,
+    .section h3 {
+        break-after: avoid-page;
+        break-inside: avoid-page;
+    }
+
+    .experience-item,
+    .achievements-item,
+    .employment-item,
+    .soft-skills-item,
+    .skills-item {
+        break-inside: avoid-page;
+    }
+
     a[href]:after {
         content: none !important;
     }
