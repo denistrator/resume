@@ -2,7 +2,7 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Sections 1–4 approved. Section 5 is next.
+**Status:** Sections 1–5 approved. Section 6 is next.
 
 **Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
@@ -320,6 +320,12 @@ Preserve:
 - Connecting application views and user interactions to data.
 
 This entry establishes the candidate's broader web development background before the long-term Magento specialization.
+
+### Section 5 review checkpoint
+
+- The three roles retain their titles, order, employers, locations and dates.
+- The StudioRaz bullets foreground reusable architecture adopted by 12 storefronts, PHP business logic, REST APIs, checkout work and ownership of frontend standards.
+- React and WordPress remain under current freelance work. Vanilla JavaScript and Angular remain under the earlier freelance role. Stakeholder examples belong in Technical Leadership unless evidence ties a specific example to an employer.
 
 ---
 
