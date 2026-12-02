@@ -2,7 +2,7 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Sections 1 and 2 approved. Section 3 is next.
+**Status:** Sections 1–3 approved. Section 4 is next.
 
 **Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
@@ -158,6 +158,15 @@ Structured and expanded technical competency inventory.
 
 Verified language proficiency.
 
+### Reading order and layout
+
+| Surface | Order |
+| --- | --- |
+| Wide screens | Sections 01–06 in the main column. Technical Skills (07) and Languages (08) in the sidebar. |
+| Narrow screens and print | One column in numbered order, from Employment History to Languages. |
+
+Use the numbered order in the HTML so keyboard and assistive-technology navigation follow the same sequence as print. Sections 05 and 06 are added when their content is approved in the corresponding plan sections.
+
 ## 3.2. Information hierarchy
 
 The most important information must appear first.
@@ -172,6 +181,14 @@ A recruiter reviewing the resume for 10–20 seconds should immediately understa
 - Suitability for broader Full-Stack positions.
 
 The new sections must expand the existing professional narrative rather than make the resume feel like several disconnected resumes combined into one.
+
+### Section 3 review checkpoint
+
+- **Employment History** owns role titles, dates, employers, and role-specific work. **Selected Achievements** owns the strongest measured outcomes.
+- **Magento Engineering Experience** explains the implementation behind the specialization. **Technical Leadership** covers architectural decisions, reviews, mentoring, and ownership.
+- **Modern Full-Stack Development** adds commercial and independent context. **AI-Assisted Engineering** covers workflows and developer-led verification.
+- **Technical Skills** provides a scannable index. **Languages** keeps current proficiency separate from the dated TOEFL result.
+- The named Job Application Tracker is deferred in [the Projects backlog](../../../BACKLOG.md).
 
 ---
 
