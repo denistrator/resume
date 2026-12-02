@@ -2,7 +2,7 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Section 1 approved. Section 2 is next.
+**Status:** Sections 1 and 2 approved. Section 3 is next.
 
 **Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
@@ -67,7 +67,7 @@ The current resume underrepresents:
 
 ## 2.2. Target positioning
 
-Present the candidate as an experienced Full-Stack Developer whose strongest commercial specialization is Magento and Hyvä. Use Adobe Commerce to identify the broader ecosystem. Present the candidate as an experienced Full-Stack Software Developer whose strongest commercial specialization is Magento and Adobe Commerce, with additional capabilities across modern web development technologies.
+Present the candidate as an experienced Full-Stack Developer whose strongest commercial specialization is Magento and Hyvä. Use Adobe Commerce to identify the broader ecosystem.
 
 The candidate should be relevant to opportunities involving:
 
@@ -103,6 +103,12 @@ Avoid presenting the candidate as:
 - An expert in every listed technology.
 - A generalist without a clear specialization.
 - A developer whose primary competency is operating AI tools.
+
+### Section 2 review checkpoint
+
+- The website now uses the localized **Full-Stack Developer** headline and the shared **Magento · PHP · React · Vue.js** subtitle. The browser title uses the single-field version.
+- The supporting copy assigns **10+ years** to commercial web development, applies senior positioning to Magento and Hyvä, and distinguishes commercial React from independent Vue.js. Historical job titles remain intact.
+- PDF exports are due in Section 15. Djinni changes are reviewed in Section 18.
 
 ---
 

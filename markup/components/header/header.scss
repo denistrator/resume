@@ -54,6 +54,15 @@ $links-size: 40px !default;
         }
     }
 
+    &-stack {
+        margin: 2px 0 0;
+        color: var(--color-text-muted);
+
+        @media (min-width: 768px) {
+            text-align: center;
+        }
+    }
+
     &-summary {
         max-width: 72ch;
         margin: 10px auto 0;
