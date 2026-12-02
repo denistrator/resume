@@ -9,12 +9,12 @@ const data = {
             {
                 code: 'en',
                 name: {en: 'English', ru: 'Английский', uk: 'Англійська'},
-                level: {en: 'B2 (upper intermediate)', ru: 'B2 (выше среднего)', uk: 'B2 (вище середнього)'},
+                level: {en: 'C1 (Advanced)', ru: 'C1 (продвинутый уровень)', uk: 'C1 (просунутий рівень)'},
                 toefl: {
                     title: {
-                        en: 'CEFR Level B2 and TOEFL iBT 90 / 120',
-                        ru: 'Уровень CEFR B2 и TOEFL iBT 90 / 120',
-                        uk: 'Рівень CEFR B2 та TOEFL iBT 90 / 120',
+                        en: 'TOEFL iBT test result: 90 / 120 (CEFR C1)',
+                        ru: 'Результат теста TOEFL iBT: 90 / 120 (CEFR C1)',
+                        uk: 'Результат тесту TOEFL iBT: 90 / 120 (CEFR C1)',
                     },
                     date: '27.06.2026',
                     sections: [
