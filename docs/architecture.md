@@ -80,13 +80,15 @@ variable is supplied, otherwise from local resolution. Project tasks also use or
 
 1. Clean generated output; prepare SVG/raster inputs and sprites.
 2. Compile SCSS, concatenate component mock data, and copy misc/font/image/separate assets.
-3. Generate `dev/translations.json` from component data.
+3. Generate `dev/translations.json`, `dev/sitemap.xml` and `dev/llms.txt`.
 4. Process JavaScript and compile page templates.
 
 `main:build` starts with that pipeline, then runs the Git-index public-repository check,
 modifies HTML and optimizes images, copies staging files to `builds/` excluding `temp/`,
 compresses CSS and runs `inline-source`. Archiving is configured off.
 The stylesheet link has `inline`, so production HTML embeds CSS. JavaScript remains external.
+Both deployments use the same canonical URL, structured data and social metadata.
+See [crawlability and SEO](seo.md) for discovery assets and host behavior.
 The standalone `minify-html`, `webp-lossless` and FTP `deploy` user tasks are not called by
 `main:build`; normal HTML minification is handled by `html:modify-html`.
 

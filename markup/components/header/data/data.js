@@ -1,5 +1,12 @@
 const data = {
     header: {
+        links: {
+            github: 'https://github.com/denistrator/',
+            linkedin: 'https://www.linkedin.com/in/denistrator/',
+            djinni: 'https://djinni.co/q/6e7940584a/',
+            telegram: 'https://t.me/denistrator'
+        },
+        pdfBaseName: 'Belevtsov Denis - Resume',
         name: {
             en: 'Denis',
             ru: 'Денис',

@@ -117,6 +117,8 @@ theme-color metadata and temporary print appearance. Keep that state synchronize
 
 ## Builder and style conventions
 
+Use `resume` in English copy, documentation and tool output. Capitalize it according to the surrounding text.
+
 `gulpfile.js` initializes the global `tars` through `tars/tars.js`, then registers system and
 user tasks. `tars.require()` resolves CLI-owned packages when `process.env.npmRoot` is set;
 ordinary `require()` resolves local dependencies. `tars.flags`, `tars.options`, `tars.config`,

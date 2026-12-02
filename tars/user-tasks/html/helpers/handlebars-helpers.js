@@ -3,6 +3,7 @@
 const Handlebars = tars.packages.handlebars;
 const fs = require('fs');
 const path = require('path');
+const { canonicalUrl, imageUrl, profilePage } = require('../../helpers/resume-seo');
 
 const translationsPath = path.resolve(process.cwd(), tars.config.devPath, 'translations.json');
 let translations = null;
@@ -31,6 +32,19 @@ function getNestedValue(obj, keyPath) {
 }
 
 const handlebarsHelpers = {
+    resumeCanonical() {
+        return canonicalUrl;
+    },
+
+    resumeSocialImage() {
+        return imageUrl;
+    },
+
+    resumeProfileJson(options) {
+        const json = JSON.stringify(profilePage(options.data.root)).replace(/</g, '\\u003c');
+        return new Handlebars.SafeString(json);
+    },
+
     PhosphorIcon(options) {
         const { iconName, className = `icon__${iconName}`, iconWidth = 24, iconHeight = 24 } = options.hash;
 

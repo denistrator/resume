@@ -7,6 +7,7 @@ const data = {
         },
         items: [
             {
+                code: 'en',
                 name: {en: 'English', ru: 'Английский', uk: 'Англійська'},
                 level: {en: 'B2 (upper intermediate)', ru: 'B2 (выше среднего)', uk: 'B2 (вище середнього)'},
                 toefl: {
@@ -41,10 +42,12 @@ const data = {
                 }
             },
             {
+                code: 'uk',
                 name: {en: 'Ukrainian', ru: 'Украинский', uk: 'Українська'},
                 level: {en: 'Native', ru: 'Родной', uk: 'Рідна'}
             },
             {
+                code: 'ru',
                 name: {en: 'Russian', ru: 'Русский', uk: 'Російська'},
                 level: {en: 'Native', ru: 'Родной', uk: 'Рідна'}
             }

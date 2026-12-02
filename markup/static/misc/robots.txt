@@ -1,0 +1,8 @@
+User-agent: *
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+Allow: /
+
+Sitemap: https://denistrator.github.io/resume/sitemap.xml
+Sitemap: https://resume-56q.pages.dev/sitemap.xml

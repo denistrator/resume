@@ -33,7 +33,7 @@ module.exports = () => {
                 'images:move-general-img',
                 'js:move-separate',
             ],
-            'build-translations',
+            ['build-translations', 'build-resume-discovery'],
             ['js:processing', 'html:compile-templates'],
             cb,
         );

@@ -26,7 +26,7 @@ module.exports = () => {
         }
 
         runSequence(
-            'build-translations',
+            ['build-translations', 'build-resume-discovery'],
             'html:concat-mocks-data',
             'html:compile-templates',
             () => {}
