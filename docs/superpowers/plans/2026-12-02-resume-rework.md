@@ -2,7 +2,7 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Sections 1–6 approved. Section 7 is next.
+**Status:** Sections 1–7 approved. Section 8 is next.
 
 **Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
@@ -479,6 +479,12 @@ Do not remove important Magento-specific terminology merely to make the resume m
 Do not convert Magento-specific experience into unsupported claims about other platforms.
 
 The section should demonstrate that the candidate's broader architectural capabilities originate from real commercial engineering experience.
+
+### Section 7 review checkpoint
+
+- The six planned engineering groups appear in English, Russian, and Ukrainian using the existing section layout.
+- Adobe Commerce describes the extension ecosystem. Magento 1 and 2 identify the module development experience, with dependency injection, plugins, and ViewModels scoped to Magento 2.
+- The section describes engineering work and tools. The quantified performance and delivery results remain under Selected Achievements.
 
 ---
 
