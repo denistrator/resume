@@ -1,15 +1,13 @@
-# humanstxt.org/
-# The humans responsible & technologies
+/* TEAM */
+    Denis Belevtsov — resume owner and site maintainer
+    GitHub: https://github.com/denistrator/
+    LinkedIn: https://www.linkedin.com/in/denistrator/
 
-# TEAM
-
-    <name> -- <role> -- <twitter>
-
-# THANKS
-
-    <name>
-
-# TECHNOLOGIES
-
-    HTML5, CSS3, JS
-    
+/* SITE */
+    Canonical resume: https://denistrator.github.io/resume/
+    Cloudflare Pages mirror: https://resume-56q.pages.dev/
+    Source: https://github.com/denistrator/resume
+    Languages: English, Russian, Ukrainian
+    Build: TARS 1.15.1, Gulp 4, Handlebars, Sass, PostCSS, Babel, Terser
+    Frontend: HTML, CSS, vanilla JavaScript, Phosphor SVG icons
+    Hosting: Cloudflare Pages and GitHub Pages

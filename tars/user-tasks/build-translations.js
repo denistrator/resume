@@ -4,15 +4,10 @@ const gulp = tars.packages.gulp;
 const notifier = tars.helpers.notifier;
 const fs = require('fs');
 const path = require('path');
+const readComponentData = require('./helpers/read-component-data');
 
 const LANGS = ['en', 'ru', 'uk'];
 const componentsDir = path.resolve(process.cwd(), 'markup/components');
-
-function loadDataFile(filePath) {
-    const content = fs.readFileSync(filePath, 'utf8');
-    const fn = new Function(`${content}; return data;`);
-    return expandDefaults(fn());
-}
 
 function expandDefaults(obj) {
     if (!obj || typeof obj !== 'object') {
@@ -98,7 +93,7 @@ function collectComponentTranslations() {
             continue;
         }
 
-        const data = loadDataFile(dataPath);
+        const data = expandDefaults(readComponentData(dataPath));
         const componentPrefix = toCamelCase(componentName);
 
         if (data[componentName] === undefined) {

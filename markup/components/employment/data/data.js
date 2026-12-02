@@ -17,6 +17,7 @@ const data = {
                     ru: 'Самозанятый',
                     uk: 'Самозайнятий'
                 },
+                selfEmployed: true,
                 startDate: '2026-04',
                 startDateLabel: {
                     en: 'April 2026',
@@ -99,6 +100,7 @@ const data = {
                     ru: 'Самозанятый',
                     uk: 'Самозайнятий'
                 },
+                selfEmployed: true,
                 startDate: '2015',
                 endDate: '2017-04',
                 endDateLabel: {

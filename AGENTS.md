@@ -45,7 +45,8 @@ Do not claim lint or browser checks passed unless actually run.
 
 - `markup/pages/index.html`: page composition; `_template.html` is a scaffold, not an output page.
 - `markup/components/<name>/`: HTML partials, optional SCSS and browser JS, `data/data.js`.
-- `markup/static/scss/entry/main.scss`: actual CSS entry, importing service/common styles and components.
+- `markup/static/scss/entry/main.scss`: resume stylesheet entry, importing service/common styles and components.
+- `markup/static/scss/entry/404.scss`: error-page styles layered after the main stylesheet on the 404 page.
 - `markup/static/scss/entry/partials/_components.scss`: register component styles here.
 - `markup/static/scss/common.scss` and `common/`: shared layout, typography, browser UI.
 - `markup/static/scss/vars.scss`: light/dark CSS custom properties and SCSS typography variables.
@@ -116,6 +117,8 @@ Runtime logic lives in `header/reading-mode-toggle.js` and owns the native
 theme-color metadata and temporary print appearance. Keep that state synchronized.
 
 ## Builder and style conventions
+
+Use `resume` in English copy, documentation and tool output. Capitalize it according to the surrounding text.
 
 `gulpfile.js` initializes the global `tars` through `tars/tars.js`, then registers system and
 user tasks. `tars.require()` resolves CLI-owned packages when `process.env.npmRoot` is set;

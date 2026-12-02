@@ -80,13 +80,16 @@ variable is supplied, otherwise from local resolution. Project tasks also use or
 
 1. Clean generated output; prepare SVG/raster inputs and sprites.
 2. Compile SCSS, concatenate component mock data, and copy misc/font/image/separate assets.
-3. Generate `dev/translations.json` from component data.
+3. Generate `dev/translations.json`, `dev/sitemap.xml` and `dev/llms.txt`.
 4. Process JavaScript and compile page templates.
 
 `main:build` starts with that pipeline, then runs the Git-index public-repository check,
 modifies HTML and optimizes images, copies staging files to `builds/` excluding `temp/`,
 compresses CSS and runs `inline-source`. Archiving is configured off.
-The stylesheet link has `inline`, so production HTML embeds CSS. JavaScript remains external.
+The stylesheet links have `inline`, so production HTML embeds the styles each page uses. The
+resume loads its JavaScript bundle separately.
+Both deployments use the same canonical URL, structured data and social metadata.
+See [crawlability and SEO](seo.md) for discovery assets and host behavior.
 The standalone `minify-html`, `webp-lossless` and FTP `deploy` user tasks are not called by
 `main:build`; normal HTML minification is handled by `html:modify-html`.
 
@@ -130,6 +133,9 @@ component styles and final extra rules. The service partial imports mixins, gene
 styles, fonts, `vars.scss`, GUI and `common.scss`. `common.scss` is shared styling imported
 into the entry; it is not an independently compiled application entry.
 Register new component imports in `entry/partials/_components.scss`.
+`entry/404.scss` compiles separately and contains only error-page styles. The 404 template loads
+the main stylesheet first and the 404 stylesheet second. Production embeds both so styling
+works at nested missing paths on both deployments.
 Do not hand-edit generated sprite styles or the builder-managed service partial.
 
 `vars.scss` defines light tokens on `:root`, dark overrides on `[data-theme="dark"]`,

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="robots" content="noindex">
+    <title>Page not found | {{t 'header.name'}} {{t 'header.surname'}}</title>
+    <link rel="icon" type="image/png" href="{{resumeSocialImage}}">
+    <link href="%=static=%css/main%=hash=%%=min=%.css" rel="stylesheet" type="text/css" media="all" inline>
+    <link href="%=static=%css/404%=hash=%%=min=%.css" rel="stylesheet" type="text/css" media="all" inline>
+    {{> before-page-content/theme-switcher}}
+</head>
+
+<body class="page not-found">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="page-wrapper">
+    <div class="container">
+        {{> header/header-compact}}
+    </div>
+    <main id="main-content" class="container not-found-layout" tabindex="-1">
+        <div class="not-found-content">
+            <h1 class="not-found-title">Page not found</h1>
+            <p>The requested page or file could not be found.</p>
+            <a class="not-found-link" href="{{resumeCanonical}}">Go to the resume</a>
+        </div>
+        {{> not-found/owl}}
+    </main>
+</div>
+
+</body>
+
+</html>
