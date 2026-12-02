@@ -2,7 +2,9 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Planning only. Implementation is paused pending a separate instruction. Review and reconcile the partial working-tree edits before resuming.
+**Status:** Section 1 approved. Section 2 is next.
+
+**Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
 **Goal:** Present a Full-Stack Developer with 10+ years of commercial web development and established senior Magento and Hyvä expertise. Deliver an eight-section website, three matching PDF downloads and a ready-to-apply Djinni reconciliation report.
 
@@ -34,7 +36,12 @@ The updated resume must:
 - Improve information hierarchy and recruiter readability.
 - Maintain professional visual consistency across website and PDF versions.
 
-This task is a content, information architecture, professional positioning, and design specification. Technical implementation decisions are outside the scope of this document.
+### Section 1 review checkpoint
+
+- **Positioning:** Use 10+ years for total commercial web development. Preserve senior Magento and Hyvä expertise, historical titles, and verified achievements. Identify the context for broader skills before publishing them.
+- **Deliverables:** Produce an eight-section resume on the existing website, matching English, Russian, and Ukrainian PDFs, and consistent machine-readable content. Prepare the Djinni field comparison for separate approval. Record Job Application Tracker in the Projects backlog.
+- **Baseline:** The working tree was clean when this review began. The resume currently leads with Magento and already shows English at C1. The latest Djinni read showed `Full-Stack Developer / Magento, PHP, React, Vue.js`. Use this observed value as the baseline for the eventual comparison.
+- **Approval:** The candidate approved the objective and deliverable scope. Section 2 covers the headline, subtitle, and positioning.
 
 ---
 
