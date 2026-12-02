@@ -26,9 +26,9 @@ const data = {
             default: 'Magento · PHP · React · Vue.js'
         },
         summary: {
-            en: '10+ years of commercial web development with senior-level Magento and Hyvä expertise. Delivered 20+ Magento 2 storefronts and migrated 5+ projects from Luma to Hyvä. Built React interfaces for clients and used Vue.js in independent development.',
-            ru: '10+ лет коммерческой веб-разработки, включая работу с Magento и Hyvä на уровне Senior. Реализовал фронтенд для 20+ магазинов на Magento 2 и перевёл 5+ проектов с Luma на Hyvä. Разрабатывал интерфейсы на React для клиентов и использовал Vue.js в самостоятельной разработке.',
-            uk: '10+ років комерційної веброзробки, зокрема роботи з Magento та Hyvä на рівні Senior. Реалізував фронтенд для 20+ магазинів на Magento 2 і перевів 5+ проєктів із Luma на Hyvä. Розробляв інтерфейси на React для клієнтів і використовував Vue.js у самостійній розробці.'
+            en: 'Full-Stack Developer with 10+ years of commercial web development and senior-level expertise in Magento and Hyvä. Delivered 20+ Magento 2 storefronts, led performance work across 10+ enterprise projects, and built a shared theme library adopted by 12 storefronts. Developed PHP modules and REST API integrations for e-commerce, built React interfaces for clients, and used Vue.js in independent application development.',
+            ru: 'Full-stack разработчик с 10+ годами коммерческой веб-разработки и опытом работы с Magento и Hyvä на уровне Senior. Реализовал фронтенд для 20+ магазинов на Magento 2, руководил оптимизацией производительности в 10+ корпоративных проектах и создал общую библиотеку тем для 12 магазинов. Разрабатывал PHP-модули и интеграции через REST API для электронной коммерции, создавал интерфейсы на React для клиентов и использовал Vue.js в самостоятельной разработке приложений.',
+            uk: 'Full-stack розробник із 10+ роками комерційної веброзробки й досвідом роботи з Magento та Hyvä на рівні Senior. Реалізував фронтенд для 20+ магазинів на Magento 2, керував оптимізацією продуктивності у 10+ корпоративних проєктах і створив спільну бібліотеку тем для 12 магазинів. Розробляв PHP-модулі та інтеграції через REST API для електронної комерції, створював інтерфейси на React для клієнтів і використовував Vue.js у самостійній розробці застосунків.'
         },
         locationText: {
             en: 'Remote, Odesa, Ukraine',

@@ -2,7 +2,7 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Sections 1–3 approved. Section 4 is next.
+**Status:** Sections 1–4 approved. Section 5 is next.
 
 **Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
@@ -239,6 +239,12 @@ Do not add unverified contact information.
 Do not introduce an explicit preferred-working-format statement into the professional summary or career positioning.
 
 The existing location information may be retained.
+
+### Section 4 review checkpoint
+
+- Grouped the name, role, technology subtitle, and location above the professional summary. The profile and action controls retain their existing behavior.
+- The summary now foregrounds **20+ storefronts**, **10+ enterprise projects**, and a shared theme library used by **12 storefronts**. It distinguishes commercial React interfaces from independent Vue.js development.
+- The canonical resume URL is visible and clickable in print. The three downloadable PDFs will be regenerated in Section 15.
 
 ---
 
