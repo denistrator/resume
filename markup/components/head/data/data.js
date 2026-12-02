@@ -1,14 +1,14 @@
 const data = {
     head: {
         title: {
-            en: 'Denis Belevtsov — Senior Magento 2 Full-Stack Developer (Hyvä)',
-            ru: 'Денис Белевцов — Старший full-stack разработчик Magento 2 (Hyvä)',
-            uk: 'Денис Белевцов — Старший full-stack розробник Magento 2 (Hyvä)'
+            en: 'Denis Belevtsov — Full-Stack Developer | Magento, PHP, React, Vue.js',
+            ru: 'Денис Белевцов — Full-stack разработчик | Magento, PHP, React, Vue.js',
+            uk: 'Денис Белевцов — Full-stack розробник | Magento, PHP, React, Vue.js'
         },
         description: {
-            en: 'Senior Magento 2 Full-Stack Developer with 10+ years in Magento. PHP modules, MySQL, checkout integrations and storefront migrations from Luma to Hyvä.',
-            ru: 'Старший full-stack разработчик Magento 2. Опыт работы с Magento — 10+ лет. Модули на PHP, MySQL, интеграции при оформлении заказа и переход с Luma на Hyvä.',
-            uk: 'Старший full-stack розробник Magento 2. Досвід роботи з Magento — 10+ років. Модулі на PHP, MySQL, інтеграції під час оформлення замовлення й перехід із Luma на Hyvä.'
+            en: 'Full-Stack Developer with 10+ years of commercial web development. Senior Magento and Hyvä expertise, PHP, MySQL, commercial React and independent Vue.js development.',
+            ru: 'Full-stack разработчик с 10+ годами коммерческой веб-разработки. Magento и Hyvä на уровне Senior, PHP, MySQL, коммерческая разработка на React и самостоятельная работа с Vue.js.',
+            uk: 'Full-stack розробник із 10+ роками комерційної веброзробки. Magento й Hyvä на рівні Senior, PHP, MySQL, комерційна розробка на React і самостійна робота з Vue.js.'
         }
     }
 };

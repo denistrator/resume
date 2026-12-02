@@ -7,43 +7,40 @@ const data = {
         },
         groups: [
             {
-                title: {default: 'Magento'},
+                title: {default: 'Magento & Adobe Commerce'},
                 list: [
                     [{
-                        en: 'Magento 2 module development',
-                        ru: 'Разработка модулей Magento 2',
-                        uk: 'Розробка модулів Magento 2'
+                        en: 'Magento 1/2 themes and custom modules',
+                        ru: 'Темы и собственные модули Magento 1/2',
+                        uk: 'Теми й власні модулі Magento 1/2'
                     }],
                     [{
-                        en: 'Dependency injection (DI), plugins and view models',
-                        ru: 'Внедрение зависимостей (DI), плагины и модели представления',
-                        uk: 'Впровадження залежностей (DI), плагіни та моделі представлення'
+                        en: 'Dependency injection (DI), plugins, ViewModels',
+                        ru: 'Внедрение зависимостей (DI), плагины, ViewModels',
+                        uk: 'Впровадження залежностей (DI), плагіни, ViewModels'
                     }],
                     [{
                         en: 'XML layouts, theme inheritance and fallback',
                         ru: 'XML-макеты, наследование тем и механизм fallback',
                         uk: 'XML-макети, успадкування тем і механізм fallback'
                     }],
-                    [{default: 'Magento UI library, Blank, Luma'}],
+                    [{default: 'Magento UI library'}, {default: 'Blank'}, {default: 'Luma'}],
                     [{
-                        en: 'Extension customization (Mirasvit, Amasty, Ubertheme)',
-                        ru: 'Доработка расширений Mirasvit, Amasty и Ubertheme',
-                        uk: 'Доопрацювання розширень Mirasvit, Amasty та Ubertheme'
+                        en: 'Page Builder, widgets, UI components and email templates',
+                        ru: 'Page Builder, виджеты, компоненты интерфейса и шаблоны писем',
+                        uk: 'Page Builder, віджети, компоненти інтерфейсу та шаблони листів'
                     }],
                     [{
-                        en: 'Widgets, UI components and email templates',
-                        ru: 'Виджеты, компоненты интерфейса и шаблоны писем',
-                        uk: 'Віджети, компоненти інтерфейсу та шаблони листів'
+                        en: 'Checkout customization and extension integration',
+                        ru: 'Доработка оформления заказа и интеграция расширений',
+                        uk: 'Доопрацювання оформлення замовлення та інтеграція розширень'
                     }],
-                    [{default: 'RequireJS'}, {en: 'JavaScript mixins', ru: 'Миксины JavaScript', uk: 'Домішки JavaScript'}],
-                    [{en: 'Magento 1 themes and modules', ru: 'Темы и модули Magento 1', uk: 'Теми й модулі Magento 1'}]
-                ]
-            },
-            {
-                title: {en: 'Backend development', ru: 'Серверная разработка', uk: 'Серверна розробка'},
-                list: [
-                    [{default: 'PHP'}, {default: 'MySQL'}, {default: 'REST API'}],
-                    [{default: 'Composer'}, {default: 'Xdebug'}, {default: 'PHP DOM'}]
+                    [{default: 'Mirasvit'}, {default: 'Amasty'}, {default: 'Ubertheme'}],
+                    [{default: 'RequireJS'}, {
+                        en: 'JavaScript mixins',
+                        ru: 'Миксины JavaScript',
+                        uk: 'Міксини JavaScript'
+                    }]
                 ]
             },
             {
@@ -51,25 +48,120 @@ const data = {
                 list: [
                     [{default: 'Hyvä Themes'}, {default: 'Hyvä UI'}],
                     [{
-                        en: 'Hyvä compatibility modules',
-                        ru: 'Модули совместимости с Hyvä',
-                        uk: 'Модулі сумісності з Hyvä'
+                        en: 'Compatibility modules and Luma-to-Hyvä migrations',
+                        ru: 'Модули совместимости и переход с Luma на Hyvä',
+                        uk: 'Модулі сумісності й перехід із Luma на Hyvä'
                     }],
                     [{default: 'Alpine.js'}, {default: 'Tailwind CSS'}, {default: 'Magewire'}]
                 ]
             },
             {
-                title: {en: 'Frontend development', ru: 'Фронтенд-разработка', uk: 'Фронтенд-розробка'},
+                title: {
+                    en: 'Programming languages',
+                    ru: 'Языки программирования',
+                    uk: 'Мови програмування'
+                },
+                list: [[{default: 'PHP'}, {default: 'JavaScript (ES6+)'}, {default: 'TypeScript'}]]
+            },
+            {
+                title: {
+                    en: 'Backend and databases',
+                    ru: 'Серверная разработка и базы данных',
+                    uk: 'Серверна розробка й бази даних'
+                },
                 list: [
-                    [{default: 'JavaScript (ES6+)'}, {default: 'TypeScript'}],
-                    [{default: 'React'}, {default: 'Vue.js'}, {default: 'jQuery'}, {default: 'Knockout.js'}],
+                    [{default: 'REST API'}, {default: 'MySQL'}, {default: 'PHP DOM'}],
                     [{
-                        en: 'Web accessibility (WCAG) and right-to-left (RTL) layouts',
-                        ru: 'Веб-доступность (WCAG) и интерфейсы с письмом справа налево (RTL)',
-                        uk: 'Вебдоступність (WCAG) та інтерфейси з письмом справа наліво (RTL)'
+                        en: 'Object-oriented programming (OOP) and business logic',
+                        ru: 'Объектно-ориентированное программирование (ООП) и бизнес-логика',
+                        uk: 'Об’єктно-орієнтоване програмування (ООП) і бізнес-логіка'
+                    }]
+                ]
+            },
+            {
+                title: {
+                    en: 'Architecture and code quality',
+                    ru: 'Архитектура и качество кода',
+                    uk: 'Архітектура та якість коду'
+                },
+                list: [
+                    [{
+                        en: 'Modular architecture and reusable components',
+                        ru: 'Модульная архитектура и переиспользуемые компоненты',
+                        uk: 'Модульна архітектура й повторне використання компонентів'
                     }],
-                    [{default: 'SVG'}, {en: 'Icon fonts', ru: 'Иконочные шрифты', uk: 'Іконкові шрифти'}],
-                    [{default: 'Google PageSpeed Insights'}, {default: 'Core Web Vitals'}]
+                    [{
+                        en: 'Code review, debugging and regression checks',
+                        ru: 'Ревью кода, отладка и проверки на регрессии',
+                        uk: 'Рев’ю коду, налагодження та перевірки на регресії'
+                    }]
+                ]
+            },
+            {
+                title: {
+                    en: 'Performance engineering',
+                    ru: 'Оптимизация производительности',
+                    uk: 'Оптимізація продуктивності'
+                },
+                list: [
+                    [{default: 'Core Web Vitals'}, {default: 'Lighthouse'}],
+                    [{default: 'Google PageSpeed Insights'}],
+                    [{
+                        en: 'Rendering optimization and legacy frontend refactoring',
+                        ru: 'Оптимизация отрисовки и рефакторинг устаревшего фронтенда',
+                        uk: 'Оптимізація відображення сторінок і рефакторинг застарілого фронтенду'
+                    }]
+                ]
+            },
+            {
+                title: {
+                    en: 'Frontend and CMS',
+                    ru: 'Фронтенд и CMS',
+                    uk: 'Фронтенд і CMS'
+                },
+                list: [
+                    [{default: 'React.js'}, {default: 'Angular'}, {default: 'WordPress'}],
+                    [{
+                        en: 'Vue.js (independent development)',
+                        ru: 'Vue.js (независимая разработка)',
+                        uk: 'Vue.js (незалежна розробка)'
+                    }],
+                    [{default: 'jQuery'}, {default: 'Knockout.js'}],
+                    [{en: 'Semantic HTML', ru: 'Семантический HTML', uk: 'Семантичний HTML'}, {default: 'CSS'}]
+                ]
+            },
+            {
+                title: {
+                    en: 'UI and accessibility',
+                    ru: 'Интерфейсы и доступность',
+                    uk: 'Інтерфейси й доступність'
+                },
+                list: [
+                    [{
+                        en: 'Responsive layouts and web accessibility (WCAG)',
+                        ru: 'Адаптивная вёрстка и веб-доступность (WCAG)',
+                        uk: 'Адаптивна верстка й вебдоступність (WCAG)'
+                    }],
+                    [{default: 'SVG'}, {en: 'Icon fonts', ru: 'Иконочные шрифты', uk: 'Іконкові шрифти'}, {
+                        en: 'RTL layouts',
+                        ru: 'Интерфейсы с письмом справа налево (RTL)',
+                        uk: 'Інтерфейси з письмом справа наліво (RTL)'
+                    }]
+                ]
+            },
+            {
+                title: {
+                    en: 'AI-assisted engineering',
+                    ru: 'Разработка с поддержкой ИИ',
+                    uk: 'Розробка за підтримки ШІ'
+                },
+                list: [
+                    [{default: 'Codex'}, {default: 'Model Context Protocol (MCP)'}],
+                    [{
+                        en: 'AI-assisted planning, refactoring and code analysis',
+                        ru: 'Планирование, рефакторинг и анализ кода с помощью ИИ',
+                        uk: 'Планування, рефакторинг і аналіз коду за допомогою ШІ'
+                    }]
                 ]
             },
             {
@@ -79,9 +171,9 @@ const data = {
                     uk: 'Інструменти розробки та збирання'
                 },
                 list: [
-                    [{default: 'Docker'}, {default: 'DDEV'}],
-                    [{default: 'Vite'}, {default: 'npm'}, {default: 'Gulp'}, {default: 'Grunt'}],
                     [{default: 'Git'}, {default: 'GitHub Actions (CI/CD)'}],
+                    [{default: 'Docker'}, {default: 'DDEV'}, {default: 'Composer'}, {default: 'Xdebug'}],
+                    [{default: 'Vite'}, {default: 'npm'}, {default: 'Gulp'}, {default: 'Grunt'}, {default: 'Sass (SCSS)'}],
                     [{default: 'Jira'}, {default: 'Linux'}, {default: 'macOS'}, {default: 'Windows (WSL)'}]
                 ]
             }

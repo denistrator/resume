@@ -13,18 +13,19 @@ $links-size: 40px !default;
     }
 
     &-main {
-        margin-bottom: 20px;
+        margin-bottom: 24px;
         display: flex;
+        align-items: flex-start;
         justify-content: space-between;
-        gap: 12px;
+        gap: 20px;
 
         @media (max-width: 767px) {
             flex-direction: column;
         }
+    }
 
-        @media (min-width: 768px) {
-            margin-bottom: 50px;
-        }
+    &-identity {
+
     }
 
     &-name {
@@ -42,21 +43,34 @@ $links-size: 40px !default;
     }
 
     &-pos {
-        margin: 4px 0 0;
+        margin: 12px 0 0;
         color: var(--color-absolute);
         transition: color var(--transition-theme);
         font-size: 20px;
-        letter-spacing: .75px;
+        font-weight: 600;
 
         @media (min-width: 768px) {
             font-size: 24px;
-            text-align: center;
         }
+    }
+
+    &-stack {
+        margin: 2px 0 0;
+        color: var(--color-text-muted);
+    }
+
+    &-location {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 10px 0 0;
+        color: var(--color-text-muted);
+        font-size: 15px;
     }
 
     &-summary {
         max-width: 72ch;
-        margin: 10px auto 0;
+        margin: 0;
     }
 
     &-links {
@@ -101,14 +115,6 @@ $links-size: 40px !default;
             @media print {
                 max-width: initial;
                 border: none;
-            }
-
-            &--mobile-open {
-                @media (max-width: 767px) {
-                    &:hover {
-                        max-width: 302px;
-                    }
-                }
             }
 
             .label {

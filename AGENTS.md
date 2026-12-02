@@ -71,8 +71,9 @@ Keep Phosphor icons in `PhosphorIcon` and custom/local symbols in `Icon`; both a
 Keep the Phosphor license in `markup/static/misc/licenses/phosphor-icons.txt` synchronized on upgrades.
 
 The page includes head/pre-init scripts, header, sections, and footer. The main column contains employment history,
-selected achievements, engineering experience and technical leadership. The sidebar contains technical
-skills and languages. Preserve semantic headings, skip link, focus states, responsive and print behavior.
+selected achievements, Magento engineering experience, technical leadership, modern full-stack development and
+AI-assisted engineering. The sidebar contains technical skills and languages. Preserve semantic headings, skip
+link, focus states, responsive and print behavior.
 
 **JavaScript uses the concat workflow, not Webpack.** `js:processing` selects
 `js:concat-processing`; `webpack.config.js` is for the inactive modular workflow.

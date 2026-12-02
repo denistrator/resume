@@ -18,14 +18,17 @@ const data = {
             uk: 'Белевцов'
         },
         role: {
-            en: 'Senior Magento 2 Full-Stack Developer',
-            ru: 'Старший full-stack разработчик Magento 2',
-            uk: 'Старший full-stack розробник Magento 2'
+            en: 'Full-Stack Developer',
+            ru: 'Full-stack разработчик',
+            uk: 'Full-stack розробник'
+        },
+        stack: {
+            default: 'Magento · PHP · React · Vue.js'
         },
         summary: {
-            en: '10+ years in Magento development, from PHP modules and MySQL to third-party integrations and storefronts. Delivered 20+ Magento 2 storefronts and migrated 5+ projects from Luma to Hyvä.',
-            ru: '10+ лет занимаюсь разработкой на Magento: пишу модули на PHP, работаю с MySQL, подключаю сторонние сервисы и разрабатываю фронтенд. Реализовал фронтенд для 20+ магазинов на Magento 2 и перевёл не менее пяти проектов с Luma на Hyvä.',
-            uk: '10+ років розробляю рішення на Magento: пишу модулі на PHP, працюю з MySQL, інтегрую сторонні сервіси й розробляю фронтенд. Реалізував фронтенд для 20+ магазинів на Magento 2 і перевів щонайменше п’ять проєктів із Luma на Hyvä.'
+            en: 'Full-Stack Developer with 10+ years of commercial web development and senior-level expertise in Magento and Hyvä. Delivered 20+ Magento 2 storefronts, led performance work across 10+ enterprise projects, and built a shared theme library adopted by 12 storefronts. Developed PHP modules and REST API integrations for e-commerce, built React interfaces for clients, and used Vue.js in independent application development.',
+            ru: 'Full-stack разработчик с 10+ годами коммерческой веб-разработки и опытом работы с Magento и Hyvä на уровне Senior. Реализовал фронтенд для 20+ магазинов на Magento 2, руководил оптимизацией производительности в 10+ корпоративных проектах и создал общую библиотеку тем для 12 магазинов. Разрабатывал PHP-модули и интеграции через REST API для электронной коммерции, создавал интерфейсы на React для клиентов и использовал Vue.js в самостоятельной разработке приложений.',
+            uk: 'Full-stack розробник із 10+ роками комерційної веброзробки й досвідом роботи з Magento та Hyvä на рівні Senior. Реалізував фронтенд для 20+ магазинів на Magento 2, керував оптимізацією продуктивності у 10+ корпоративних проєктах і створив спільну бібліотеку тем для 12 магазинів. Розробляв PHP-модулі та інтеграції через REST API для електронної комерції, створював інтерфейси на React для клієнтів і використовував Vue.js у самостійній розробці застосунків.'
         },
         locationText: {
             en: 'Remote, Odesa, Ukraine',

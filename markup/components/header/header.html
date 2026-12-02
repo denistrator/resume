@@ -1,10 +1,18 @@
 <header class="header">
     <div class="header-main">
-        <h1 class="header-name">
-            <span data-i18n="header.name">{{t 'header.name'}}</span>
-            <br>
-            <span data-i18n="header.surname">{{t 'header.surname'}}</span>
-        </h1>
+        <div class="header-identity">
+            <h1 class="header-name">
+                <span data-i18n="header.name">{{t 'header.name'}}</span>
+                <br>
+                <span data-i18n="header.surname">{{t 'header.surname'}}</span>
+            </h1>
+            <p class="header-pos" data-i18n="header.role">{{t 'header.role'}}</p>
+            <p class="header-stack" data-i18n="header.stack">{{t 'header.stack'}}</p>
+            <p class="header-location">
+                {{PhosphorIcon iconName="map-pin" iconWidth="18" iconHeight="18"}}
+                <span data-i18n="header.locationText">{{t 'header.locationText'}}</span>
+            </p>
+        </div>
         <nav aria-label="Contact and actions">
             <ul class="header-links">
                 <li class="header-links-item header-links-item--email">
@@ -41,11 +49,10 @@
                         <span class="label" data-i18n="header.telegramLabel">{{t 'header.telegramLabel'}}</span>
                     </a>
                 </li>
-                <li class="header-links-item header-links-item--mobile-open">
-                    <span class="header-link">
-                        {{PhosphorIcon iconName="map-pin" className="header-icon" iconWidth="24" iconHeight="24"}}
-                        <span class="header-link-text" data-i18n="header.locationText">{{t 'header.locationText'}}</span>
-                    </span>
+                <li class="header-links-item only-print">
+                    <a href="{{resumeCanonical}}" class="header-link">
+                        <span class="header-link-text">{{resumeCanonical}}</span>
+                    </a>
                 </li>
                 <li class="header-links-item no-print">
                     <a href="media/{{header.pdfBaseName}}-{{langCode}}.pdf" class="header-link" data-i18n-attr="aria-label:header.pdfAria" aria-label="{{t 'header.pdfAria'}}">
@@ -81,10 +88,6 @@
             </ul>
         </nav>
     </div>
-
-    <p class="header-pos">
-        <span data-i18n="header.role">{{t 'header.role'}}</span>
-    </p>
 
     <p class="header-summary" data-i18n="header.summary">{{t 'header.summary'}}</p>
 </header>

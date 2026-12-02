@@ -32,9 +32,9 @@ const data = {
                 },
                 highlights: [
                     {
-                        en: 'Developed and customized Magento 2 stores, building PHP modules and extending storefront functionality.',
-                        ru: 'Разрабатывал и дорабатывал интернет-магазины на Magento 2: писал модули на PHP и расширял функциональность фронтенда.',
-                        uk: 'Розробляв і доопрацьовував інтернет-магазини на Magento 2: писав модулі на PHP й розширював функціональність фронтенду.'
+                        en: 'Built custom PHP modules and extended storefront features for Magento 2 clients.',
+                        ru: 'Разрабатывал PHP-модули и расширял функциональность фронтенда интернет-магазинов клиентов на Magento 2.',
+                        uk: 'Розробляв PHP-модулі й розширював функціональність фронтенду інтернет-магазинів клієнтів на Magento 2.'
                     },
                     {
                         en: 'Built interactive interfaces with React.js and customized WordPress sites to meet client requirements.',
@@ -73,19 +73,19 @@ const data = {
                 },
                 highlights: [
                     {
-                        en: 'Built a shared Magento 2 theme library adopted by 12 storefronts.',
-                        ru: 'Создал общую библиотеку тем Magento 2, которую использовали во фронтенде 12 магазинов.',
-                        uk: 'Створив спільну бібліотеку тем Magento 2, яку використали у фронтенді 12 магазинів.'
+                        en: 'Designed a shared Magento 2 theme library with reusable layouts and components, adopted by 12 storefronts.',
+                        ru: 'Спроектировал общую библиотеку тем Magento 2 с переиспользуемыми макетами и компонентами для 12 интернет-магазинов.',
+                        uk: 'Спроєктував спільну бібліотеку тем Magento 2 з багаторазовими макетами й компонентами для 12 інтернет-магазинів.'
                     },
                     {
-                        en: 'Developed custom PHP modules for Magento 2, integrated third-party services via REST APIs, and customized checkout logic and storefront flows.',
-                        ru: 'Разрабатывал модули на PHP для Magento 2, подключал сторонние сервисы через REST API и дорабатывал бизнес-логику и интерфейс оформления заказа.',
-                        uk: 'Розробляв модулі на PHP для Magento 2, підключав сторонні сервіси через REST API й доопрацьовував бізнес-логіку та інтерфейс оформлення замовлення.'
+                        en: 'Implemented business rules in custom Magento 2 PHP modules, integrated third-party services via REST APIs, and customized checkout logic and storefront flows.',
+                        ru: 'Реализовывал бизнес-логику в PHP-модулях Magento 2, подключал сторонние сервисы через REST API и дорабатывал логику и интерфейс оформления заказа.',
+                        uk: 'Реалізовував бізнес-логіку в PHP-модулях Magento 2, підключав сторонні сервіси через REST API й доопрацьовував логіку та інтерфейс оформлення замовлення.'
                     },
                     {
-                        en: 'Led frontend architectural decisions, reviewed code, and set storefront performance standards for the team.',
-                        ru: 'Отвечал за архитектурные решения во фронтенде, проверял код и определял для команды требования к производительности.',
-                        uk: 'Відповідав за архітектурні рішення у фронтенді, перевіряв код і визначав для команди вимоги до продуктивності.'
+                        en: 'Owned frontend architecture decisions, reviewed code, and set team standards for storefront performance.',
+                        ru: 'Отвечал за архитектуру фронтенда, проверял код и устанавливал для команды требования к производительности интернет-магазинов.',
+                        uk: 'Відповідав за архітектуру фронтенду, перевіряв код і встановлював для команди вимоги до продуктивності інтернет-магазинів.'
                     }
                 ]
             },
@@ -110,7 +110,7 @@ const data = {
                 },
                 highlights: [
                     {
-                        en: 'Built frontend features for client websites, using vanilla JavaScript for browser interactions without a framework.',
+                        en: 'Built interactive frontend features for client websites using vanilla JavaScript.',
                         ru: 'Разрабатывал фронтенд клиентских сайтов и реализовывал интерактивность на чистом JavaScript без фреймворков.',
                         uk: 'Розробляв фронтенд клієнтських сайтів і реалізовував інтерактивність на чистому JavaScript без фреймворків.'
                     },
