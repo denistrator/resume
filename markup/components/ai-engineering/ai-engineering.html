@@ -1,0 +1,15 @@
+<section class="section ai-engineering">
+    <h2 class="title section-title" data-i18n="aiEngineering.title">
+        {{t 'aiEngineering.title'}}
+    </h2>
+    <ul class="section-list ai-engineering-list">
+        {{#with (lookup this "ai-engineering")}}
+        {{#each items}}
+        <li class="ai-engineering-item">
+            <h3 class="ai-engineering-title" data-i18n="aiEngineering.items.{{@index}}.title">{{title.en}}</h3>
+            <p class="ai-engineering-desc" data-i18n="aiEngineering.items.{{@index}}.description">{{description.en}}</p>
+        </li>
+        {{/each}}
+        {{/with}}
+    </ul>
+</section>

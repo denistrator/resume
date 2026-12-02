@@ -2,7 +2,7 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Sections 1–9 approved. Section 10 is next.
+**Status:** Sections 1–10 approved. Section 11 is next.
 
 **Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
@@ -788,6 +788,12 @@ Avoid:
 - Futuristic visual effects.
 
 Maintain the same professional engineering-oriented style as the remaining resume.
+
+### Section 10 review checkpoint
+
+- The section follows Modern Full-Stack Development. Three entries cover planning and architecture, implementation and verification, and MCP workflows and documentation in all three locales.
+- Codex and Model Context Protocol (MCP) are supported by the documented workflows. Actual usage of Claude Code and Cursor and the tool durations listed on Djinni still require confirmation for the reconciliation report.
+- The copy describes developer-led decisions and verification of changes using generalized examples.
 
 ---
 
