@@ -2,7 +2,7 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Sections 1–10 approved. Section 11 is next.
+**Status:** Sections 1–11 approved. Section 12 is next.
 
 **Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
@@ -1036,6 +1036,13 @@ Where proficiency distinctions are required, prefer meaningful evidence-based cl
 - Working knowledge.
 
 These distinctions must reflect actual experience rather than arbitrary assessment.
+
+### Section 11 review checkpoint
+
+- Ten groups lead with Magento and Hyvä, followed by programming languages, backend and databases, architecture and code quality, performance, frontend and CMS, UI and accessibility, AI-assisted workflows, and supporting tools.
+- Vue.js is identified as independent development. TypeScript stays in the inventory without an employer or duration. Sass (SCSS) is listed as a supporting tool based on work in this repository.
+- Carry the open classifications and experience durations in Sections 9.5 and 9.6 into the reconciliation report. Project-specific backend and frontend tooling claims remain in the Projects backlog pending source verification.
+- The existing build reads the same skills inventory for the page, translations, JSON-LD, and `llms.txt`.
 
 ---
 
