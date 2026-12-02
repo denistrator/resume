@@ -2,7 +2,7 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Sections 1–8 approved. Section 9 is next.
+**Status:** Sections 1–9 approved. Section 10 is next.
 
 **Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
@@ -672,6 +672,12 @@ Organize content into clearly identifiable groups:
 A named project card is outside this phase.
 
 Avoid using the words Junior, Trainee, Beginner, or Aspiring as general professional labels.
+
+### Section 9 review checkpoint
+
+- Modern Full-Stack Development follows Technical Leadership and uses the existing section and list styles.
+- The copy ties React.js and Angular to their approved freelance periods, describes commercial backend work, and gives a general account of independent Vue.js and PHP application development.
+- TypeScript stays in Technical Skills. The backlog records the last documented Job Application Tracker stack and the project-specific claims to verify before publication. Skill classifications and durations still requiring confirmation are tracked in Sections 9.5 and 9.6 for reconciliation.
 
 ---
 

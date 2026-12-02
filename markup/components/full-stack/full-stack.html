@@ -1,0 +1,15 @@
+<section class="section full-stack">
+    <h2 class="title section-title" data-i18n="fullStack.title">
+        {{t 'fullStack.title'}}
+    </h2>
+    <ul class="section-list full-stack-list">
+        {{#with (lookup this "full-stack")}}
+        {{#each items}}
+        <li class="full-stack-item">
+            <h3 class="full-stack-title" data-i18n="fullStack.items.{{@index}}.title">{{title.en}}</h3>
+            <p class="full-stack-desc" data-i18n="fullStack.items.{{@index}}.description">{{description.en}}</p>
+        </li>
+        {{/each}}
+        {{/with}}
+    </ul>
+</section>
