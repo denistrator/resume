@@ -2,7 +2,7 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Sections 1–5 approved. Section 6 is next.
+**Status:** Sections 1–6 approved. Section 7 is next.
 
 **Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
@@ -395,6 +395,12 @@ Quantitative results should receive stronger visual emphasis than surrounding de
 Avoid decorative dashboards or excessive statistical cards that would undermine the professional resume format.
 
 The achievements must remain understandable when printed in monochrome and when extracted as plain text.
+
+### Section 6 review checkpoint
+
+- Achievement headings foreground storefront delivery, mobile Lighthouse, Hyvä migrations and modules, and Page Builder. The performance entry keeps the project count, page types and lowest measured CLS in the description.
+- The shared theme metric stays under StudioRaz and the mentoring metric stays under Technical Leadership.
+- The build regenerates the English achievement entries in `llms.txt` from the same data. The three downloadable PDFs are scheduled for Section 15 and the Djinni reconciliation report for Section 18.
 
 ---
 

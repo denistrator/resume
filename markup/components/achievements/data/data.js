@@ -8,50 +8,50 @@ const data = {
         items: [
             {
                 title: {
-                    en: 'Storefront delivery',
-                    ru: 'Разработка фронтенда',
-                    uk: 'Розробка фронтенду'
+                    en: '20+ Magento 2 storefronts',
+                    ru: 'Фронтенд для 20+ магазинов на Magento 2',
+                    uk: 'Фронтенд для 20+ магазинів на Magento 2'
                 },
                 description: {
-                    en: 'Delivered 20+ Magento 2 storefronts, including new stores and enterprise platforms.',
-                    ru: 'Разработал и запустил фронтенд для 20+ магазинов на Magento 2 — от новых магазинов до платформ для крупных компаний.',
-                    uk: 'Розробив і запустив фронтенд для 20+ магазинів на Magento 2 — від нових магазинів до платформ для великих компаній.'
+                    en: 'Built and launched storefronts for new stores and enterprise e-commerce platforms.',
+                    ru: 'Разработал и запустил фронтенд для новых магазинов и платформ электронной коммерции крупных компаний.',
+                    uk: 'Розробив і запустив фронтенд для нових магазинів і платформ електронної комерції великих компаній.'
                 }
             },
             {
                 title: {
-                    en: 'Performance Restoration',
-                    ru: 'Восстановление производительности',
-                    uk: 'Відновлення продуктивності'
+                    en: 'Mobile Lighthouse score rose from about 30 to about 90',
+                    ru: 'Рост оценки Lighthouse на мобильных устройствах примерно с 30 до 90',
+                    uk: 'Зростання оцінки Lighthouse на мобільних пристроях приблизно з 30 до 90'
                 },
                 description: {
-                    en: 'Led performance optimization across 10+ enterprise Magento 2 projects. Overhauled legacy installations, refactored bottleneck modules, and modernized Luma and Hyvä frontends. Raised mobile Lighthouse performance scores from around 30 to around 90 across homepages, catalog listings, and product detail pages. Sustained improvements in Core Web Vitals, with measured Cumulative Layout Shift (CLS) as low as 0.',
-                    ru: 'Руководил оптимизацией производительности в 10+ корпоративных проектах на Magento 2. Переработал архитектуру устаревших проектов, устранил узкие места в модулях и модернизировал фронтенд на Luma и Hyvä. Повысил оценки производительности в мобильных тестах Lighthouse примерно с 30 до 90 баллов на главных страницах, в каталогах и на страницах товаров. Замеры показали устойчивое улучшение Core Web Vitals, а показатель Cumulative Layout Shift (CLS) в отдельных случаях снизился до 0.',
-                    uk: 'Керував оптимізацією продуктивності в 10+ корпоративних проєктах на Magento 2. Переробив архітектуру застарілих проєктів, усунув вузькі місця в модулях і модернізував фронтенд на Luma та Hyvä. Підвищив оцінки продуктивності в мобільних тестах Lighthouse приблизно з 30 до 90 балів на головних сторінках, у каталогах і на сторінках товарів. Вимірювання показали стійке поліпшення Core Web Vitals, а показник Cumulative Layout Shift (CLS) в окремих випадках знизився до 0.'
+                    en: 'Led performance optimization across 10+ enterprise Magento 2 projects. Modernized legacy Luma and Hyvä storefronts, refactored modules, and optimized rendering and third-party widgets. Measurements on homepages, catalog listings, and product pages showed sustained Core Web Vitals gains, with Cumulative Layout Shift (CLS) as low as 0.',
+                    ru: 'Руководил оптимизацией производительности в 10+ корпоративных проектах на Magento 2. Модернизировал устаревший фронтенд на Luma и Hyvä, переработал модули и оптимизировал отрисовку и сторонние виджеты. Замеры на главных страницах, в каталогах и на страницах товаров подтвердили устойчивое улучшение Core Web Vitals. В отдельных замерах показатель Cumulative Layout Shift (CLS) снизился до 0.',
+                    uk: 'Керував оптимізацією продуктивності в 10+ корпоративних проєктах на Magento 2. Модернізував застарілий фронтенд на Luma й Hyvä, переробив модулі та оптимізував відображення сторінок і сторонні віджети. Вимірювання на головних сторінках, у каталогах і на сторінках товарів підтвердили стійке поліпшення Core Web Vitals. В окремих вимірюваннях показник Cumulative Layout Shift (CLS) знизився до 0.'
                 }
             },
             {
                 title: {
-                    en: 'Luma to Hyvä migrations',
-                    ru: 'Переход с Luma на Hyvä',
-                    uk: 'Перехід із Luma на Hyvä'
+                    en: '5+ Luma-to-Hyvä migrations',
+                    ru: 'Перевод 5+ проектов с Luma на Hyvä',
+                    uk: 'Переведення 5+ проєктів із Luma на Hyvä'
                 },
                 description: {
-                    en: 'Migrated 5+ projects from Luma to Hyvä. Results included storefront cutovers without downtime.',
-                    ru: 'Перевёл 5+ проектов с Luma на Hyvä. Среди результатов — переход без остановки магазинов.',
-                    uk: 'Перевів 5+ проєктів із Luma на Hyvä. Серед результатів — перехід без зупинки магазинів.'
+                    en: 'Migrated storefronts to Hyvä, with some cutovers completed without downtime.',
+                    ru: 'Перевёл магазины на Hyvä. Часть переходов прошла без остановки магазинов.',
+                    uk: 'Перевів магазини на Hyvä. Частина переходів відбулася без зупинки магазинів.'
                 }
             },
             {
                 title: {
-                    en: 'Hyvä compatibility',
-                    ru: 'Совместимость с Hyvä',
-                    uk: 'Сумісність із Hyvä'
+                    en: '25+ Hyvä compatibility modules',
+                    ru: '25+ модулей совместимости с Hyvä',
+                    uk: '25+ модулів сумісності з Hyvä'
                 },
                 description: {
-                    en: 'Built 25+ Hyvä compatibility modules for third-party extensions and ported internal Luma modules to Hyvä, preserving existing storefront features.',
-                    ru: 'Разработал 25+ модулей совместимости с Hyvä для сторонних расширений и перенёс внутренние модули с Luma на Hyvä, сохранив функции фронтенда.',
-                    uk: 'Розробив 25+ модулів сумісності з Hyvä для сторонніх розширень і переніс внутрішні модулі з Luma на Hyvä, зберігши функції фронтенду.'
+                    en: 'Built compatibility modules for third-party extensions and ported internal Luma modules to Hyvä, preserving existing storefront features.',
+                    ru: 'Разработал модули совместимости для сторонних расширений и перенёс внутренние модули с Luma на Hyvä, сохранив функции фронтенда.',
+                    uk: 'Розробив модулі сумісності для сторонніх розширень і переніс внутрішні модулі з Luma на Hyvä, зберігши функції фронтенду.'
                 }
             },
             {
@@ -68,14 +68,14 @@ const data = {
             },
             {
                 title: {
-                    en: 'Magento Page Builder',
-                    ru: 'Magento Page Builder',
-                    uk: 'Magento Page Builder'
+                    en: '5 custom Magento Page Builder content types',
+                    ru: '5 собственных типов контента для Magento Page Builder',
+                    uk: '5 власних типів вмісту для Magento Page Builder'
                 },
                 description: {
-                    en: 'Built 5 custom Page Builder content types so marketing teams could update page layouts without developer support.',
-                    ru: 'Разработал 5 собственных типов контента для Page Builder. Теперь маркетинговые команды могут менять макеты страниц без помощи разработчиков.',
-                    uk: 'Розробив 5 власних типів вмісту для Page Builder. Тепер маркетингові команди можуть змінювати макети сторінок без допомоги розробників.'
+                    en: 'Enabled marketing teams to update page layouts independently using custom content types.',
+                    ru: 'Разработал типы контента, с которыми маркетинговые команды могли самостоятельно менять макеты страниц.',
+                    uk: 'Розробив типи вмісту, з якими маркетингові команди могли самостійно змінювати макети сторінок.'
                 }
             }
         ]
