@@ -2,7 +2,7 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Sections 1–7 approved. Section 8 is next.
+**Status:** Sections 1–8 approved. Section 9 is next.
 
 **Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
@@ -546,6 +546,11 @@ Highlight the ability to explain:
 - Engineering trade-offs.
 
 Do not introduce unsupported management responsibilities, team sizes, or formal management titles.
+
+### Section 8 review checkpoint
+
+- The four entries cover architecture decisions, code review and mentoring, delivery ownership, and stakeholder communication in all three locales.
+- The mentoring entry preserves the verified figure of 4 developers. Delivery ownership covers requirements through deployment. Maintenance appears as an architectural consideration. Dedicated QA and post-release ownership would require separate evidence.
 
 ---
 
