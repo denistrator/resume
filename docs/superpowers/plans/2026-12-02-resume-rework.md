@@ -2,7 +2,7 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Sections 1–14 approved. Section 15 is next.
+**Status:** Sections 1–15 approved. Section 16 is next.
 
 **Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
@@ -1317,6 +1317,12 @@ The website and PDF may use different layouts.
 However, their factual content must remain synchronized.
 
 Do not allow different experience durations, language proficiency, achievements, or professional titles to appear between representations without an intentional and documented reason.
+
+### Section 15 review checkpoint
+
+- Refreshed the English, Russian, and Ukrainian downloads from the localized production page. Each PDF uses a single column and spans five A4 pages.
+- Print spacing and page breaks keep individual employment and achievement entries and related skill groups together where possible.
+- Checked visual pagination, extracted section order and proficiency lines, Cyrillic text, and clickable email, LinkedIn, and canonical resume links.
 
 ---
 
