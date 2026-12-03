@@ -41,7 +41,10 @@ jobs:
                 run: npm install -g tars-cli --ignore-scripts
 
             -   name: Build production
-                run: tars build --min
+                run: |
+                    tars build --min
+                    test -s builds/static/css/main.min.css
+                    test -s builds/static/css/404.min.css
 
             -   name: Deploy to Cloudflare Pages
                 uses: cloudflare/wrangler-action@v4

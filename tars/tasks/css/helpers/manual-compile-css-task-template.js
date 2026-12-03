@@ -68,12 +68,12 @@ module.exports = function generateTaskContent(browser) {
         })
         .pipe(gulpif(generateSourceMaps, sourcemaps.init()))
         .pipe(
-            plumber({
+            gulpif(tars.options.watch.isActive, plumber({
                 errorHandler(error) {
                     notifier.error(errorMessage, error);
                     this.emit('end');
                 },
-            }),
+            })),
         )
         .pipe(tars.cssPreproc.preprocessor())
         .pipe(
