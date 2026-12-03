@@ -32,8 +32,8 @@ const data = {
                     }],
                     [{
                         en: 'Checkout customization and extension integration',
-                        ru: 'Доработка оформления заказа и интеграция расширений',
-                        uk: 'Доопрацювання оформлення замовлення та інтеграція розширень'
+                        ru: 'Доработка чекаута и интеграция расширений',
+                        uk: 'Доопрацювання чекауту та інтеграція розширень'
                     }],
                     [{default: 'Mirasvit'}, {default: 'Amasty'}, {default: 'Ubertheme'}],
                     [{default: 'RequireJS'}, {
