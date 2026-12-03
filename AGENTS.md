@@ -55,7 +55,8 @@ Do not claim lint or browser checks passed unless actually run.
 - `tars/tasks/` and `tars/watchers/`: customized builder internals; inspect before assuming upstream behavior.
 - `.github/workflows/deploy.yml`: builds and publishes `builds/` to Cloudflare Pages and GitHub Pages.
 
-Never hand-edit generated `dev/`, `builds/`, `dev/temp/`, sprite SCSS or generated
+Production builds use `.build-staging/` for intermediate files so the development preview can keep serving `dev/`.
+Never hand-edit generated `dev/`, `.build-staging/`, `builds/`, sprite SCSS or generated
 `translations.json`. PDF downloads are maintained source assets, not generated from the HTML.
 Keep unrelated local/untracked files untouched.
 

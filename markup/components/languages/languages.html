@@ -11,7 +11,14 @@
             {{/unless}}
 
             {{#if toefl}}
-            <span class="only-print" data-i18n="languages.items.{{@index}}.level">{{level.en}}</span>
+            <span class="only-print">
+                <span class="languages-level" data-i18n="languages.items.{{@index}}.level">{{level.en}}</span>
+                <span class="toefl-result">
+                    <span data-i18n="languages.items.{{@index}}.toefl.title">{{toefl.title.default}}</span> —
+                    <time datetime="{{toefl.date}}"
+                          data-i18n="languages.items.{{@index}}.toefl.dateLabel">{{toefl.dateLabel.en}}</time>
+                </span>
+            </span>
             <span class="toefl no-print">
                 <span class="toefl-trigger" tabindex="0" role="button"
                       aria-expanded="false">
@@ -19,11 +26,10 @@
                 </span>
                 <span class="toefl-tooltip no-print" role="tooltip" aria-hidden="true">
                     <span class="toefl-tooltip-header" data-i18n="languages.items.{{@index}}.toefl.title">
-                        {{ toefl.title.en }}
+                        {{toefl.title.default}}
                     </span>
-                    <span class="toefl-tooltip-date">
-                        {{ toefl.date }}
-                    </span>
+                    <time class="toefl-tooltip-date" datetime="{{toefl.date}}"
+                          data-i18n="languages.items.{{@index}}.toefl.dateLabel">{{toefl.dateLabel.en}}</time>
                     <span class="toefl-chart">
                         {{#each toefl.sections}}
                         <span class="toefl-row">

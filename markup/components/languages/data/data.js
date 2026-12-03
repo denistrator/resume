@@ -12,11 +12,14 @@ const data = {
                 level: {en: 'C1 (Advanced)', ru: 'C1 (продвинутый уровень)', uk: 'C1 (просунутий рівень)'},
                 toefl: {
                     title: {
-                        en: 'TOEFL iBT test result: 90 / 120 (CEFR C1)',
-                        ru: 'Результат теста TOEFL iBT: 90 / 120 (CEFR C1)',
-                        uk: 'Результат тесту TOEFL iBT: 90 / 120 (CEFR C1)',
+                        default: 'TOEFL iBT: 90/120'
                     },
-                    date: '27.06.2026',
+                    date: '2026-06-27',
+                    dateLabel: {
+                        en: 'June 27, 2026',
+                        ru: '27 июня 2026',
+                        uk: '27 червня 2026',
+                    },
                     sections: [
                         {
                             name: {en: 'Reading', ru: 'Чтение', uk: 'Читання'},
