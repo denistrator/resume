@@ -2,7 +2,7 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Sections 1–16 approved. Section 17 is next.
+**Status:** Sections 1–17 approved. Section 18 is next.
 
 **Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
@@ -1400,6 +1400,11 @@ The updated professional positioning must not coexist with outdated Magento-only
 Keep `https://denistrator.github.io/resume/` canonical and retain the Cloudflare mirror. Source new section content from component data in discovery output. Preserve experience context when presenting skills as machine-readable text or structured data.
 
 Do not reopen the previous hosting migration or crawler-accessibility investigation as part of this task.
+
+### Section 17 review checkpoint
+
+- English `llms.txt` follows all eight visible sections and includes the Magento, leadership, modern full-stack, and AI-assisted engineering entries from component data.
+- The initial title, social previews, and profile data retain the approved full-stack positioning. The Person entity retains current English proficiency and skill context. Canonical and sitemap references keep the GitHub Pages URL for both deployments.
 
 ---
 
