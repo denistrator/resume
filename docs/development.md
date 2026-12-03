@@ -30,6 +30,8 @@ source; `tars init` is a scaffolding/setup operation, not a normal prerequisite 
 
 Production builds stage files in `.build-staging/` and publishable output goes to `builds/`.
 You can run `tars build --min` during a live-reload session. BrowserSync keeps serving `dev/`.
+Sass resolves generated sprite imports from the active build's sprite directory. A production
+build does not depend on sprite styles left in the source tree by a development build.
 
 `BROWSERSYNC_PORT` can override port 3004. `DISABLE_NOTIFIER=1` disables desktop notifications
 for unattended commands. `--tunnel` also enables BrowserSync and exposes a tunnel, so use it
