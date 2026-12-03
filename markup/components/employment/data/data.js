@@ -79,8 +79,8 @@ const data = {
                     },
                     {
                         en: 'Implemented business rules in custom Magento 2 PHP modules, integrated third-party services via REST APIs, and customized checkout logic and storefront flows.',
-                        ru: 'Реализовывал бизнес-логику в PHP-модулях Magento 2, подключал сторонние сервисы через REST API и дорабатывал логику и интерфейс оформления заказа.',
-                        uk: 'Реалізовував бізнес-логіку в PHP-модулях Magento 2, підключав сторонні сервіси через REST API й доопрацьовував логіку та інтерфейс оформлення замовлення.'
+                        ru: 'Реализовывал бизнес-логику в PHP-модулях Magento 2, подключал сторонние сервисы через REST API и дорабатывал логику и интерфейс чекаута.',
+                        uk: 'Реалізовував бізнес-логіку в PHP-модулях Magento 2, підключав сторонні сервіси через REST API й доопрацьовував логіку та інтерфейс чекауту.'
                     },
                     {
                         en: 'Owned frontend architecture decisions, reviewed code, and set team standards for storefront performance.',
