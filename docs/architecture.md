@@ -29,7 +29,7 @@ is only used if the JS workflow changes from `concat` to `modular`.
 | `tars/tasks/`, `tars/watchers/` | Build implementation and watch orchestration |
 | `tars/user-tasks/` | Custom tasks and Handlebars helpers |
 | `tars-config.js`, `plugins-config.json` | Workflow choices, paths and plugin options |
-| `dev/`, `builds/` | Regenerated staging/development and production output |
+| `dev/`, `.build-staging/`, `builds/` | Development output, production staging, and production output |
 
 Components follow `components/<name>/<name>.html`, optional SCSS/JS, and `data/data.js`.
 A folder may contain multiple scripts/partials. `_template/` and `_template.html` are scaffolds.
@@ -84,8 +84,9 @@ variable is supplied, otherwise from local resolution. Project tasks also use or
 3. Generate `dev/translations.json`, `dev/sitemap.xml` and `dev/llms.txt`.
 4. Process JavaScript and compile page templates.
 
-`main:build` starts with that pipeline, then runs the Git-index public-repository check,
-modifies HTML and optimizes images, copies staging files to `builds/` excluding `temp/`,
+`main:build` runs that pipeline in `.build-staging/` so it can run alongside the development
+watcher. Production also generates sprite styles inside staging. It then runs the Git-index
+public-repository check, modifies HTML and optimizes images, copies staging files to `builds/` excluding `temp/`,
 compresses CSS and runs `inline-source`. Archiving is configured off.
 The stylesheet links have `inline`, so production HTML embeds the styles each page uses. The
 resume loads its JavaScript bundle separately.

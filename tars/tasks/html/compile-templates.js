@@ -96,37 +96,18 @@ patterns.push(
     }
 );
 
-if (
-    tars.config.svg.active && tars.config.svg.workflow === 'symbols' &&
-    tars.config.svg.symbolsConfig.loadingType === 'inject'
-) {
-    patterns.push(
-        {
-            match: '%=symbols=%',
-            replacement: (() => {
+function readSvgSymbols() {
+    const { devPath, svg } = tars.config;
+    if (!svg.active || svg.workflow !== 'symbols' || svg.symbolsConfig.loadingType !== 'inject') {
+        return '';
+    }
 
-                /* eslint-disable no-unused-vars */
-
-                try {
-                    return fs.readFileSync(`${tars.config.devPath}temp/svg-symbols${tars.options.build.hash}.svg`, 'utf8');
-                } catch (error) {
-                    return '';
-                }
-
-                /* eslint-enable no-unused-vars */
-            })
-        }
-    );
-} else {
-    patterns.push(
-        {
-            match: '%=symbols=%',
-            replacement: ''
-        }
-    );
+    try {
+        return fs.readFileSync(`${devPath}temp/svg-symbols${tars.options.build.hash}.svg`, 'utf8');
+    } catch (error) {
+        return '';
+    }
 }
-
-
 
 /**
  * Add some specific functions for Jade/Pug-processing
@@ -205,7 +186,7 @@ module.exports = () => {
                     )
             )
             .pipe(replace({
-                patterns: patterns,
+                patterns: [...patterns, { match: '%=symbols=%', replacement: readSvgSymbols() }],
                 usePrefix: false
             }))
             .pipe(generateStaticPath())

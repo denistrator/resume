@@ -9,7 +9,6 @@ const stringHelper = tars.helpers.stringHelper;
 const preprocName = tars.cssPreproc.name;
 const preprocExtension = tars.cssPreproc.mainExt;
 const staticFolderName = tars.config.fs.staticFolderName;
-const imagesFolderPath = `${tars.config.devPath}${staticFolderName}/${tars.config.fs.imagesFolderName}`;
 const preprocFoldePath = `./markup/${staticFolderName}/${preprocName}`;
 const actionsOnSpriteTaskSkipping = require(`${tars.root}/tasks/css/helpers/actions-on-sprite-task-skipping`);
 
@@ -20,10 +19,12 @@ const actionsOnSpriteTaskSkipping = require(`${tars.root}/tasks/css/helpers/acti
 module.exports = () => {
     return gulp.task('css:make-sprite-for-svg', (done) => {
         const errorText = 'An error occurred while making sprite for svg.';
+        const imagesFolderPath = `${tars.config.devPath}${staticFolderName}/${tars.config.fs.imagesFolderName}`;
+        const { spriteStylesPath } = tars.options;
 
         function actionsOnTaskSkipping() {
             return actionsOnSpriteTaskSkipping({
-                blankFilePath: `${preprocFoldePath}/sprites-${preprocName}/svg-sprite.${preprocExtension}`,
+                blankFilePath: `${spriteStylesPath}svg-sprite.${preprocExtension}`,
                 fileWithMixinsPath: `${tars.root}/tasks/css/helpers/sprite-mixins/${preprocName}-svg-sprite-mixins.${preprocExtension}`,
                 errorText,
                 done,
@@ -48,7 +49,7 @@ module.exports = () => {
                             {
                                 cssPathSvg: '',
                                 templateSrc: `${preprocFoldePath}/sprite-generator-templates/${preprocName}.svg-sprite.mustache`,
-                                templateDest: `${preprocFoldePath}/sprites-${preprocName}/svg-sprite.${preprocExtension}`,
+                                templateDest: `${spriteStylesPath}svg-sprite.${preprocExtension}`,
                                 imgName: `sprite${tars.options.build.hash}.svg`,
                             },
                             tars.pluginsConfig['gulp-svg-spritesheet'],

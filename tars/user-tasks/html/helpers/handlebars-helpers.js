@@ -5,14 +5,16 @@ const fs = require('fs');
 const path = require('path');
 const { canonicalUrl, imageUrl, profilePage } = require('../../helpers/resume-seo');
 
-const translationsPath = path.resolve(process.cwd(), tars.config.devPath, 'translations.json');
+let loadedTranslationsPath;
 let translations = null;
 
 function loadTranslations() {
-    if (translations !== null) {
+    const translationsPath = path.resolve(process.cwd(), tars.config.devPath, 'translations.json');
+    if (translationsPath === loadedTranslationsPath) {
         return;
     }
 
+    loadedTranslationsPath = translationsPath;
     try {
         translations = JSON.parse(fs.readFileSync(translationsPath, 'utf8'));
     } catch (e) {

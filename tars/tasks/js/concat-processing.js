@@ -12,7 +12,6 @@ const browserSync = tars.packages.browserSync;
 const cwd = process.cwd();
 let generateSourceMaps = false;
 const staticFolderName = tars.config.fs.staticFolderName;
-const destFolder = `${tars.config.devPath}${staticFolderName}/js`;
 const compressJs = tars.flags.release || tars.flags.min || tars.flags.m;
 const sourceMapsDest = tars.config.sourcemaps.js.inline ? '' : '.';
 const jsPaths = [].concat.apply(
@@ -38,7 +37,7 @@ const jsPaths = [].concat.apply(
  *  - write source map;
  *  - write main file at fs.
  */
-function base() {
+function base(destFolder) {
     return streamCombiner(
         gulpif(tars.config.js.useBabel, tars.require('gulp-babel')()),
         concat({ cwd: cwd, path: 'main.js' }),
@@ -57,7 +56,7 @@ function base() {
  *  - write source maps;
  *  - write main file at fs.
  */
-function compress() {
+function compress(destFolder) {
     if (compressJs) {
         return streamCombiner(
             tars.require('gulp-terser')(tars.pluginsConfig['gulp-terser']),
@@ -84,6 +83,7 @@ module.exports = () => {
      *  - reloading browser's page.
      */
     return gulp.task('js:concat-processing', () => {
+        const destFolder = `${tars.config.devPath}${staticFolderName}/js`;
         generateSourceMaps = tars.config.sourcemaps.js.active && tars.options.watch.isActive;
 
         return gulp
@@ -103,8 +103,8 @@ module.exports = () => {
                 }),
             )
             .pipe(gulpif(generateSourceMaps, sourcemaps.init()))
-            .pipe(base())
-            .pipe(compress())
+            .pipe(base(destFolder))
+            .pipe(compress(destFolder))
             .pipe(gulpif(generateSourceMaps, sourcemaps.write(sourceMapsDest)))
             .pipe(notifier.success('JavaScript has been processed'))
             .pipe(browserSync.reload({ stream: true }));

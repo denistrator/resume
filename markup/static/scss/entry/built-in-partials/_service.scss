@@ -6,9 +6,8 @@
 @import '../../mixins.scss';
 
 /* Mixins and vars for sprite generation */
-// TODO: temp compilation error fix
-// @import '../../sprites-scss/sprite_96.scss';
-// @import '../../sprites-scss/svg-sprite.scss';
+@import '../../sprites-scss/sprite_96.scss';
+@import '../../sprites-scss/svg-sprite.scss';
 
 /* Scss for used fonts */
 @import '../../fonts.scss';

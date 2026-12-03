@@ -18,6 +18,7 @@ const actionsOnSpriteTaskSkipping = require(`${tars.root}/tasks/css/helpers/acti
  */
 module.exports = () => {
     return gulp.task('css:make-sprite', (done) => {
+        const { spriteStylesPath } = tars.options;
         const dpiLength = usedDpiArray.length;
         const cssTemplatePath = `./markup/${staticFolderName}/${preprocName}/sprite-generator-templates`;
         const spritesmithConfig = tars.pluginsConfig['gulp.spritesmith']['regular-raster-sprite'];
@@ -32,7 +33,7 @@ module.exports = () => {
 
         function actionsOnTaskSkipping() {
             return actionsOnSpriteTaskSkipping({
-                blankFilePath: `./markup/${staticFolderName}/${preprocName}/sprites-${preprocName}/sprite_96.${preprocExtension}`,
+                blankFilePath: `${spriteStylesPath}sprite_96.${preprocExtension}`,
                 fileWithMixinsPath: `${tars.root}/tasks/css/helpers/sprite-mixins/${preprocName}-raster-sprite-mixins.${preprocExtension}`,
                 done,
                 errorText,
@@ -92,7 +93,7 @@ module.exports = () => {
         // Returns css for dpi 96
         return spriteData[0].css
             .pipe(skipTaskWithEmptyPipe('css:make-sprite', actionsOnTaskSkipping))
-            .pipe(gulp.dest(`./markup/${staticFolderName}/${preprocName}/sprites-${preprocName}/`))
+            .pipe(gulp.dest(spriteStylesPath))
             .pipe(
                 notifier.success(stringHelper.capitalizeFirstLetter(preprocName) + ' for sprites is ready'),
             );
