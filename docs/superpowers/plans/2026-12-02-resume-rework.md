@@ -2,7 +2,7 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Sections 1–12 committed. Implementation is paused at the candidate's request.
+**Status:** Sections 1–13 approved. Section 14 is next.
 
 **Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
@@ -1191,6 +1191,11 @@ For example:
 - Approximately 30 to 90 Lighthouse improvement.
 
 Emphasis must not interrupt natural reading order or create an excessively promotional visual style.
+
+### Section 13 review checkpoint
+
+- The eight major headings use a dedicated number gutter so wrapped titles stay aligned with their content. Section numbers and achievement figures use tabular numerals, and major headings use a consistent weight.
+- The existing typography scale, theme palette, icon set, and 1024px section layout breakpoint remain in use. Downloadable PDF pagination is scheduled for Section 15.
 
 ---
 
