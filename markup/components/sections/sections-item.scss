@@ -30,17 +30,24 @@
     }
 
     &-title {
-        margin: 0;
+        $number-gutter: $a + 6px;
+
+        display: grid;
+        grid-template-columns: $number-gutter minmax(0, 1fr);
+        align-items: baseline;
+        margin-block: 0;
+        margin-inline: -$number-gutter 0;
         font-size: 26px;
+        font-weight: 600;
         line-height: 1.25;
         letter-spacing: 0.01em;
 
-        &:before {
-            content: "0" counter(section-number) ". ";
+        &::before {
+            content: counter(section-number, decimal-leading-zero) ".";
             counter-increment: section-number;
             user-select: none;
             font-size: 70%;
-            margin-inline-start: -$a - 6;
+            font-variant-numeric: tabular-nums;
             color: var(--color-text-muted);
         }
     }

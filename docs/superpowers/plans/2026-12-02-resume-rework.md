@@ -2,7 +2,7 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Sections 1–12 committed. Implementation is paused at the candidate's request.
+**Status:** Sections 1–14 approved. Section 15 is next.
 
 **Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
@@ -1192,6 +1192,11 @@ For example:
 
 Emphasis must not interrupt natural reading order or create an excessively promotional visual style.
 
+### Section 13 review checkpoint
+
+- The eight major headings use a dedicated number gutter so wrapped titles stay aligned with their content. Section numbers and achievement figures use tabular numerals, and major headings use a consistent weight.
+- The existing typography scale, theme palette, icon set, and 1024px section layout breakpoint remain in use. Downloadable PDF pagination is scheduled for Section 15.
+
 ---
 
 # 14. Responsive Website Experience
@@ -1237,6 +1242,12 @@ Do not remove or degrade existing:
 - PDF download or print functionality.
 - Professional links.
 - Accessibility features.
+
+### Section 14 review checkpoint
+
+- The production build passed. Local Chrome checks covered English, Russian, and Ukrainian under both deployment paths at widths of 320, 390, 767, 768, 1023, 1024, and 1280px.
+- Sections stack below 1024px and place skills and languages in a sidebar from 1024px. The tested layouts showed no horizontal overflow or clipping in the checked headings, achievements, or skill groups.
+- Verified the skip link, language preference on reload, appearance cycle, TOEFL disclosure, visible professional links, localized PDF responses, and LinkedIn contact text in print. These checks verified the existing responsive layout without requiring code changes.
 
 ---
 

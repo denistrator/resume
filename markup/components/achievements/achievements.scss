@@ -11,6 +11,7 @@
         @extend %section-list-item-title;
 
         font-weight: 600;
+        font-variant-numeric: tabular-nums;
     }
 
     &-desc {
