@@ -5,7 +5,9 @@
     }
 
     &-item {
-
+        @media screen and (min-width: 768px) {
+            position: relative;
+        }
     }
 
     &-name {
@@ -21,7 +23,11 @@
 }
 
 .toefl {
-    position: relative;
+    &-result {
+        display: block;
+        font-size: 13px;
+        color: var(--color-text-muted);
+    }
 
     &-trigger {
         display: inline-flex;
@@ -141,7 +147,7 @@
 
     &-tooltip-date {
         display: block;
-        font-size: 11px;
+        font-size: 14px;
         color: var(--color-text-muted);
         margin-bottom: 10px;
         transition: color var(--transition-theme);
@@ -158,7 +164,7 @@
         grid-template-columns: 80px 1fr 28px;
         align-items: center;
         gap: 8px;
-        font-size: 12px;
+        font-size: 13px;
     }
 
     &-row-label {

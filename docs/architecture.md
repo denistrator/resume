@@ -42,11 +42,11 @@ Non-underscore page templates are compiled into HTML; partials are registered fr
 flowchart TD
     Data[Component data/data.js] --> Mocks[html:concat-mocks-data]
     Data --> TranslationTask[build-translations]
-    TranslationTask --> JSON[dev/translations.json]
+    TranslationTask --> JSON[Generated translations.json]
     Mocks --> Templates[Handlebars page and partial compilation]
     JSON --> Helpers[Custom t helper: English by default]
     Helpers --> Templates
-    Templates --> HTML[dev/index.html]
+    Templates --> HTML[Generated index.html]
     JSON --> Runtime[Browser language switcher]
     Runtime --> DOM[Localized DOM and PDF URL]
     HTML --> DOM

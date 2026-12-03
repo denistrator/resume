@@ -95,6 +95,9 @@ function llmsText(data) {
         '',
         '## Languages',
         ...languages.items.map(({ name, level }) => `- ${name.en}: ${level.en}`),
+        ...languages.items.flatMap(({ toefl }) =>
+            toefl ? [`- ${english(toefl.title)} — ${english(toefl.dateLabel)}`] : []
+        ),
         '',
         '## Resume and profiles',
         `- [Canonical resume](${canonicalUrl})`,

@@ -31,8 +31,9 @@ For example, `soft-skills/data/data.js` uses `'soft-skills'` as its data root.
 
 `tars/user-tasks/build-translations.js` scans non-underscore component directories, evaluates each
 `data/data.js`, expands objects whose only key is `default` into all three languages and extracts
-objects whose keys consist solely of supported language codes. It writes `dev/translations.json`.
-Production copying places that file at `builds/translations.json`.
+objects whose keys consist solely of supported language codes. Development writes
+`dev/translations.json`. Production writes `.build-staging/translations.json` and copies it to
+`builds/translations.json`.
 Never edit those generated files directly.
 
 The generated schema is language-first, with camelCase component namespaces and numeric object

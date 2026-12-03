@@ -2,7 +2,7 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Sections 1–11 approved. Section 12 is next.
+**Status:** Sections 1–12 committed. Implementation is paused at the candidate's request.
 
 **Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
@@ -1055,6 +1055,11 @@ The website, all three PDFs and the current Djinni language field already show *
 ## 12.2. Historical TOEFL result
 
 Record the historical result separately as **TOEFL iBT: 90/120 — June 2026**, with June 27, 2026 as the documented test date. The current tooltip incorrectly attaches CEFR C1 to that score. Display the score and date without a CEFR classification unless verified against the official report. Keep current proficiency and the test result distinct in each locale and wherever the historical result is shown.
+
+### Section 12 review checkpoint
+
+- English C1 and both native language levels remain in all three locales. On the website, activating the C1 badge opens the TOEFL panel with the shared score, localized test date and section breakdown.
+- The print layout and `llms.txt` display the dated TOEFL score separately from the proficiency levels. The score carries no CEFR classification. JSON-LD reports current proficiency. Refreshing the downloadable PDFs is scheduled for Section 15.
 
 ---
 
