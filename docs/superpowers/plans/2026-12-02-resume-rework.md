@@ -2,7 +2,7 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Sections 1–17 approved. Section 18 is next.
+**Status:** Sections 1–20 approved. Section 21 is next.
 
 **Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
@@ -86,7 +86,7 @@ The candidate should be relevant to opportunities involving:
 
 On the website and in the PDF, use **Full-Stack Developer** with a separate **Magento · PHP · React · Vue.js** subtitle. Translate the role naturally in Russian and Ukrainian while keeping the technology line shared.
 
-For a single professional-title field, use **Full-Stack Developer | Magento, PHP, React, Vue.js**.
+For a single professional-title field, use **Full-Stack Developer | Magento, PHP, React, Vue.js** where supported. On Djinni, the approved position is **Full-Stack Developer / Magento, PHP, React, Vue.js**.
 
 Use **10+ years of commercial web development** for overall tenure. Apply senior positioning to established Magento expertise and preserve historical employment titles verbatim. The subtitle identifies the technical domains represented in the resume. Explain commercial React and independent Vue.js use in the supporting copy.
 
@@ -1412,7 +1412,7 @@ Do not reopen the previous hosting migration or crawler-accessibility investigat
 
 ## 18.1. Synchronization principles
 
-Prepare a ready-to-apply comparison between the resume and Djinni. The reviewed About, Highlights and Looking for fields already contain the revised descriptions. The structured headline still needs reconciliation. Account writes and CV uploads belong to a separately approved step.
+Prepare a ready-to-apply comparison between the resume and Djinni. The reviewed About, Highlights and Looking for fields already contain the revised descriptions. The current slash-separated structured headline is approved. Account writes and CV uploads belong to a separately approved step.
 
 Synchronization does not require identical wording.
 
@@ -1462,9 +1462,32 @@ Resolve discrepancies in this order:
 4. Current Djinni profile data.
 5. Historical resume drafts and documents.
 
-Record each discrepancy, the evidence used, the proposed wording, and the unresolved decision if any. For Djinni, show current and proposed values for each field that would change. Note already-aligned fields separately. The required headline proposal is **Full-Stack Developer | Magento, PHP, React, Vue.js**. Keep the 10+ overall experience narrative distinct from unverified per-skill durations. Flag the current 3-year React and TypeScript and 4-year Next.js, Node.js and PostgreSQL figures for confirmation.
+Record each discrepancy, the evidence used, the proposed wording, and the unresolved decision if any. For Djinni, show current and proposed values for each field that would change. Note already-aligned fields separately. Keep the current Djinni headline **Full-Stack Developer / Magento, PHP, React, Vue.js**. Djinni does not accept the pipe character. Keep the 10+ overall experience narrative distinct from unverified per-skill durations. Flag the current 3-year React and TypeScript and 4-year Next.js, Node.js and PostgreSQL figures for confirmation.
 
 Leave current profile fields, skill tags, employment preferences, salary, CVs, default CV and visibility intact during repository work. A later account update through Djinni MCP requires explicit approval of the current and proposed values. CV upload or default selection requires separate approval.
+
+### Section 18 review checkpoint
+
+The December 3 read-only profile review confirmed that the approved headline, employment chronology, achievement figures, and language levels align. Retain existing Djinni skill durations. Highlights and Looking for can stay as written. The approved About changes remain for manual application.
+
+| About field | Current text or scope | Approved update |
+| --- | --- | --- |
+| About opening | “Full-Stack Web Developer with 10+ years of commercial development experience, specializing in Magento, Adobe Commerce, PHP, JavaScript, and modern frontend engineering.” | “Full-Stack Developer with 10+ years of commercial web development and 10+ years of Magento development. I specialize in Magento 2 and Hyvä, building PHP modules, REST API integrations, checkout workflows, and storefronts.” |
+| About frontend paragraph | Lists React, Vue.js, and TypeScript together without context. | “I build React.js and Vue.js interfaces. My technical skills also include JavaScript (ES6+), TypeScript, Alpine.js, Tailwind CSS, jQuery, Knockout.js, RequireJS, responsive interfaces, WCAG, and RTL layouts.” |
+| About backend paragraph | Lists PHP, MySQL, REST APIs, and Magento backend work. | “PHP, REST APIs, dependency injection, plugins, ViewModels, custom modules, business logic, third-party integrations, Composer, and Xdebug. Node.js is also in my technical skills inventory.” |
+| About development workflow | Lists development and build tools. | Keep that paragraph and append “I use Codex and Model Context Protocol (MCP) integrations for requirements analysis, planning, implementation, refactoring, code review, documentation, and verification. I make the final technical decisions and verify changes before committing. I have also used Claude Code.” |
+
+Denis will personally replace the English and Ukrainian Djinni PDFs. English remains the intended default. The live replacement was not verified.
+
+#### Latest resume decisions
+
+These decisions supersede earlier draft wording.
+
+- Publish two experience totals in the resume: 10+ years of commercial web development and 10+ years of Magento development. Keep role dates under Employment History. Djinni skill durations stay as recorded.
+- Use Magento 2 as the primary term and Magento 2 (Adobe Commerce) where it clarifies the ecosystem. The resume makes no specific edition or hosting claims. The candidate will handle the Magento Cloud tag directly.
+- Keep commercial React work under Employment History. Lead independent development with React and Next.js and mention Vue.js second. The relative emphasis is editorial. Project-specific details remain in the backlog.
+- Describe AI agents and MCP in the resume workflows. Codex remains in the skills inventory. Cursor stays outside the resume.
+- List Node.js and TypeScript as skills and MySQL under Backend engineering. PostgreSQL stays outside the resume. Other unconfirmed Djinni tools and narrow claims stay outside the resume.
 
 ---
 
@@ -1496,6 +1519,10 @@ Avoid promotional language that cannot be supported by actual experience.
 
 The document should sound like an experienced engineer describing professional work, not an AI-generated marketing brochure.
 
+### Section 19 review checkpoint
+
+The editorial pass tightened the summary and frontend entries, clarified the scope of Lighthouse and CLS measurements, and kept engineering methods in Magento Engineering Experience. The Russian and Ukrainian checkout labels use natural terminology. Metadata describes commercial React work and independent React, Next.js, and Vue.js development. Approved totals, metrics, role dates, and skill contexts remain intact. Downloadable PDFs were outside this pass.
+
 ---
 
 # 20. Implementation Phases
@@ -1513,7 +1540,7 @@ Identify:
 - Repeated content.
 - Verified quantitative achievements.
 
-Deliverable: One reconciliation report covering source discrepancies, evidence, proposed Djinni edits and unresolved claims.
+Deliverable: The Section 18 reconciliation checkpoint in this plan, covering the source discrepancies, approved Djinni copy, and candidate-owned updates.
 
 ## Phase 2 — Information Architecture
 
@@ -1582,6 +1609,18 @@ Deliverable: Consistent professional identity across visible and machine-readabl
 Perform comprehensive content, design, functional, and consistency validation.
 
 Deliverable: Final verification report and list of unresolved items.
+
+### Section 20 review checkpoint
+
+| Phase | Status | Evidence or remaining work |
+| --- | --- | --- |
+| 1. Source review and reconciliation | Complete | Section 18 records the comparison, approved claims and About wording, and manual Djinni actions. |
+| 2. Information architecture | Complete | The website renders all eight sections in order. The named independent project remains in the root backlog. |
+| 3. Professional content expansion | Complete locally | Sections 2–12 and 19 cover the expanded content and editorial review in all three website locales. |
+| 4. Visual design adaptation | Complete locally | Sections 13–14 verified heading hierarchy, numbering, and the responsive layouts under both deployment paths. |
+| 5. PDF and localization | Partial | All three website locales passed local checks. The existing downloadable PDFs predate the latest editorial changes. PDF refresh is outside the current pass. |
+| 6. Metadata synchronization | Complete locally | The production build carries the revised copy in metadata, JSON-LD, and `llms.txt`. The last live audit found older content on both hosts. Recheck both after an authorized deployment. |
+| 7. Final quality assurance | Pending | Section 21 will evaluate acceptance criteria. Live parity requires a deployment, and any manual Djinni changes are tracked separately in Section 18. |
 
 ---
 

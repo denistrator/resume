@@ -13,9 +13,9 @@ const data = {
                     uk: 'Фронтенд-розробка'
                 },
                 description: {
-                    en: 'Built React.js interfaces in freelance work from April 2026 and developed Angular application interfaces in the 2015–April 2017 freelance role. Used JavaScript (ES6+) for interactive interfaces, with an emphasis on reusable components, responsive layouts, and accessibility.',
-                    ru: 'Создавал интерфейсы на React.js во фриланс-проектах с апреля 2026 года и разрабатывал интерфейсы Angular-приложений с 2015 года по апрель 2017 года. Использовал JavaScript (ES6+) для интерактивных интерфейсов, уделяя внимание переиспользуемым компонентам, адаптивной вёрстке и доступности.',
-                    uk: 'Створював інтерфейси на React.js у фриланс-проєктах із квітня 2026 року й розробляв інтерфейси застосунків на Angular із 2015 року до квітня 2017 року. Використовував JavaScript (ES6+) для інтерактивних інтерфейсів, приділяючи увагу повторному використанню компонентів, адаптивній верстці й доступності.'
+                    en: 'Built responsive React.js interfaces for freelance clients using JavaScript (ES6+), with reusable components and attention to accessibility.',
+                    ru: 'Разрабатывал для фриланс-клиентов адаптивные интерфейсы на React.js и JavaScript (ES6+), использовал переиспользуемые компоненты и учитывал требования доступности.',
+                    uk: 'Розробляв для фриланс-клієнтів адаптивні інтерфейси на React.js і JavaScript (ES6+), використовував багаторазові компоненти й ураховував вимоги доступності.'
                 }
             },
             {
@@ -25,9 +25,9 @@ const data = {
                     uk: 'Серверна розробка'
                 },
                 description: {
-                    en: 'Implemented business rules in object-oriented PHP, integrated external services through REST APIs, and worked with relational data in MySQL on commercial projects.',
-                    ru: 'Реализовывал бизнес-логику на PHP с применением объектно-ориентированного подхода, подключал внешние сервисы через REST API и работал с реляционными данными в MySQL в коммерческих проектах.',
-                    uk: 'Реалізовував бізнес-логіку на PHP з використанням об’єктно-орієнтованого підходу, інтегрував зовнішні сервіси через REST API й працював із реляційними даними в MySQL у комерційних проєктах.'
+                    en: 'Implemented business rules in object-oriented PHP and integrated external services through REST APIs on commercial projects.',
+                    ru: 'Реализовывал бизнес-логику на PHP с применением объектно-ориентированного подхода и подключал внешние сервисы через REST API в коммерческих проектах.',
+                    uk: 'Реалізовував бізнес-логіку на PHP з використанням об’єктно-орієнтованого підходу й інтегрував зовнішні сервіси через REST API в комерційних проєктах.'
                 }
             },
             {
@@ -37,9 +37,9 @@ const data = {
                     uk: 'Незалежна розробка застосунків'
                 },
                 description: {
-                    en: 'Developed an independent application with a Vue.js frontend and a standalone PHP backend. Worked across reusable UI components, client-side state and routing, API communication, and MySQL persistence.',
-                    ru: 'Разрабатывал независимое приложение с фронтендом на Vue.js и отдельной серверной частью на PHP. Работал с переиспользуемыми компонентами интерфейса, состоянием и маршрутизацией на клиенте, обменом данными через API и хранением данных в MySQL.',
-                    uk: 'Розробляв незалежний застосунок із фронтендом на Vue.js та окремою серверною частиною на PHP. Працював із компонентами інтерфейсу для повторного використання, станом і маршрутизацією на клієнті, обміном даними через API та зберіганням даних у MySQL.'
+                    en: 'Built independent web applications primarily with React and Next.js, developing reusable interfaces and working with application state. Also built interfaces with Vue.js.',
+                    ru: 'Разрабатывал независимые веб-приложения преимущественно на React и Next.js: создавал переиспользуемые интерфейсы и работал с состоянием приложений. Также создавал интерфейсы на Vue.js.',
+                    uk: 'Розробляв незалежні вебзастосунки переважно на React і Next.js: створював багаторазові інтерфейси й працював зі станом застосунків. Також створював інтерфейси на Vue.js.'
                 }
             }
         ]

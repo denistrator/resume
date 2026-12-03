@@ -13,9 +13,9 @@ const data = {
                     uk: 'Серверна розробка та бізнес-логіка'
                 },
                 description: {
-                    en: 'Built custom modules for Magento 1 and 2. In Magento 2, used dependency injection (DI), plugins, and ViewModels. Integrated services through REST APIs, customized checkout logic in PHP, and diagnosed issues using MySQL data.',
-                    ru: 'Разрабатывал модули для Magento 1 и 2. В Magento 2 применял внедрение зависимостей (DI), плагины и ViewModels. Подключал сервисы через REST API, дорабатывал логику оформления заказа на PHP и диагностировал ошибки по данным MySQL.',
-                    uk: 'Розробляв модулі для Magento 1 і 2. У Magento 2 застосовував впровадження залежностей (DI), плагіни та ViewModels. Підключав сервіси через REST API, доопрацьовував логіку оформлення замовлення на PHP і діагностував помилки за даними MySQL.'
+                    en: 'Built custom modules primarily for Magento 2, using dependency injection (DI), plugins, and ViewModels. Integrated services through REST APIs, customized checkout logic in PHP, and diagnosed module issues.',
+                    ru: 'Разрабатывал модули преимущественно для Magento 2, применяя внедрение зависимостей (DI), плагины и ViewModels. Подключал сервисы через REST API, дорабатывал логику оформления заказа на PHP и диагностировал ошибки в модулях.',
+                    uk: 'Розробляв модулі переважно для Magento 2, застосовуючи впровадження залежностей (DI), плагіни та ViewModels. Підключав сервіси через REST API, доопрацьовував логіку оформлення замовлення на PHP і діагностував помилки в модулях.'
                 }
             },
             {
@@ -49,9 +49,9 @@ const data = {
                     uk: 'Сторонні інтеграції'
                 },
                 description: {
-                    en: 'Customized Mirasvit, Amasty, and Ubertheme extensions in the Magento and Adobe Commerce ecosystem. Resolved module conflicts to keep business-critical storefront features working during upgrades.',
-                    ru: 'Дорабатывал расширения Mirasvit, Amasty и Ubertheme в экосистеме Magento и Adobe Commerce. Устранял конфликты модулей, чтобы сохранить работу критически важных функций магазинов при обновлениях.',
-                    uk: 'Доопрацьовував розширення Mirasvit, Amasty та Ubertheme в екосистемі Magento й Adobe Commerce. Усував конфлікти модулів, щоб зберегти роботу критично важливих функцій магазинів під час оновлень.'
+                    en: 'Customized Mirasvit, Amasty, and Ubertheme extensions for Magento 2. Resolved module conflicts to keep business-critical storefront features working during upgrades.',
+                    ru: 'Дорабатывал расширения Mirasvit, Amasty и Ubertheme для Magento 2. Устранял конфликты модулей, чтобы сохранить работу критически важных функций магазинов при обновлениях.',
+                    uk: 'Доопрацьовував розширення Mirasvit, Amasty та Ubertheme для Magento 2. Усував конфлікти модулів, щоб зберегти роботу критично важливих функцій магазинів під час оновлень.'
                 }
             },
             {
@@ -73,9 +73,9 @@ const data = {
                     uk: 'Оптимізація продуктивності'
                 },
                 description: {
-                    en: 'Used Lighthouse and Core Web Vitals to evaluate Luma and Hyvä storefronts. Modernized legacy frontends, improved rendering performance, and reduced the impact of third-party widgets.',
-                    ru: 'Оценивал производительность фронтенда на Luma и Hyvä с помощью Lighthouse и Core Web Vitals. Модернизировал устаревший фронтенд, ускорял отрисовку страниц и снижал влияние сторонних виджетов.',
-                    uk: 'Оцінював продуктивність фронтенду на Luma й Hyvä за допомогою Lighthouse і Core Web Vitals. Модернізував застарілий фронтенд, пришвидшував відображення сторінок і зменшував вплив сторонніх віджетів.'
+                    en: 'Used Lighthouse and Core Web Vitals to evaluate Luma and Hyvä storefronts. Modernized legacy frontends, refactored modules, improved rendering performance, and reduced the impact of third-party widgets.',
+                    ru: 'Оценивал производительность фронтенда на Luma и Hyvä с помощью Lighthouse и Core Web Vitals. Модернизировал устаревший фронтенд, перерабатывал модули, ускорял отрисовку страниц и снижал влияние сторонних виджетов.',
+                    uk: 'Оцінював продуктивність фронтенду на Luma й Hyvä за допомогою Lighthouse і Core Web Vitals. Модернізував застарілий фронтенд, переробляв модулі, пришвидшував відображення сторінок і зменшував вплив сторонніх віджетів.'
                 }
             }
         ]

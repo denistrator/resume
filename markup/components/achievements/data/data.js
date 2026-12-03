@@ -25,9 +25,9 @@ const data = {
                     uk: 'Зростання оцінки Lighthouse на мобільних пристроях приблизно з 30 до 90'
                 },
                 description: {
-                    en: 'Led performance optimization across 10+ enterprise Magento 2 projects. Modernized legacy Luma and Hyvä storefronts, refactored modules, and optimized rendering and third-party widgets. Measurements on homepages, catalog listings, and product pages showed sustained Core Web Vitals gains, with Cumulative Layout Shift (CLS) as low as 0.',
-                    ru: 'Руководил оптимизацией производительности в 10+ корпоративных проектах на Magento 2. Модернизировал устаревший фронтенд на Luma и Hyvä, переработал модули и оптимизировал отрисовку и сторонние виджеты. Замеры на главных страницах, в каталогах и на страницах товаров подтвердили устойчивое улучшение Core Web Vitals. В отдельных замерах показатель Cumulative Layout Shift (CLS) снизился до 0.',
-                    uk: 'Керував оптимізацією продуктивності в 10+ корпоративних проєктах на Magento 2. Модернізував застарілий фронтенд на Luma й Hyvä, переробив модулі та оптимізував відображення сторінок і сторонні віджети. Вимірювання на головних сторінках, у каталогах і на сторінках товарів підтвердили стійке поліпшення Core Web Vitals. В окремих вимірюваннях показник Cumulative Layout Shift (CLS) знизився до 0.'
+                    en: 'Led performance work across 10+ enterprise Magento 2 projects. Mobile Lighthouse scores rose from about 30 to about 90 on tested homepages, catalog listings, and product pages. Core Web Vitals gains held, with Cumulative Layout Shift (CLS) measured as low as 0.',
+                    ru: 'Руководил оптимизацией производительности в 10+ корпоративных проектах на Magento 2. В мобильных тестах Lighthouse оценки главных страниц, страниц каталогов и карточек товаров выросли примерно с 30 до 90. Улучшение Core Web Vitals было устойчивым. В отдельных замерах показатель Cumulative Layout Shift (CLS) составил 0.',
+                    uk: 'Керував оптимізацією продуктивності в 10+ корпоративних проєктах на Magento 2. У мобільних тестах Lighthouse оцінки головних сторінок, сторінок каталогів і карток товарів зросли приблизно з 30 до 90. Поліпшення Core Web Vitals було стійким. В окремих вимірюваннях показник Cumulative Layout Shift (CLS) становив 0.'
                 }
             },
             {
