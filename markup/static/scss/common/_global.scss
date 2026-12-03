@@ -88,20 +88,31 @@ button {
 @media print {
     body {
         background: none !important;
+        line-height: 1.5;
     }
 
     .page-wrapper {
         box-shadow: none !important;
         background: none !important;
+
+        .container {
+            padding-inline: 12px;
+        }
+    }
+
+    .page .header {
+        margin-block-end: 12px;
+
+        &-main {
+            flex-direction: column;
+            gap: 8px;
+            margin-block-end: 14px;
+        }
     }
 
     .skip-link,
     .no-print {
         display: none !important;
-    }
-
-    .section {
-        page-break-inside: avoid;
     }
 
     .section-title,
@@ -110,11 +121,41 @@ button {
         break-inside: avoid-page;
     }
 
+    .sections {
+        .section {
+            padding-block: 14px 8px;
+        }
+
+        .section-list {
+            margin-block-start: 8px;
+        }
+
+        .experience-desc,
+        .achievements-desc,
+        .soft-skills-desc,
+        .full-stack-desc,
+        .ai-engineering-desc {
+            line-height: 1.5;
+        }
+
+        .experience-item,
+        .achievements-item,
+        .soft-skills-item,
+        .full-stack-item,
+        .ai-engineering-item,
+        .skills-area {
+            margin-block-end: 10px;
+        }
+    }
+
     .experience-item,
     .achievements-item,
     .employment-item,
     .soft-skills-item,
-    .skills-item {
+    .full-stack-item,
+    .ai-engineering-item,
+    .skills-area,
+    .languages-item {
         break-inside: avoid-page;
     }
 

@@ -53,9 +53,9 @@ not outputs of the TARS build. After changing resume content:
 
 1. Build and serve `builds/` over HTTP; choose the required locale and reload to verify its
    saved-language load, title and complete employment location.
-2. In Chrome, use Save as PDF, A4 portrait, default margins, 95% custom scale, with headers,
-   footers and background graphics off. The 2026-11-27 exports use these settings and are four
-   pages per locale. Restore the browser's default scale after exporting.
+2. In Chrome, export A4 portrait with 10 mm margins and disable browser headers, footers,
+   and background graphics. The five-page exports use 95% scale for English and 92% for
+   Russian and Ukrainian. Restore the browser's default scale after exporting.
 3. Inspect every rendered page for glyphs, clipping and heading/item breaks, and verify the
    extracted text, email and LinkedIn links. Confirm that language names stay beside their levels
    and that Cyrillic к (U+043A) extracts correctly with the Arial print font. Print styles keep
