@@ -2,7 +2,7 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Sections 1–15 approved. Section 16 is next.
+**Status:** Sections 1–16 approved. Section 17 is next.
 
 **Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
@@ -1364,6 +1364,13 @@ Technology names must retain their recognized professional spelling.
 Every supported language version must contain equivalent factual information.
 
 Translated versions should not introduce stronger or weaker professional claims than the authoritative content.
+
+### Section 16 review checkpoint
+
+- Reviewed terminology, employment dates, achievement figures, experience classifications, and language proficiency across English, Russian, and Ukrainian. The existing localized copy meets this checkpoint.
+- Confirmed that all three translation dictionaries have identical key coverage and that the localized resume headings, body copy, and header text render from their matching locale values.
+- Matched 155 printable source values per locale against the corresponding PDF, including the headline, employment dates, achievement descriptions, skills, current language levels, and dated TOEFL score. The detailed interactive TOEFL chart is a website-only presentation.
+- The production build and local Chrome checks passed on both deployment paths, including saved preferences, language cycling, and the locale-specific PDF links.
 
 ---
 
