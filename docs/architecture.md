@@ -144,7 +144,8 @@ Do not hand-edit generated sprite styles or the builder-managed service partial.
 SCSS typography values and 200ms theme color transitions, disabled when reduced motion is requested.
 All color work targets [WCAG AAA contrast](accessibility.md); the contrast checker covers palette
 tokens and authored state overlays, while focus geometry requires browser verification. The page uses system fonts.
-At 768px the page becomes an inset scrolling panel; section layouts also change at larger widths.
+At 768px the page becomes an inset scrolling panel. The resume sections remain stacked until
+1024px, when technical skills and languages move into the sidebar. Print uses a single column.
 Shared styles provide skip/focus affordances, `.only-js`, `.only-print` and `.no-print` behavior,
 with print rules alongside component styles. Inspect print preview as well as screen layouts
 when changing dimensions or positioning.
