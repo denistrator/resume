@@ -35,8 +35,7 @@ body {
 p,
 .p {
     font-size: 17px;
-    margin-top: 0;
-    margin-bottom: $margin-bottom-p;
+    margin-block: 0 $margin-bottom-p;
 }
 
 a {

@@ -1,19 +1,19 @@
 $links-size: 40px !default;
 
 .header {
-    padding-top: in-percent(100, 780);
-    margin-bottom: 15px;
+    padding-block-start: in-percent(100, 780);
+    margin-block-end: 15px;
 
     @media (min-width: 768px) {
-        margin-bottom: 40px;
+        margin-block-end: 40px;
     }
 
     @media print {
-        padding-top: 20px;
+        padding-block-start: 20px;
     }
 
     &-main {
-        margin-bottom: 24px;
+        margin-block-end: 24px;
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
@@ -43,7 +43,8 @@ $links-size: 40px !default;
     }
 
     &-pos {
-        margin: 12px 0 0;
+        margin-block: 12px 0;
+        margin-inline: 0;
         color: var(--color-absolute);
         transition: color var(--transition-theme);
         font-size: 20px;
@@ -55,7 +56,8 @@ $links-size: 40px !default;
     }
 
     &-stack {
-        margin: 2px 0 0;
+        margin-block: 2px 0;
+        margin-inline: 0;
         color: var(--color-text-muted);
     }
 
@@ -63,7 +65,8 @@ $links-size: 40px !default;
         display: flex;
         align-items: center;
         gap: 6px;
-        margin: 10px 0 0;
+        margin-block: 10px 0;
+        margin-inline: 0;
         color: var(--color-text-muted);
         font-size: 15px;
     }
@@ -143,7 +146,8 @@ $links-size: 40px !default;
         &-text {
             display: table-cell;
             vertical-align: middle;
-            padding: 0 8px;
+            padding-block: 0;
+            padding-inline: 8px;
             font-size: 15px;
             font-family: $font-family-base;
         }
@@ -185,9 +189,9 @@ $links-size: 40px !default;
     &::after {
         content: '\2713';
         position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
+        inset: 0;
+        display: grid;
+        place-items: center;
         font-size: 14px;
         font-weight: 700;
         color: #22c55e;
@@ -230,7 +234,7 @@ $links-size: 40px !default;
         max-width: none !important;
         border: none !important;
         margin: 0 !important;
-        padding-right: 12px;
+        padding-inline-end: 12px;
     }
 
     .header-link {

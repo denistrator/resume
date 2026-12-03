@@ -1,7 +1,6 @@
 .languages {
     &-list {
-        margin-top: 8px;
-        margin-bottom: 12px;
+        margin-block: 8px 12px;
     }
 
     &-item {
@@ -45,7 +44,8 @@
         font-weight: 600;
         color: var(--color-link);
         background-color: rgba(217, 119, 6, 0.1);
-        padding: 2px 8px;
+        padding-block: 2px;
+        padding-inline: 8px;
         border-radius: 4px;
         transition: color var(--transition-theme), background-color var(--transition-theme);
         white-space: nowrap;
@@ -78,25 +78,25 @@
         }
 
         @media (max-width: 767px) {
-            margin-top: 8px;
-            margin-bottom: 12px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid var(--color-text-muted);
+            margin-block: 8px 12px;
+            padding-block-end: 8px;
+            border-block-end: 1px solid var(--color-text-muted);
 
             @media print {
-                padding-bottom: 0;
+                padding-block-end: 0;
             }
         }
 
         @media (min-width: 768px) {
             position: absolute;
-            left: 0;
-            top: calc(100% + 8px);
+            inset-inline-start: 0;
+            inset-block-start: calc(100% + 8px);
             z-index: 10;
             background-color: var(--color-bg);
             border: 1px solid var(--color-border);
             border-radius: 6px;
-            padding: 12px 14px;
+            padding-block: 12px;
+            padding-inline: 14px;
             min-width: 240px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 
@@ -111,7 +111,7 @@
                 padding: 0;
                 min-width: 0;
                 box-shadow: none;
-                margin-top: 2px;
+                margin-block-start: 2px;
 
                 &::before {
                     display: none;
@@ -121,13 +121,13 @@
             &::before {
                 content: '';
                 position: absolute;
-                top: -6px;
-                left: 12px;
+                inset-block-start: -6px;
+                inset-inline-start: 12px;
                 width: 10px;
                 height: 10px;
                 background: var(--color-bg);
-                border-left: 1px solid var(--color-border);
-                border-top: 1px solid var(--color-border);
+                border-inline-start: 1px solid var(--color-border);
+                border-block-start: 1px solid var(--color-border);
                 transform: rotate(45deg);
                 transition: background-color var(--transition-theme), border-color var(--transition-theme);
             }
@@ -142,14 +142,14 @@
         display: block;
         font-size: 14px;
         font-weight: 600;
-        margin-bottom: 4px;
+        margin-block-end: 4px;
     }
 
     &-tooltip-date {
         display: block;
         font-size: 14px;
         color: var(--color-text-muted);
-        margin-bottom: 10px;
+        margin-block-end: 10px;
         transition: color var(--transition-theme);
     }
 
@@ -192,7 +192,7 @@
     }
 
     &-row-score {
-        text-align: right;
+        text-align: end;
         font-weight: 500;
         font-variant-numeric: tabular-nums;
     }

@@ -82,6 +82,10 @@ for local styles. Inspect the import order in [architecture](architecture.md) be
 The project uses Sass imports and builder-generated sprite files; do not migrate its preprocessor
 structure as an incidental part of a content edit.
 
+Use logical CSS properties for spacing, borders and positioning that follow text direction.
+Use physical width and height for sizing. Viewport breakpoints, browser scrollbar controls
+and artwork coordinates also use physical axes.
+
 Use Phosphor's regular SVGs for UI icons through the existing Handlebars helper:
 
 ```handlebars
