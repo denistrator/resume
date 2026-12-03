@@ -1468,7 +1468,26 @@ Leave current profile fields, skill tags, employment preferences, salary, CVs, d
 
 ### Section 18 review checkpoint
 
-The [Djinni reconciliation report](../../djinni-reconciliation.md) records the live profile comparison, proposed copy, CV findings, and the candidate-approved treatment of experience claims. The profile and CV text were accessed read-only. The candidate’s Section 18 decisions supersede earlier wording on experience totals, Magento editions, independent development, AI tools and database skills. The report records those decisions.
+The December 3 read-only profile review confirmed that the approved headline, employment chronology, achievement figures, and language levels align. Retain existing Djinni skill durations. Highlights and Looking for can stay as written. The approved About changes remain for manual application.
+
+| About field | Current text or scope | Approved update |
+| --- | --- | --- |
+| About opening | “Full-Stack Web Developer with 10+ years of commercial development experience, specializing in Magento, Adobe Commerce, PHP, JavaScript, and modern frontend engineering.” | “Full-Stack Developer with 10+ years of commercial web development and 10+ years of Magento development. I specialize in Magento 2 and Hyvä, building PHP modules, REST API integrations, checkout workflows, and storefronts.” |
+| About frontend paragraph | Lists React, Vue.js, and TypeScript together without context. | “I build React.js and Vue.js interfaces. My technical skills also include JavaScript (ES6+), TypeScript, Alpine.js, Tailwind CSS, jQuery, Knockout.js, RequireJS, responsive interfaces, WCAG, and RTL layouts.” |
+| About backend paragraph | Lists PHP, MySQL, REST APIs, and Magento backend work. | “PHP, REST APIs, dependency injection, plugins, ViewModels, custom modules, business logic, third-party integrations, Composer, and Xdebug. Node.js is also in my technical skills inventory.” |
+| About development workflow | Lists development and build tools. | Keep that paragraph and append “I use Codex and Model Context Protocol (MCP) integrations for requirements analysis, planning, implementation, refactoring, code review, documentation, and verification. I make the final technical decisions and verify changes before committing. I have also used Claude Code.” |
+
+Denis will personally replace the English and Ukrainian Djinni PDFs. English remains the intended default. The live replacement was not verified.
+
+#### Latest resume decisions
+
+These decisions supersede earlier draft wording.
+
+- Publish two experience totals in the resume: 10+ years of commercial web development and 10+ years of Magento development. Keep role dates under Employment History. Djinni skill durations stay as recorded.
+- Use Magento 2 as the primary term and Magento 2 (Adobe Commerce) where it clarifies the ecosystem. The resume makes no specific edition or hosting claims. The candidate will handle the Magento Cloud tag directly.
+- Keep commercial React work under Employment History. Lead independent development with React and Next.js and mention Vue.js second. The relative emphasis is editorial. Project-specific details remain in the backlog.
+- Describe AI agents and MCP in the resume workflows. Codex remains in the skills inventory. Cursor stays outside the resume.
+- List Node.js and TypeScript as skills and MySQL under Backend engineering. PostgreSQL stays outside the resume. Other unconfirmed Djinni tools and narrow claims stay outside the resume.
 
 ---
 
