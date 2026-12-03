@@ -13,9 +13,9 @@ const data = {
                     uk: 'Вимоги й архітектура'
                 },
                 description: {
-                    en: 'Used Codex to analyze requirements, draft technical specifications, map code dependencies, and compare architectural options before planning implementation.',
-                    ru: 'Использовал Codex для анализа требований, подготовки технических спецификаций, выявления зависимостей в коде и сравнения архитектурных решений перед планированием реализации.',
-                    uk: 'Використовував Codex для аналізу вимог, підготовки технічних специфікацій, виявлення залежностей у коді й порівняння архітектурних рішень перед плануванням реалізації.'
+                    en: 'Used Agents to analyze requirements, draft technical specifications, map code dependencies, and compare architectural options before planning implementation.',
+                    ru: 'Использовал ИИ-агентов для анализа требований, подготовки технических спецификаций, выявления зависимостей в коде и сравнения архитектурных решений перед планированием реализации.',
+                    uk: 'Використовував ШІ-агентів для аналізу вимог, підготовки технічних специфікацій, виявлення залежностей у коді й порівняння архітектурних рішень перед плануванням реалізації.'
                 }
             },
             {

@@ -7,12 +7,12 @@ const data = {
         },
         groups: [
             {
-                title: {default: 'Magento & Adobe Commerce'},
+                title: {default: 'Magento 2 (Adobe Commerce)'},
                 list: [
                     [{
-                        en: 'Magento 1/2 themes and custom modules',
-                        ru: 'Темы и собственные модули Magento 1/2',
-                        uk: 'Теми й власні модулі Magento 1/2'
+                        en: 'Magento 2 themes and custom modules',
+                        ru: 'Темы и собственные модули Magento 2',
+                        uk: 'Теми й власні модулі Magento 2'
                     }],
                     [{
                         en: 'Dependency injection (DI), plugins, ViewModels',
@@ -65,12 +65,12 @@ const data = {
             },
             {
                 title: {
-                    en: 'Backend and databases',
-                    ru: 'Серверная разработка и базы данных',
-                    uk: 'Серверна розробка й бази даних'
+                    en: 'Backend engineering',
+                    ru: 'Серверная разработка',
+                    uk: 'Серверна розробка'
                 },
                 list: [
-                    [{default: 'REST API'}, {default: 'MySQL'}, {default: 'PHP DOM'}],
+                    [{default: 'REST API'}, {default: 'Node.js'}, {default: 'MySQL'}, {default: 'PHP DOM'}],
                     [{
                         en: 'Object-oriented programming (OOP) and business logic',
                         ru: 'Объектно-ориентированное программирование (ООП) и бизнес-логика',
@@ -120,12 +120,8 @@ const data = {
                     uk: 'Фронтенд і CMS'
                 },
                 list: [
-                    [{default: 'React.js'}, {default: 'Angular'}, {default: 'WordPress'}],
-                    [{
-                        en: 'Vue.js (independent development)',
-                        ru: 'Vue.js (независимая разработка)',
-                        uk: 'Vue.js (незалежна розробка)'
-                    }],
+                    [{default: 'React.js'}, {default: 'Next.js'}, {default: 'Vue.js'}],
+                    [{default: 'WordPress'}, {default: 'WooCommerce'}],
                     [{default: 'jQuery'}, {default: 'Knockout.js'}],
                     [{en: 'Semantic HTML', ru: 'Семантический HTML', uk: 'Семантичний HTML'}, {default: 'CSS'}]
                 ]

@@ -2,7 +2,7 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Sections 1–17 approved. Section 18 is next.
+**Status:** Sections 1–18 approved. Section 19 is next.
 
 **Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
@@ -86,7 +86,7 @@ The candidate should be relevant to opportunities involving:
 
 On the website and in the PDF, use **Full-Stack Developer** with a separate **Magento · PHP · React · Vue.js** subtitle. Translate the role naturally in Russian and Ukrainian while keeping the technology line shared.
 
-For a single professional-title field, use **Full-Stack Developer | Magento, PHP, React, Vue.js**.
+For a single professional-title field, use **Full-Stack Developer | Magento, PHP, React, Vue.js** where supported. On Djinni, the approved position is **Full-Stack Developer / Magento, PHP, React, Vue.js**.
 
 Use **10+ years of commercial web development** for overall tenure. Apply senior positioning to established Magento expertise and preserve historical employment titles verbatim. The subtitle identifies the technical domains represented in the resume. Explain commercial React and independent Vue.js use in the supporting copy.
 
@@ -1412,7 +1412,7 @@ Do not reopen the previous hosting migration or crawler-accessibility investigat
 
 ## 18.1. Synchronization principles
 
-Prepare a ready-to-apply comparison between the resume and Djinni. The reviewed About, Highlights and Looking for fields already contain the revised descriptions. The structured headline still needs reconciliation. Account writes and CV uploads belong to a separately approved step.
+Prepare a ready-to-apply comparison between the resume and Djinni. The reviewed About, Highlights and Looking for fields already contain the revised descriptions. The current slash-separated structured headline is approved. Account writes and CV uploads belong to a separately approved step.
 
 Synchronization does not require identical wording.
 
@@ -1462,9 +1462,13 @@ Resolve discrepancies in this order:
 4. Current Djinni profile data.
 5. Historical resume drafts and documents.
 
-Record each discrepancy, the evidence used, the proposed wording, and the unresolved decision if any. For Djinni, show current and proposed values for each field that would change. Note already-aligned fields separately. The required headline proposal is **Full-Stack Developer | Magento, PHP, React, Vue.js**. Keep the 10+ overall experience narrative distinct from unverified per-skill durations. Flag the current 3-year React and TypeScript and 4-year Next.js, Node.js and PostgreSQL figures for confirmation.
+Record each discrepancy, the evidence used, the proposed wording, and the unresolved decision if any. For Djinni, show current and proposed values for each field that would change. Note already-aligned fields separately. Keep the current Djinni headline **Full-Stack Developer / Magento, PHP, React, Vue.js**. Djinni does not accept the pipe character. Keep the 10+ overall experience narrative distinct from unverified per-skill durations. Flag the current 3-year React and TypeScript and 4-year Next.js, Node.js and PostgreSQL figures for confirmation.
 
 Leave current profile fields, skill tags, employment preferences, salary, CVs, default CV and visibility intact during repository work. A later account update through Djinni MCP requires explicit approval of the current and proposed values. CV upload or default selection requires separate approval.
+
+### Section 18 review checkpoint
+
+The [Djinni reconciliation report](../../djinni-reconciliation.md) records the live profile comparison, proposed copy, CV findings, and the candidate-approved treatment of experience claims. The profile and CV text were accessed read-only. The candidate’s Section 18 decisions supersede earlier wording on experience totals, Magento editions, independent development, AI tools and database skills. The report records those decisions.
 
 ---
 

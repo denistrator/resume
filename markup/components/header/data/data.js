@@ -23,12 +23,12 @@ const data = {
             uk: 'Full-stack розробник'
         },
         stack: {
-            default: 'Magento · PHP · React · Vue.js'
+            default: 'Magento 2 · PHP · React · Vue.js'
         },
         summary: {
-            en: 'Full-Stack Developer with 10+ years of commercial web development and senior-level expertise in Magento and Hyvä. Delivered 20+ Magento 2 storefronts, led performance work across 10+ enterprise projects, and built a shared theme library adopted by 12 storefronts. Developed PHP modules and REST API integrations for e-commerce, built React interfaces for clients, and used Vue.js in independent application development.',
-            ru: 'Full-stack разработчик с 10+ годами коммерческой веб-разработки и опытом работы с Magento и Hyvä на уровне Senior. Реализовал фронтенд для 20+ магазинов на Magento 2, руководил оптимизацией производительности в 10+ корпоративных проектах и создал общую библиотеку тем для 12 магазинов. Разрабатывал PHP-модули и интеграции через REST API для электронной коммерции, создавал интерфейсы на React для клиентов и использовал Vue.js в самостоятельной разработке приложений.',
-            uk: 'Full-stack розробник із 10+ роками комерційної веброзробки й досвідом роботи з Magento та Hyvä на рівні Senior. Реалізував фронтенд для 20+ магазинів на Magento 2, керував оптимізацією продуктивності у 10+ корпоративних проєктах і створив спільну бібліотеку тем для 12 магазинів. Розробляв PHP-модулі та інтеграції через REST API для електронної комерції, створював інтерфейси на React для клієнтів і використовував Vue.js у самостійній розробці застосунків.'
+            en: 'Full-Stack Developer with 10+ years of commercial web development and 10+ years of Magento development. My specialization is Magento 2 and Hyvä. Delivered 20+ Magento 2 storefronts, led performance work across 10+ enterprise projects, and built a shared theme library adopted by 12 storefronts. Developed PHP modules and REST API integrations, built React interfaces for clients, and developed independent applications with React and Next.js as well as Vue.js.',
+            ru: 'Full-stack разработчик с 10+ годами коммерческой веб-разработки и 10+ годами разработки на Magento. Специализируюсь на Magento 2 и Hyvä. Реализовал фронтенд для 20+ магазинов на Magento 2, руководил оптимизацией производительности в 10+ корпоративных проектах и создал общую библиотеку тем для 12 магазинов. Разрабатывал PHP-модули и интеграции через REST API, создавал интерфейсы на React для клиентов и разрабатывал независимые приложения на React, Next.js и Vue.js.',
+            uk: 'Full-stack розробник із 10+ роками комерційної веброзробки та 10+ роками розробки на Magento. Спеціалізуюся на Magento 2 та Hyvä. Реалізував фронтенд для 20+ магазинів на Magento 2, керував оптимізацією продуктивності у 10+ корпоративних проєктах і створив спільну бібліотеку тем для 12 магазинів. Розробляв PHP-модулі та інтеграції через REST API, створював інтерфейси на React для клієнтів і розробляв незалежні застосунки на React, Next.js і Vue.js.'
         },
         locationText: {
             en: 'Remote, Odesa, Ukraine',
