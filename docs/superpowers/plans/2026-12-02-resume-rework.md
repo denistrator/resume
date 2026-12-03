@@ -2,7 +2,7 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Sections 1–19 approved. Section 20 is next.
+**Status:** Sections 1–20 approved. Section 21 is next.
 
 **Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
@@ -1540,7 +1540,7 @@ Identify:
 - Repeated content.
 - Verified quantitative achievements.
 
-Deliverable: One reconciliation report covering source discrepancies, evidence, proposed Djinni edits and unresolved claims.
+Deliverable: The Section 18 reconciliation checkpoint in this plan, covering the source discrepancies, approved Djinni copy, and candidate-owned updates.
 
 ## Phase 2 — Information Architecture
 
@@ -1609,6 +1609,18 @@ Deliverable: Consistent professional identity across visible and machine-readabl
 Perform comprehensive content, design, functional, and consistency validation.
 
 Deliverable: Final verification report and list of unresolved items.
+
+### Section 20 review checkpoint
+
+| Phase | Status | Evidence or remaining work |
+| --- | --- | --- |
+| 1. Source review and reconciliation | Complete | Section 18 records the comparison, approved claims and About wording, and manual Djinni actions. |
+| 2. Information architecture | Complete | The website renders all eight sections in order. The named independent project remains in the root backlog. |
+| 3. Professional content expansion | Complete locally | Sections 2–12 and 19 cover the expanded content and editorial review in all three website locales. |
+| 4. Visual design adaptation | Complete locally | Sections 13–14 verified heading hierarchy, numbering, and the responsive layouts under both deployment paths. |
+| 5. PDF and localization | Partial | All three website locales passed local checks. The existing downloadable PDFs predate the latest editorial changes. PDF refresh is outside the current pass. |
+| 6. Metadata synchronization | Complete locally | The production build carries the revised copy in metadata, JSON-LD, and `llms.txt`. The last live audit found older content on both hosts. Recheck both after an authorized deployment. |
+| 7. Final quality assurance | Pending | Section 21 will evaluate acceptance criteria. Live parity requires a deployment, and any manual Djinni changes are tracked separately in Section 18. |
 
 ---
 
