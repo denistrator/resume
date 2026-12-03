@@ -22,6 +22,8 @@
 }
 
 .toefl {
+    position: relative;
+
     &-result {
         display: block;
         font-size: 13px;
@@ -89,7 +91,7 @@
 
         @media (min-width: 768px) {
             position: absolute;
-            inset-inline-start: 0;
+            inset-inline-end: 0;
             inset-block-start: calc(100% + 8px);
             z-index: 10;
             background-color: var(--color-bg);
@@ -122,13 +124,13 @@
                 content: '';
                 position: absolute;
                 inset-block-start: -6px;
-                inset-inline-start: 12px;
+                inset-inline-end: 12px;
                 width: 10px;
                 height: 10px;
                 background: var(--color-bg);
-                border-inline-start: 1px solid var(--color-border);
+                border-inline-end: 1px solid var(--color-border);
                 border-block-start: 1px solid var(--color-border);
-                transform: rotate(45deg);
+                transform: rotate(-45deg);
                 transition: background-color var(--transition-theme), border-color var(--transition-theme);
             }
         }
