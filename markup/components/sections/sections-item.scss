@@ -2,14 +2,12 @@
 
 .section {
     $a: 28px;
-    padding-left: $a;
-    padding-top: 20px;
-    padding-bottom: 12px;
+    padding-inline-start: $a;
+    padding-block: 20px 12px;
     page-break-inside: auto;
 
-    @media (min-width: 768px) {
-        padding-left: 50px;
-        padding-right: 20px;
+    @media (min-width: 1024px) {
+        padding-inline: 50px 20px;
         box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
 
         [data-theme="dark"] & {
@@ -22,12 +20,12 @@
     }
 
     & + & {
-        @media (min-width: 768px) {
-            margin-top: 15px;
+        @media (min-width: 1024px) {
+            margin-block-start: 15px;
         }
 
         @media (min-width: 1280px) {
-            margin-top: 25px;
+            margin-block-start: 25px;
         }
     }
 
@@ -42,12 +40,12 @@
             counter-increment: section-number;
             user-select: none;
             font-size: 70%;
-            margin-left: -$a - 6;
+            margin-inline-start: -$a - 6;
             color: var(--color-text-muted);
         }
     }
 
     &-list {
-        margin-top: 12px;
+        margin-block-start: 12px;
     }
 }
