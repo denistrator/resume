@@ -6,9 +6,9 @@ const data = {
             uk: 'Денис Белевцов — Full-stack розробник | Magento 2, PHP, React, Vue.js'
         },
         description: {
-            en: 'Full-Stack Developer with 10+ years of commercial web development and 10+ years of Magento development. Magento 2, Hyvä, PHP, and independent React, Next.js, and Vue.js development.',
-            ru: 'Full-stack разработчик с 10+ годами коммерческой веб-разработки и 10+ годами разработки на Magento. Magento 2, Hyvä, PHP и независимая разработка на React, Next.js и Vue.js.',
-            uk: 'Full-stack розробник із 10+ роками комерційної веброзробки та 10+ роками розробки на Magento. Magento 2, Hyvä, PHP та незалежна розробка на React, Next.js і Vue.js.'
+            en: 'Full-Stack Developer with 10+ years of commercial web development and 10+ years of Magento development. I specialize in Magento 2, Hyvä, and PHP, with commercial React work and independent development using React, Next.js, and Vue.js.',
+            ru: 'Full-stack разработчик с 10+ годами коммерческой веб-разработки и 10+ годами разработки на Magento. Специализируюсь на Magento 2, Hyvä и PHP. Работаю с React в коммерческих проектах и разрабатываю независимые приложения на React, Next.js и Vue.js.',
+            uk: 'Full-stack розробник із 10+ роками комерційної веброзробки та 10+ роками розробки на Magento. Спеціалізуюся на Magento 2, Hyvä та PHP. Працюю з React у комерційних проєктах і розробляю незалежні застосунки на React, Next.js і Vue.js.'
         }
     }
 };

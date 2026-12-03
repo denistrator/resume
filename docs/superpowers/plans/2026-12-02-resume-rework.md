@@ -2,7 +2,7 @@
 
 This is the implementation plan updated on December 2, 2026. It is based on the [original product plan](2026-12-02-resume-rework-source.md) and incorporates the candidate’s seven approved decisions.
 
-**Status:** Sections 1–18 approved. Section 19 is next.
+**Status:** Sections 1–19 approved. Section 20 is next.
 
 **Review sequence:** Each of the 24 numbered sections is a separate approval step. Present the result of the current section and wait for approval before starting the next. Section 20 describes the workstreams within the plan.
 
@@ -1518,6 +1518,10 @@ Avoid excessive use of generic phrases such as:
 Avoid promotional language that cannot be supported by actual experience.
 
 The document should sound like an experienced engineer describing professional work, not an AI-generated marketing brochure.
+
+### Section 19 review checkpoint
+
+The editorial pass tightened the summary and frontend entries, clarified the scope of Lighthouse and CLS measurements, and kept engineering methods in Magento Engineering Experience. The Russian and Ukrainian checkout labels use natural terminology. Metadata describes commercial React work and independent React, Next.js, and Vue.js development. Approved totals, metrics, role dates, and skill contexts remain intact. Downloadable PDFs were outside this pass.
 
 ---
 

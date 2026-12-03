@@ -73,9 +73,9 @@ const data = {
                     uk: 'Оптимізація продуктивності'
                 },
                 description: {
-                    en: 'Used Lighthouse and Core Web Vitals to evaluate Luma and Hyvä storefronts. Modernized legacy frontends, improved rendering performance, and reduced the impact of third-party widgets.',
-                    ru: 'Оценивал производительность фронтенда на Luma и Hyvä с помощью Lighthouse и Core Web Vitals. Модернизировал устаревший фронтенд, ускорял отрисовку страниц и снижал влияние сторонних виджетов.',
-                    uk: 'Оцінював продуктивність фронтенду на Luma й Hyvä за допомогою Lighthouse і Core Web Vitals. Модернізував застарілий фронтенд, пришвидшував відображення сторінок і зменшував вплив сторонніх віджетів.'
+                    en: 'Used Lighthouse and Core Web Vitals to evaluate Luma and Hyvä storefronts. Modernized legacy frontends, refactored modules, improved rendering performance, and reduced the impact of third-party widgets.',
+                    ru: 'Оценивал производительность фронтенда на Luma и Hyvä с помощью Lighthouse и Core Web Vitals. Модернизировал устаревший фронтенд, перерабатывал модули, ускорял отрисовку страниц и снижал влияние сторонних виджетов.',
+                    uk: 'Оцінював продуктивність фронтенду на Luma й Hyvä за допомогою Lighthouse і Core Web Vitals. Модернізував застарілий фронтенд, переробляв модулі, пришвидшував відображення сторінок і зменшував вплив сторонніх віджетів.'
                 }
             }
         ]
