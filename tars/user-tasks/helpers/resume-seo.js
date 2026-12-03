@@ -71,7 +71,7 @@ function profilePage(data) {
 }
 
 function llmsText(data) {
-    const { header, employment, achievements, languages } = data;
+    const { header, employment, languages } = data;
     const person = personDetails(header);
     const date = (job, field) => job[`${field}Label`]?.en ?? job[field];
     const jobs = employment.items.flatMap((job) => [
@@ -84,16 +84,21 @@ function llmsText(data) {
         '',
         `> ${person.description}`,
         '',
-        '## Technical skills',
-        ...skillGroups(data).map(({ name, skills }) => `- ${name}: ${skills.join('; ')}`),
-        '',
-        '## Employment history',
+        `## ${english(employment.title)}`,
         ...jobs,
         '',
-        '## Selected achievements',
-        ...achievements.items.map(({ title, description }) => `- ${title.en}: ${description.en}`),
+        ...['achievements', 'experience', 'soft-skills', 'full-stack', 'ai-engineering'].flatMap((key) => {
+            const { title, items } = data[key];
+            return [
+                `## ${english(title)}`,
+                ...items.map(({ title, description }) => `- ${english(title)}: ${english(description)}`),
+                '',
+            ];
+        }),
+        `## ${english(data['hard-skills'].title)}`,
+        ...skillGroups(data).map(({ name, skills }) => `- ${name}: ${skills.join('; ')}`),
         '',
-        '## Languages',
+        `## ${english(languages.title)}`,
         ...languages.items.map(({ name, level }) => `- ${name.en}: ${level.en}`),
         ...languages.items.flatMap(({ toefl }) =>
             toefl ? [`- ${english(toefl.title)} — ${english(toefl.dateLabel)}`] : []

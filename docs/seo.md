@@ -15,8 +15,9 @@ roles retain the employment history without presenting StudioRaz as a current
 employer. Professional links come from the same data used by the header.
 
 The `build-resume-discovery` task writes `sitemap.xml` and English `llms.txt` during
-the TARS build. It builds `llms.txt` from the summary, technical skills, languages,
-employment history, achievements and public profile links. This file is an optional
+the TARS build. It builds `llms.txt` from the summary, all eight visible resume sections
+in reading order, and public profile and PDF links. The capability descriptions retain
+the distinction between commercial and independent development. This file is an optional
 discovery aid alongside the HTML, sitemap and robots policy. Update the sitemap
 directive in `markup/static/misc/robots.txt` if the canonical host changes in
 `tars/user-tasks/helpers/resume-seo.js`.
