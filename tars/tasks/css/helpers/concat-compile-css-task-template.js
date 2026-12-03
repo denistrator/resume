@@ -20,6 +20,7 @@ module.exports = function generateTaskContent(browser) {
     const preprocName = tars.cssPreproc.name;
     const capitalizePreprocName = stringHelper.capitalizeFirstLetter(preprocName);
     const stylesFolderPath = `./markup/${tars.config.fs.staticFolderName}/${preprocName}`;
+    const { spriteStylesPath } = tars.options;
     const sourceMapsDest = tars.config.sourcemaps.css.inline ? '' : '.';
 
     let successMessage = `${capitalizePreprocName}-files have been compiled`;
@@ -40,7 +41,7 @@ module.exports = function generateTaskContent(browser) {
         `${stylesFolderPath}/libraries/**/*.${preprocExtensions}`,
         `${stylesFolderPath}/libraries/**/*.css`,
         `${stylesFolderPath}/mixins.${preprocExtensions}`,
-        `${stylesFolderPath}/sprites-${preprocName}/sprite_96.${preprocExtensions}`,
+        `${spriteStylesPath}sprite_96.${preprocExtensions}`,
     ];
     const generalStylesFilesToConcatinate = [
         `${stylesFolderPath}/fonts.${preprocExtensions}`,
@@ -73,7 +74,7 @@ module.exports = function generateTaskContent(browser) {
         case 'ie8':
             stylesFilesToConcatinate.push(
                 firstStylesFilesToConcatinate,
-                `${stylesFolderPath}/sprites-${preprocName}/svg-fallback-sprite.${preprocExtensions}`,
+                `${spriteStylesPath}svg-fallback-sprite.${preprocExtensions}`,
                 `${stylesFolderPath}/sprites-${preprocName}/sprite-ie.${preprocExtensions}`,
                 generalStylesFilesToConcatinate,
                 `./markup/${tars.config.fs.componentsFolderName}/**/ie/ie8.${preprocExtensions}`,
@@ -100,7 +101,7 @@ module.exports = function generateTaskContent(browser) {
 
             if (tars.config.svg.active && tars.config.svg.workflow === 'sprite') {
                 stylesFilesToConcatinate.push(
-                    `${stylesFolderPath}/sprites-${preprocName}/svg-sprite.${preprocExtensions}`,
+                    `${spriteStylesPath}svg-sprite.${preprocExtensions}`,
                 );
             }
 
@@ -132,7 +133,7 @@ module.exports = function generateTaskContent(browser) {
 
             if (tars.config.svg.active && tars.config.svg.workflow === 'sprite') {
                 stylesFilesToConcatinate.push(
-                    `${stylesFolderPath}/sprites-${preprocName}/svg-sprite.${preprocExtensions}`,
+                    `${spriteStylesPath}svg-sprite.${preprocExtensions}`,
                 );
             }
 

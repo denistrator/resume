@@ -28,6 +28,9 @@ source; `tars init` is a scaffolding/setup operation, not a normal prerequisite 
 | `tars build --release` | Selects minified assets with a random per-build filename hash |
 | `tars start check-public-repository` | Checks indexed paths and blobs for public-repository rules |
 
+Production builds stage files in `.build-staging/` and publishable output goes to `builds/`.
+You can run `tars build --min` during a live-reload session. BrowserSync keeps serving `dev/`.
+
 `BROWSERSYNC_PORT` can override port 3004. `DISABLE_NOTIFIER=1` disables desktop notifications
 for unattended commands. `--tunnel` also enables BrowserSync and exposes a tunnel, so use it
 only when that sharing is intended.

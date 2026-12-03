@@ -18,11 +18,12 @@ const actionsOnSpriteTaskSkipping = require(`${tars.root}/tasks/css/helpers/acti
  */
 module.exports = () => {
     return gulp.task('css:make-fallback-for-svg', (done) => {
+        const { spriteStylesPath } = tars.options;
         const errorText = 'An error occurred while making fallback for svg.';
 
         function actionsOnTaskSkipping() {
             return actionsOnSpriteTaskSkipping({
-                blankFilePath: `./markup/${staticFolderName}/${preprocName}/sprites-${preprocName}/svg-fallback-sprite.${preprocExtension}`,
+                blankFilePath: `${spriteStylesPath}svg-fallback-sprite.${preprocExtension}`,
                 fileWithMixinsPath: `${tars.root}/tasks/css/helpers/sprite-mixins/${preprocName}-svg-fallback-sprite-mixins.${preprocExtension}`,
                 errorText,
                 done,
@@ -75,7 +76,7 @@ module.exports = () => {
                 .pipe(notifier.success('Sprite-img for svg is ready!'));
 
             spriteData.css
-                .pipe(gulp.dest(`./markup/${staticFolderName}/${preprocName}/sprites-${preprocName}/`))
+                .pipe(gulp.dest(spriteStylesPath))
                 .pipe(
                     notifier.success(
                         `${stringHelper.capitalizeFirstLetter(preprocName)} for svg-sprite is ready`,

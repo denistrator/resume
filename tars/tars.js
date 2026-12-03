@@ -167,6 +167,7 @@ tars.options = {
                   .substring(7)
             : '',
         path: useBuildVersioning ? `${tars.config.buildPath}build${buildVersion}/` : tars.config.buildPath,
+        stagingPath: tars.config.buildStagingPath,
         version: useBuildVersioning ? buildVersion : '',
     },
     watch: {
@@ -258,6 +259,9 @@ switch (cssPreprocName) {
         };
         break;
 }
+
+tars.options.spriteStylesPath =
+    `./markup/${tars.config.fs.staticFolderName}/${tars.cssPreproc.name}/sprites-${tars.cssPreproc.name}/`;
 
 /**
  * Info about templater

@@ -2,30 +2,37 @@
 
 const gulp = tars.packages.gulp;
 const del = tars.packages.del;
-const preProcName = tars.cssPreproc.name;
+const { mkdir } = require('fs').promises;
 const preprocExtension = tars.cssPreproc.mainExt;
-const spritesCssPath = `./markup/${tars.config.fs.staticFolderName}/${preProcName}/sprites-${preProcName}`;
-
-let pathsToDel = [
-    `${tars.config.devPath}`,
-    `${spritesCssPath}/sprite_96.${preprocExtension}`,
-    `${spritesCssPath}/svg-fallback-sprite.${preprocExtension}`,
-    `${spritesCssPath}/svg-sprite.${preprocExtension}`,
-    './.tmpTemplater/',
-    './.tmpPreproc/'
-];
 
 /**
- * Clean dev directory and cache
+ * Clean build output and prepare the production sprite directory
  */
 module.exports = () => {
-    return gulp.task('service:clean', done => {
-        if (!tars.config.useBuildVersioning && !tars.options.watch.isActive) {
+    return gulp.task('service:clean', async () => {
+        const { devPath } = tars.config;
+        const { build, spriteStylesPath, watch } = tars.options;
+        const isProductionBuild = devPath === build.stagingPath;
+        const pathsToDel = [devPath];
+
+        if (!isProductionBuild) {
+            pathsToDel.push(
+                `${spriteStylesPath}sprite_96.${preprocExtension}`,
+                `${spriteStylesPath}svg-fallback-sprite.${preprocExtension}`,
+                `${spriteStylesPath}svg-sprite.${preprocExtension}`,
+                './.tmpTemplater/',
+                './.tmpPreproc/',
+            );
+        }
+
+        if (!tars.config.useBuildVersioning && (isProductionBuild || !watch.isActive)) {
             pathsToDel.push(tars.options.build.path);
         }
 
-        del(pathsToDel, {force: true}).then(() => {
-            done();
-        });
+        await del(pathsToDel, { force: true });
+
+        if (isProductionBuild) {
+            await mkdir(spriteStylesPath, { recursive: true });
+        }
     });
 };

@@ -7,19 +7,17 @@ const plumber = tars.packages.plumber;
 const notifier = tars.helpers.notifier;
 const skipTaskWithEmptyPipe = tars.helpers.skipTaskWithEmptyPipe;
 
-const svgImagesPath = `${tars.config.devPath}${tars.config.fs.staticFolderName}/${tars.config.fs.imagesFolderName}/minified-svg/`;
-let readySymbolSpritePath = `${tars.config.devPath}${tars.config.svg.symbolsConfig.pathToExternalSymbolsFile}`;
-
-if (tars.config.svg.symbolsConfig.loadingType === 'inject') {
-    readySymbolSpritePath = `${tars.config.devPath}temp/`;
-}
-
 /**
  * Create svg-symbols sprite
  */
 module.exports = () => {
     return gulp.task('images:make-symbols-sprite', (done) => {
         if (tars.config.svg.active && tars.config.svg.workflow === 'symbols') {
+            const { devPath, fs, svg } = tars.config;
+            const svgImagesPath = `${devPath}${fs.staticFolderName}/${fs.imagesFolderName}/minified-svg/`;
+            const { loadingType, pathToExternalSymbolsFile } = svg.symbolsConfig;
+            const readySymbolSpritePath = devPath + (loadingType === 'inject' ? 'temp/' : pathToExternalSymbolsFile);
+
             return gulp
                 .src(`${svgImagesPath}**/*.svg`)
                 .pipe(

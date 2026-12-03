@@ -46,6 +46,7 @@ module.exports = {
     "minifyHtml": true,
     "generateStaticPath": true,
     "devPath": "./dev/",
+    "buildStagingPath": "./.build-staging/",
     "buildPath": "./builds/",
     "useBuildVersioning": false,
     "useArchiver": false,

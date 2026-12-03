@@ -18,3 +18,4 @@ phantomjsdriver.log
 .vscode
 .mimocode
 builds
+/.build-staging/
