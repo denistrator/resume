@@ -38,6 +38,11 @@ const handlebarsHelpers = {
         return canonicalUrl;
     },
 
+    resumeCanonicalLabel() {
+        const { host, pathname } = new URL(canonicalUrl);
+        return host + pathname.replace(/\/$/, '');
+    },
+
     resumeSocialImage() {
         return imageUrl;
     },
