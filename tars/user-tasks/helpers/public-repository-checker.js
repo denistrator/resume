@@ -22,6 +22,7 @@ function hasPathComponent(path, names) {
     return components.some((component) => names.includes(component.toLowerCase()));
 }
 
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Keep ordered path rules explicit so reported rule precedence is preserved.
 function findForbiddenPath(path) {
     const lowerPath = path.toLowerCase();
     const basename = lowerPath.split('/').at(-1) ?? lowerPath;
@@ -104,7 +105,19 @@ function isPlaceholderCredential(rawValue, key) {
         return true;
     }
 
-    if (['development', 'job_tracker', 'local', 'password', 'password123', 'postgres', 'test', 'testing', 'xeniway'].includes(value)) {
+    if (
+        [
+            'development',
+            'job_tracker',
+            'local',
+            'password',
+            'password123',
+            'postgres',
+            'test',
+            'testing',
+            'xeniway',
+        ].includes(value)
+    ) {
         return true;
     }
 
@@ -127,7 +140,8 @@ function isPlaceholderCredential(rawValue, key) {
         const isLocalHost = hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1';
         const password = decodeURIComponent(url.password).toLowerCase();
         const isFixturePassword =
-            password.length === 0 || ['job_tracker', 'password', 'password123', 'postgres', 'xeniway'].includes(password);
+            password.length === 0 ||
+            ['job_tracker', 'password', 'password123', 'postgres', 'xeniway'].includes(password);
         return isLocalHost && isFixturePassword;
     } catch {
         return false;

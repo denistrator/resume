@@ -1,6 +1,8 @@
 (() => {
     const toggle = document.querySelector('[data-appearance-toggle]');
-    if (!toggle) return;
+    if (!toggle) {
+        return;
+    }
 
     const html = document.documentElement;
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
@@ -13,14 +15,16 @@
         if (['light', 'dark'].includes(stored)) {
             preference = stored;
         }
-    } catch (error) {
+    } catch (_error) {
         // Use the system preference when storage is unavailable.
     }
 
     function applyTheme() {
-        const theme = printing ? 'light' : preference === 'system'
-            ? (prefersDark.matches ? 'dark' : 'light')
-            : preference;
+        const systemTheme = prefersDark.matches ? 'dark' : 'light';
+        let theme = preference === 'system' ? systemTheme : preference;
+        if (printing) {
+            theme = 'light';
+        }
 
         html.setAttribute('data-theme', theme);
         html.style.colorScheme = theme;
@@ -42,7 +46,7 @@
             } else {
                 localStorage.setItem('theme', preference);
             }
-        } catch (error) {
+        } catch (_error) {
             // Keep the selected appearance for this page even if it cannot be saved.
         }
         applyTheme();

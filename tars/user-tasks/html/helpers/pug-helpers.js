@@ -6,16 +6,13 @@
  * @type {Object}
  */
 const pugHelpers = {
-
     /**
      * This is an example of handlebars-helper
      * This helper gets string and returns it
      * @param  {String} str Source string
      * @return {String}     Result string
      */
-    exampleHelper: function (str) {
-        return str;
-    }
+    exampleHelper: (str) => str,
 };
 
 module.exports = pugHelpers;

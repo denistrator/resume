@@ -2,13 +2,10 @@
 
 const gulp = tars.packages.gulp;
 const { log, colors } = tars.packages.gutil;
-const {
-    checkTrackedFiles,
-    formatFinding,
-} = require('./helpers/public-repository-checker');
+const { checkTrackedFiles, formatFinding } = require('./helpers/public-repository-checker');
 
-module.exports = function() {
-    return gulp.task('check-public-repository', async function() {
+module.exports = () =>
+    gulp.task('check-public-repository', async () => {
         let findings;
 
         try {
@@ -29,4 +26,3 @@ module.exports = function() {
 
         throw new Error(`Public repository check failed with ${findings.length} finding(s).`);
     });
-};

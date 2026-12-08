@@ -7,7 +7,9 @@ const path = require('node:path');
 const [task, ...flags] = process.argv.slice(2);
 
 try {
-    if (!task) throw new Error('Provide a TARS task name.');
+    if (!task) {
+        throw new Error('Provide a TARS task name.');
+    }
     const npmRoot = execFileSync('npm', ['root', '-g'], {
         encoding: 'utf8',
     }).trim();
@@ -27,8 +29,12 @@ try {
             npmRoot: (fs.existsSync(cliDependencies) ? cliDependencies : npmRoot) + path.sep,
         },
     });
-    if (result.error) throw result.error;
-    if (result.signal) throw new Error(`Gulp was interrupted by ${result.signal}.`);
+    if (result.error) {
+        throw result.error;
+    }
+    if (result.signal) {
+        throw new Error(`Gulp was interrupted by ${result.signal}.`);
+    }
     process.exitCode = result.status ?? 1;
 } catch (error) {
     console.error(`TARS task failed: ${error.message}`);

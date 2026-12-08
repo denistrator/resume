@@ -11,20 +11,22 @@ const pathToImagesFolder = `./markup/${tars.config.fs.staticFolderName}/${tars.c
 /**
  * Task description
  */
-module.exports = function () {
-    return gulp.task('webp-lossless', function () {
-        return gulp.src(`${pathToImagesFolder}*.png`)
-            .pipe(plumber({
-                errorHandler: function (error) {
-                    notifier.error('An error occurred while generating lossless WebP images.', error);
-                }
-            }))
-            .pipe(webP({
-                lossless: true
-            }))
-            .pipe(gulp.dest(pathToImagesFolder))
+module.exports = () =>
+    gulp.task('webp-lossless', () =>
+        gulp
+            .src(`${pathToImagesFolder}*.png`)
             .pipe(
-                notifier.success('Lossless WebP images generated')
-            );
-    });
-};
+                plumber({
+                    errorHandler: (error) => {
+                        notifier.error('An error occurred while generating lossless WebP images.', error);
+                    },
+                }),
+            )
+            .pipe(
+                webP({
+                    lossless: true,
+                }),
+            )
+            .pipe(gulp.dest(pathToImagesFolder))
+            .pipe(notifier.success('Lossless WebP images generated')),
+    );

@@ -18,8 +18,8 @@ async function scorePdf(pdfPath) {
         await context.route('**/*', (route) => {
             const request = route.request();
             const url = new URL(request.url());
-            const isCheckerAsset = url.pathname === '/' || url.pathname === '/_payload.json'
-                || url.pathname.startsWith('/_nuxt/');
+            const isCheckerAsset =
+                url.pathname === '/' || url.pathname === '/_payload.json' || url.pathname.startsWith('/_nuxt/');
             if (request.method() === 'GET' && url.origin === checkerUrl.origin && isCheckerAsset) {
                 return route.continue();
             }
@@ -36,17 +36,20 @@ async function scorePdf(pdfPath) {
 
         // Confirm the controls respond before selecting the file on the pre-rendered page.
         await page.waitForFunction(() => {
-            const paste = [...document.querySelectorAll('button[aria-pressed]')]
-                .find((button) => button.textContent.trim() === 'Paste text');
-            if (paste?.getAttribute('aria-pressed') === 'true') return true;
+            const paste = [...document.querySelectorAll('button[aria-pressed]')].find(
+                (button) => button.textContent.trim() === 'Paste text',
+            );
+            if (paste?.getAttribute('aria-pressed') === 'true') {
+                return true;
+            }
             paste?.click();
             return false;
         });
         await page.getByRole('button', { name: 'Upload file', exact: true }).click();
         await page.locator('input[type="file"][accept*=".pdf"]').setInputFiles(pdfPath);
         const result = page.locator('.results .score');
-        const score = (await result.locator('.n').innerText()).trim();
-        const scale = (await result.locator('.of').innerText()).trim();
+        const score = (await result.locator('.n').textContent()).trim();
+        const scale = (await result.locator('.of').textContent()).trim();
         if (!/^\d{1,3}$/.test(score) || Number(score) > 100 || scale !== '/100') {
             throw new Error('The checker returned an unrecognized score format.');
         }

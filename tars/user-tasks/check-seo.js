@@ -8,8 +8,9 @@ const missingAsset = 'crawlability-missing-test.png';
 
 function attributes(tag) {
     return Object.fromEntries(
-        [...tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)]
-            .map(([, key, doubleQuoted, singleQuoted, unquoted]) => [key, doubleQuoted ?? singleQuoted ?? unquoted]),
+        [...tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)].map(
+            ([, key, doubleQuoted, singleQuoted, unquoted]) => [key, doubleQuoted ?? singleQuoted ?? unquoted],
+        ),
     );
 }
 
@@ -28,8 +29,15 @@ function checkHomepage(html) {
         }),
     );
     const required = [
-        'description', 'og:type', 'og:title', 'og:description', 'og:image',
-        'twitter:card', 'twitter:title', 'twitter:description', 'twitter:image',
+        'description',
+        'og:type',
+        'og:title',
+        'og:description',
+        'og:image',
+        'twitter:card',
+        'twitter:title',
+        'twitter:description',
+        'twitter:image',
     ];
     const missing = required.filter((key) => !meta[key]);
     if (missing.length || meta['og:url'] !== canonicalUrl) {
@@ -51,19 +59,25 @@ function checkHomepage(html) {
 
 function checkRobots(text) {
     const groups = text.trim().split(/\r?\n\s*\r?\n/);
-    const allowed = ['*', ...crawlers].every((bot) => groups.some((group) => {
-        const lines = group.split(/\r?\n/).map((line) => line.trim().toLowerCase());
-        return lines.includes(`user-agent: ${bot.toLowerCase()}`) && lines.includes('allow: /');
-    }));
+    const allowed = ['*', ...crawlers].every((bot) =>
+        groups.some((group) => {
+            const lines = group.split(/\r?\n/).map((line) => line.trim().toLowerCase());
+            return lines.includes(`user-agent: ${bot.toLowerCase()}`) && lines.includes('allow: /');
+        }),
+    );
     if (!allowed) {
         return 'Missing robots allowances';
     }
-    return text.split(/\r?\n/).includes(`Sitemap: ${new URL('sitemap.xml', canonicalUrl)}`) ? '' : 'Missing canonical sitemap directive';
+    return text.split(/\r?\n/).includes(`Sitemap: ${new URL('sitemap.xml', canonicalUrl)}`)
+        ? ''
+        : 'Missing canonical sitemap directive';
 }
 
 function checkSitemap(xml) {
     const entries = [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map(([, url]) => url);
-    return entries.length === 1 && entries[0] === canonicalUrl ? '' : 'Expected the canonical resume as the only sitemap URL';
+    return entries.length === 1 && entries[0] === canonicalUrl
+        ? ''
+        : 'Expected the canonical resume as the only sitemap URL';
 }
 
 async function probe(base, check) {
@@ -102,7 +116,9 @@ async function probe(base, check) {
 async function checkSeo() {
     const requested = [tars.flags.site ?? []].flat();
     const targets = (requested.length ? requested : [canonicalUrl, mirrorUrl]).map((target) => {
-        if (typeof target !== 'string') throw new Error('Provide a site URL with --site.');
+        if (typeof target !== 'string') {
+            throw new Error('Provide a site URL with --site.');
+        }
         const url = new URL(target);
         if (!['http:', 'https:'].includes(url.protocol) || url.search || url.hash) {
             throw new Error(`Expected an HTTP(S) site URL without a query or fragment: ${target}`);
@@ -119,16 +135,26 @@ async function checkSeo() {
         { path: '', status: 200, types: html, validate: checkHomepage },
         { path: 'robots.txt', status: 200, types: text, validate: checkRobots },
         { path: 'sitemap.xml', status: 200, types: ['application/xml', 'text/xml'], validate: checkSitemap },
-        { path: 'llms.txt', status: 200, types: text, validate: (body) => body.startsWith('# ') && body.includes(canonicalUrl) ? '' : 'Missing resume heading or canonical URL' },
+        {
+            path: 'llms.txt',
+            status: 200,
+            types: text,
+            validate: (body) =>
+                body.startsWith('# ') && body.includes(canonicalUrl) ? '' : 'Missing resume heading or canonical URL',
+        },
         { path: 'favicon/favicon-512-512.png', status: 200, types: ['image/png'] },
         { path: 'translations.json', status: 200, types: ['application/json'] },
         { path: missingAsset, status: 404, types: html },
     ];
     const botChecks = crawlers.flatMap((agent) => [checks[0], checks[1]].map((check) => ({ ...check, agent })));
-    const results = await Promise.all(targets.map(async (target) => ({
-        target,
-        rows: await Promise.all((target === crawlerTarget ? [...checks, ...botChecks] : checks).map((check) => probe(target, check))),
-    })));
+    const results = await Promise.all(
+        targets.map(async (target) => ({
+            target,
+            rows: await Promise.all(
+                (target === crawlerTarget ? [...checks, ...botChecks] : checks).map((check) => probe(target, check)),
+            ),
+        })),
+    );
 
     const { log, colors } = tars.packages.gutil;
     for (const { target, rows } of results) {

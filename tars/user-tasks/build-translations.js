@@ -2,8 +2,8 @@
 
 const gulp = tars.packages.gulp;
 const notifier = tars.helpers.notifier;
-const fs = require('fs');
-const path = require('path');
+const fs = require('node:fs');
+const path = require('node:path');
 const readComponentData = require('./helpers/read-component-data');
 
 const LANGS = ['en', 'ru', 'uk'];
@@ -15,7 +15,7 @@ function expandDefaults(obj) {
     }
 
     if (Array.isArray(obj)) {
-        return obj.map(item => expandDefaults(item));
+        return obj.map((item) => expandDefaults(item));
     }
 
     if ('default' in obj && Object.keys(obj).length === 1) {
@@ -46,12 +46,12 @@ function isI18nObject(obj) {
         return false;
     }
     const keys = Object.keys(obj);
-    return keys.length > 0 && keys.every(k => LANGS.includes(k));
+    return keys.length > 0 && keys.every((k) => LANGS.includes(k));
 }
 
 function extractI18nFields(obj, prefix) {
     if (isI18nObject(obj)) {
-        return {[prefix]: obj};
+        return { [prefix]: obj };
     }
 
     const result = {};
@@ -75,6 +75,7 @@ function extractI18nFields(obj, prefix) {
     return result;
 }
 
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Keep traversal and locale assignment together so key order is explicit.
 function collectComponentTranslations() {
     const flat = {};
 
@@ -82,9 +83,10 @@ function collectComponentTranslations() {
         flat[lang] = {};
     }
 
-    const entries = fs.readdirSync(componentsDir, {withFileTypes: true})
-        .filter(d => d.isDirectory() && !d.name.startsWith('_'))
-        .map(d => d.name);
+    const entries = fs
+        .readdirSync(componentsDir, { withFileTypes: true })
+        .filter((d) => d.isDirectory() && !d.name.startsWith('_'))
+        .map((d) => d.name);
 
     for (const componentName of entries) {
         const dataPath = path.join(componentsDir, componentName, 'data/data.js');
@@ -97,7 +99,9 @@ function collectComponentTranslations() {
         const componentPrefix = toCamelCase(componentName);
 
         if (data[componentName] === undefined) {
-            throw new Error(`Data file for component "${componentName}" must export an object with a key matching the component name.`);
+            throw new Error(
+                `Data file for component "${componentName}" must export an object with a key matching the component name.`,
+            );
         }
 
         for (const [sectionKey, sectionData] of Object.entries(data[componentName])) {
@@ -157,8 +161,8 @@ function generateTranslations() {
     return componentNested;
 }
 
-module.exports = function () {
-    return gulp.task('build-translations', function (done) {
+module.exports = () =>
+    gulp.task('build-translations', (done) => {
         let translations;
 
         try {
@@ -176,4 +180,3 @@ module.exports = function () {
         log('Generated', colors.cyan(path.relative(process.cwd(), destPath)));
         done();
     });
-};

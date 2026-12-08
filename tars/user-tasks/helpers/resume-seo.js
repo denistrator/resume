@@ -55,17 +55,19 @@ function profilePage(data) {
                     description: job.highlights?.map(english).join(' '),
                 },
             })),
-            worksFor: employment.items.filter((job) => !job.selfEmployed).map((job) => ({
-                '@type': 'OrganizationRole',
-                roleName: job.title.en,
-                startDate: job.startDate,
-                endDate: job.endDate ?? undefined,
-                worksFor: {
-                    '@type': 'Organization',
-                    name: job.company.en,
-                    location: job.location?.en,
-                },
-            })),
+            worksFor: employment.items
+                .filter((job) => !job.selfEmployed)
+                .map((job) => ({
+                    '@type': 'OrganizationRole',
+                    roleName: job.title.en,
+                    startDate: job.startDate,
+                    endDate: job.endDate ?? undefined,
+                    worksFor: {
+                        '@type': 'Organization',
+                        name: job.company.en,
+                        location: job.location?.en,
+                    },
+                })),
         },
     };
 }
@@ -101,7 +103,7 @@ function llmsText(data) {
         `## ${english(languages.title)}`,
         ...languages.items.map(({ name, level }) => `- ${name.en}: ${level.en}`),
         ...languages.items.flatMap(({ toefl }) =>
-            toefl ? [`- ${english(toefl.title)} — ${english(toefl.dateLabel)}`] : []
+            toefl ? [`- ${english(toefl.title)} — ${english(toefl.dateLabel)}`] : [],
         ),
         '',
         `## ${english(education.title)}`,

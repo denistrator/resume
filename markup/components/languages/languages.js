@@ -16,7 +16,7 @@
 
     triggers.forEach((trigger) => {
         const tooltip = trigger.nextElementSibling;
-        if (!tooltip || !tooltip.classList.contains('toefl-tooltip')) {
+        if (!tooltip?.classList.contains('toefl-tooltip')) {
             return;
         }
 

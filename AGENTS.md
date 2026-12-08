@@ -41,9 +41,9 @@ tooling merely to run a check. See development docs for troubleshooting.
 
 There is **no automated test suite**. `npm test` is a placeholder that exits 1.
 Verify changes with `tars build --min`, review the task log for errors, and inspect generated
-HTML/assets. UI or runtime changes also need relevant browser checks. Lint is disabled in
-`tars-config.js`; ESLint configuration exists but ESLint is not a declared local dependency.
-Do not claim lint or browser checks passed unless actually run.
+HTML/assets. UI or runtime changes also need relevant browser checks.
+Run `npm run check` for Biome checks and `npm run format` to format supported files.
+Biome is separate from the TARS build. Report which checks you actually ran.
 
 ## Where to edit
 

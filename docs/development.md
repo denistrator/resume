@@ -163,11 +163,19 @@ After publishing a content change, check the GitHub Pages site and Cloudflare mi
 reviewed build. Compare the localized content, metadata, discovery files, and each PDF download.
 Use [the SEO checks](seo.md) to verify canonical and missing-route behavior.
 
-`.eslintrc`, `.eslintignore` and Prettier configuration express formatting expectations, but
-linting is disabled in TARS and ESLint/Prettier are not declared local tools. If an appropriate
-ESLint version is already available, target JavaScript explicitly (for example,
-`eslint 'markup/**/*.js'`); an unqualified `npx eslint` may download an incompatible newer tool.
-Do not describe linting as an enforced build gate.
+```bash
+npm run check    # Verify formatting, lint rules, and import organization
+npm run format   # Apply formatting to supported files
+npm run lint     # Check lint rules
+```
+
+The checked-in `biome.json` carries over Xeni Studio’s recommended rules and strict style
+checks. It covers resume components, custom TARS tasks, the task runner, and root JSON.
+JavaScript keeps this repository’s four-space indentation and single quotes. The upstream
+TARS builder, scaffolds, generated files, npm lockfile, and TARS plugin config with template
+tokens are outside the Biome scope. Biome runs independently of TARS and CI.
+Component data files omit trailing commas because TARS concatenates their outer object entries
+with its own separators.
 
 ### ResumeATS gate
 

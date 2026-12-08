@@ -69,7 +69,7 @@
     }
 
     function applyTranslations(lang) {
-        if (!translations || !translations[lang]) {
+        if (!translations?.[lang]) {
             return;
         }
 
@@ -128,7 +128,7 @@
             await loadTranslations();
         }
 
-        if (translations && translations[lang]) {
+        if (translations?.[lang]) {
             applyTranslations(lang);
         }
     }
@@ -148,7 +148,7 @@
 
     if (savedLang && LANGS.includes(savedLang) && savedLang !== DEFAULT_LANG) {
         loadTranslations().then(() => {
-            if (translations && translations[savedLang]) {
+            if (translations?.[savedLang]) {
                 applyTranslations(savedLang);
             }
             revealPage();

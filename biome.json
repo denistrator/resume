@@ -1,0 +1,88 @@
+{
+  "files": {
+    "includes": [
+      "*.json",
+      "!package-lock.json",
+      "!plugins-config.json",
+      "markup/components/**/*.js",
+      "!markup/components/_template",
+      "markup/static/js/**/*.js",
+      "tars/user-tasks/**/*.js",
+      "!tars/user-tasks/example-task.js",
+      "tars/run-task.js"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 4,
+    "lineWidth": 120
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        "noNestedTernary": "error",
+        "noParameterAssign": {
+          "level": "error",
+          "options": {
+            "propertyAssignment": "allow"
+          }
+        },
+        "noUselessElse": "error",
+        "useConsistentArrayType": {
+          "level": "error",
+          "options": {
+            "syntax": "shorthand"
+          }
+        },
+        "useSingleVarDeclarator": "error",
+        "useBlockStatements": "error"
+      },
+      "complexity": {
+        "noImplicitCoercions": "error",
+        "noExcessiveCognitiveComplexity": {
+          "level": "error",
+          "options": {
+            "maxAllowedComplexity": 15
+          }
+        }
+      },
+      "suspicious": {
+        "noRedundantUseStrict": "off"
+      }
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "always",
+      "trailingCommas": "all"
+    },
+    "globals": ["tars"]
+  },
+  "overrides": [
+    {
+      "includes": ["markup/components/**/data/data.js"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedVariables": "off"
+          }
+        }
+      },
+      "javascript": {
+        "formatter": {
+          "trailingCommas": "none"
+        }
+      }
+    },
+    {
+      "includes": ["*.json"],
+      "formatter": {
+        "indentWidth": 2
+      }
+    }
+  ]
+}

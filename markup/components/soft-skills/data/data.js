@@ -1,5 +1,5 @@
 const data = {
-    ['soft-skills']: {
+    'soft-skills': {
         title: {
             en: 'Technical Leadership',
             ru: 'Техническое руководство',

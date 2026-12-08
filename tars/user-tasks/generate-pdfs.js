@@ -18,7 +18,9 @@ async function validateTranslations(page, translations) {
         document.querySelectorAll('[data-i18n-attr]').forEach((element) => {
             for (const mapping of element.getAttribute('data-i18n-attr').split(';')) {
                 const [attribute, key] = mapping.split(':');
-                if (attribute && key) keys.add(key.trim());
+                if (attribute && key) {
+                    keys.add(key.trim());
+                }
             }
         });
         return [...keys];
@@ -28,7 +30,9 @@ async function validateTranslations(page, translations) {
     for (const locale of locales) {
         for (const key of keys) {
             const value = key.split('.').reduce((entry, part) => entry?.[part], translations?.[locale]);
-            if (typeof value !== 'string' || !value.trim()) missing.push(`${locale}: ${key}`);
+            if (typeof value !== 'string' || !value.trim()) {
+                missing.push(`${locale}: ${key}`);
+            }
         }
     }
     if (missing.length > 0) {
@@ -57,7 +61,9 @@ async function generatePdfs(directory) {
             try {
                 await route.fulfill({ path: file === root ? path.join(root, 'index.html') : file });
             } catch (error) {
-                if (error.code !== 'ENOENT') throw error;
+                if (error.code !== 'ENOENT') {
+                    throw error;
+                }
                 await route.fulfill({ status: 404 });
             }
         });
@@ -67,12 +73,18 @@ async function generatePdfs(directory) {
             const page = await context.newPage();
             await page.addInitScript((language) => localStorage.setItem('preferred-lang', language), locale);
             await page.goto(origin);
-            await page.waitForFunction((language) => document.documentElement.lang === language
-                && document.documentElement.hasAttribute('data-lang-ready'), locale);
-            if (locale === 'en') await validateTranslations(page, translations);
+            await page.waitForFunction(
+                (language) =>
+                    document.documentElement.lang === language &&
+                    document.documentElement.hasAttribute('data-lang-ready'),
+                locale,
+            );
+            if (locale === 'en') {
+                await validateTranslations(page, translations);
+            }
             await page.emulateMedia({ media: 'print' });
             await page.evaluate(() => document.fonts.ready);
-            if (await page.locator('.skip-link').evaluate((link) => getComputedStyle(link).display) !== 'none') {
+            if ((await page.locator('.skip-link').evaluate((link) => getComputedStyle(link).display)) !== 'none') {
                 throw new Error('The resume print stylesheet did not load.');
             }
             const pdf = await page.pdf({

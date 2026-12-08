@@ -1,8 +1,8 @@
 'use strict';
 
 const Handlebars = tars.packages.handlebars;
-const fs = require('fs');
-const path = require('path');
+const fs = require('node:fs');
+const path = require('node:path');
 const { canonicalUrl, imageUrl, profilePage } = require('../../helpers/resume-seo');
 
 let loadedTranslationsPath;
@@ -17,7 +17,7 @@ function loadTranslations() {
     loadedTranslationsPath = translationsPath;
     try {
         translations = JSON.parse(fs.readFileSync(translationsPath, 'utf8'));
-    } catch (e) {
+    } catch (_e) {
         translations = {};
     }
 }
@@ -56,9 +56,10 @@ const handlebarsHelpers = {
 
         const iconPath = require.resolve(`@phosphor-icons/core/assets/regular/${iconName}.svg`);
         const svg = fs.readFileSync(iconPath, 'utf8');
-        const escape = Handlebars.escapeExpression;
-        const attributes = `class="${escape(className)}" width="${escape(iconWidth)}" ` +
-            `height="${escape(iconHeight)}" aria-hidden="true" focusable="false"`;
+        const escapeAttribute = Handlebars.escapeExpression;
+        const attributes =
+            `class="${escapeAttribute(className)}" width="${escapeAttribute(iconWidth)}" ` +
+            `height="${escapeAttribute(iconHeight)}" aria-hidden="true" focusable="false"`;
 
         return new Handlebars.SafeString(svg.replace('<svg ', `<svg ${attributes} `));
     },
@@ -105,7 +106,7 @@ const handlebarsHelpers = {
             return new Handlebars.SafeString(hash.default);
         }
         return '';
-    }
+    },
 };
 
 module.exports = handlebarsHelpers;

@@ -8,12 +8,23 @@ const { canonicalUrl, llmsText } = require('./helpers/resume-seo');
 module.exports = () => {
     return tars.packages.gulp.task('build-resume-discovery', (done) => {
         const components = [
-            'header', 'employment', 'achievements', 'experience', 'soft-skills',
-            'full-stack', 'ai-engineering', 'hard-skills', 'languages', 'education',
+            'header',
+            'employment',
+            'achievements',
+            'experience',
+            'soft-skills',
+            'full-stack',
+            'ai-engineering',
+            'hard-skills',
+            'languages',
+            'education',
         ];
-        const data = Object.assign({}, ...components.map((name) => readComponentData(
-            path.join('markup', tars.config.fs.componentsFolderName, name, 'data', 'data.js'),
-        )));
+        const data = Object.assign(
+            {},
+            ...components.map((name) =>
+                readComponentData(path.join('markup', tars.config.fs.componentsFolderName, name, 'data', 'data.js')),
+            ),
+        );
         const output = tars.config.devPath;
         const sitemap = [
             '<?xml version="1.0" encoding="UTF-8"?>',

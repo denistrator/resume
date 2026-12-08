@@ -98,6 +98,9 @@ Update each language version when changing the resume; the build copies PDFs wit
 
 ## Verification
 
+Run `npm run check` to verify formatting, lint, and import organization. Run
+`npm run format` to apply formatting.
+
 Run the production build before submitting source changes:
 
 ```bash
