@@ -25,7 +25,7 @@ For production builds, run `npx playwright install --only-shell chromium` to ins
 browser used by the [ResumeATS gate](docs/development.md#resumeats-gate).
 
 ```bash
-tars build-dev                 # one-shot build into dev/
+tars run build-dev             # one-shot build into dev/
 tars dev --lr                  # watchers + BrowserSync at http://localhost:3004
 tars dev                       # watchers, without BrowserSync unless --lr/--tunnel is set
 tars build --min               # minified production build
@@ -133,11 +133,11 @@ ordinary `require()` resolves local dependencies. `tars.flags`, `tars.options`, 
 min/release flags, not the task name. Active concat CSS/JS sourcemaps require watch mode.
 
 Use four spaces, LF, single quotes and semicolons for JS; follow surrounding template/SCSS
-formatting. `package.json` uses two spaces. Prettier specifies trailing commas and 110 columns.
+formatting. `package.json` uses two spaces. See `biome.json` for formatter settings and file-specific overrides.
 `plugins-config.json` contains comments and `insert(...)` substitutions: do not parse it as strict JSON.
 Keep TARS tokens (`%=static=%`, `%=symbols=%`, `%=hash=%`, `%=min=%`) in source templates.
 
 The production build runs `check-public-repository` against **Git index contents**, not
 unstaged or untracked files. Do not bypass a failure or stage user files merely to satisfy it.
 Build and checks are local; publishing is separate. Pushing `master` triggers deployment.
-Do not invoke FTP `deploy` or publish changes unless the user requests it.
+Publish changes only when the user requests it.

@@ -23,14 +23,6 @@ The `pages` concurrency group cancels older in-progress runs.
 A Cloudflare-step failure prevents the later GitHub Pages steps; the two publications are not
 transactional. Do not infer live deployment success from a local build.
 
-`tars/user-tasks/deploy-ftp.js` separately registers `deploy`. It uploads newer files from
-`builds/**` to `/public_html`, using host/user/password CLI flags. It is not in the build pipeline
-or CI workflow. Treat it as a legacy explicit publishing option, not a verification command.
-
-`.travis.yml` and `appveyor.yml` retain upstream-style Node 16, initialization and IE build
-configuration. They differ from the current Node >=20 package requirement and GitHub deployment
-workflow. Their presence alone does not establish active CI coverage or IE support.
-
 ## Public-repository gate
 
 `tars/user-tasks/check-public-repository.js` calls
@@ -70,7 +62,7 @@ vulnerabilities. Implemented UI mitigations are recorded in the HIG audit resolu
 | Appearance state | The pre-render partial applies the stored/system theme; `reading-mode-toggle.js` owns runtime cycling, native color-scheme, metadata and print restoration. Both phases guard storage; invalid saved values fall back to System. Safari chrome and real print output still need platform-specific checks. |
 | Task 3 accessibility recheck | Settled palette/runtime checks pass, but light copy feedback (~2.15:1), the 2px inset header focus area and intermediate theme-transition text (~4.24:1 sampled) fail current targets. See [accessibility policy and recheck](accessibility.md#latest-recheck-2026-10-26). The user moved feedback/focus fixes to Task 1 and excluded transition frames from contrast scope; Task 3 is complete for the agreed scope. |
 | PDF drift | Production generates downloads from the staged page and checks the fresh English PDF. Development builds still copy the source PDF assets. |
-| Custom task paths | `inline-source`, `minify-html` and FTP tasks hardcode `./builds`; enabling build versioning or changing output paths requires reviewing those tasks. |
+| Custom task paths | `inline-source` uses `./builds`; review it when enabling build versioning or changing output paths. |
 | Verification coverage | The production build checks the staged English PDF in Chromium. It does not verify general site interactions, accessibility, print layout or cross-browser correctness. |
 
 Prioritize build error propagation and reliable visibility/language initialization when doing

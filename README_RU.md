@@ -50,7 +50,7 @@ tars dev --lr
 | `tars run check-ats --flags "--min"` | Сборка, генерация PDF и проверка английского файла с помощью ResumeATS |
 | `tars run generate-pdfs` | Генерация PDF из существующей production-сборки |
 | `tars run check-seo` | Проверка доступности для поисковых роботов и метаданных на обоих сайтах |
-| `tars build-dev` | Однократная сборка для разработки в `dev/` |
+| `tars run build-dev` | Однократная сборка для разработки в `dev/` |
 | `tars build --min` | Готовый сайт в `builds/` с минифицированными CSS/JS и обеими проверками |
 | `tars build --silent` | Готовый сайт со ссылками на обычные CSS/JS |
 | `tars build --release` | Минифицированная сборка с хешами в именах CSS/JS |

@@ -4,6 +4,10 @@
 
 - [ ] Set up GA4 page views for the GitHub Pages resume and Cloudflare Pages mirror. Use one web data stream, compare traffic by hostname, and load analytics after the page load. Verify performance against a mobile baseline on both hosts. [Implementation plan](docs/superpowers/plans/2026-12-05-ga4-analytics.md)
 
+## Accessibility
+
+- [ ] Revisit the full [Apple HIG remediation plan](docs/superpowers/plans/2026-10-26-apple-hig-remediation.md) against the current build. Verify each finding, reconcile it with later design and accessibility decisions, and record the remaining work.
+
 ## Projects
 
 - [ ] Review the **Job Application Tracker** for a future Independent Full-Stack Project entry. Locate the current source using the historical paths `/vue-test/vue-project` and `/php-api` as leads. Check the stack, implementation, and demo status against the current project. Add a public link only if it is available and approved.
@@ -25,5 +29,4 @@
 - [ ] Harden translation loading in the [language switcher](markup/components/header/language-switcher.js). Check the HTTP response, share an in-flight request, allow retry after failure, and preserve the existing pre-init reveal fallback. Test fast repeated selections and failed or stalled requests under both deployment paths.
 - [ ] Render translated text using text nodes and create only the supported line-break elements explicitly. Preserve the localization contract for literal characters, supported `<br>` variants, and translated attributes. Check all three locales against the current rendered text. [Localization guide](docs/i18n-pattern.md)
 - [ ] Replace the [TOEFL trigger's simulated button](markup/components/languages/languages.html) with a native `button type="button"` and remove the manual Enter/Space activation in [languages.js](markup/components/languages/languages.js). Preserve the badge appearance, focus, disclosure state, Escape and outside-click behavior, and print output.
-- [ ] Handle missing or rejected clipboard writes in the [email copy control](markup/components/header/copy-email.js). Keep the Clipboard API and existing mail link, restore localized labels after feedback, and reset the feedback timer on repeated copies. Test permission denial and successful copying. [Clipboard API reference](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText)
-- [ ] Modernize the immutable imports still declared with `var` in the [inline-source](tars/user-tasks/inline-source.js) and [standalone HTML minification](tars/user-tasks/minify-html.js) tasks. Use `const` and verify the production build and standalone task entry point.
+- [ ] Verify the [email and phone copy controls](markup/components/header/copy-contact.js) with a missing Clipboard API, a denied write, and repeated successful copies. The controls already hide when the API is unavailable, catch rejected writes, and reset localized success feedback on repeat. Check that the contact links stay usable and that a denied write shows no success feedback.

@@ -1,8 +1,18 @@
+const { minify_sync: minifyJavaScript } = require('terser');
+
 // All options from here will override default params,
 // which are set in modify-html task and in minify and prettify packages.
 module.exports = {
     // All options are taken from https://github.com/kangax/html-minifier with default values
-    minifyOpts: {},
+    minifyOpts: {
+        // The bundled UglifyJS leaves modern inline scripts untouched when parsing fails.
+        minifyJS(source, inline) {
+            return minifyJavaScript(source, {
+                parse: { bare_returns: Boolean(inline) },
+                mangle: false,
+            }).code;
+        },
+    },
 
     /* eslint-disable camelcase */
 

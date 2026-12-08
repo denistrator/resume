@@ -16,6 +16,5 @@ phantomjsdriver.log
 **/svg-sprite.*
 
 .vscode
-.mimocode
 builds
 /.build-staging/

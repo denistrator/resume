@@ -93,8 +93,7 @@ The stylesheet links have `inline`, so production HTML embeds the styles each pa
 resume loads its JavaScript bundle separately.
 Both deployments use the same canonical URL, structured data and social metadata.
 See [crawlability and SEO](seo.md) for discovery assets and host behavior.
-The standalone `minify-html`, `webp-lossless` and FTP `deploy` user tasks are not called by
-`main:build`; normal HTML minification is handled by `html:modify-html`.
+The production build minifies HTML through `html:modify-html`.
 
 Without min/release flags, `tars.isDevMode` is true even when invoking `build`.
 `--min` selects `.min` CSS/JS references; `--release` additionally inserts a random build hash.

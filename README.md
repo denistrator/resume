@@ -50,7 +50,7 @@ when source files change. Use `BROWSERSYNC_PORT` to override the port.
 | `tars run check-ats --flags "--min"` | Build, regenerate PDFs, and check the English export with ResumeATS |
 | `tars run generate-pdfs` | Regenerate PDF downloads from the existing production build |
 | `tars run check-seo` | Check crawlability and metadata on both deployed sites |
-| `tars build-dev` | One-shot development build in `dev/` |
+| `tars run build-dev` | One-shot development build in `dev/` |
 | `tars build --min` | Production output in `builds/` with minified CSS/JS and both checks |
 | `tars build --silent` | Production output with ordinary CSS/JS references |
 | `tars build --release` | Minified output with hashed CSS/JS filenames |

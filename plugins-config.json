@@ -81,7 +81,6 @@
     // This config can be overrided by user-tasks/html/helpers/modify-options
     "gulp-htmlmin": {
         "minifyCSS": true,
-        "minifyJS": true,
         "collapseWhitespace": true,
         "conservativeCollapse": true,
         "collapseInlineTagWhitespace": true,

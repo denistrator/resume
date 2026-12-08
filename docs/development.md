@@ -21,7 +21,7 @@ source; `tars init` is a scaffolding/setup operation, not a normal prerequisite 
 
 | Command | Effect |
 | --- | --- |
-| `tars build-dev` | Rebuilds `dev/` once, without watchers |
+| `tars run build-dev` | Rebuilds `dev/` once, without watchers |
 | `tars dev --lr` | Rebuilds and watches; BrowserSync serves `http://localhost:3004` |
 | `tars dev` | Rebuilds and watches without starting BrowserSync |
 | `tars build --min` | Builds minified production output with both gates; matches deployment CI |
@@ -75,11 +75,15 @@ requires testing with the service in question.
 
 ### Components and interactions
 
-Use `markup/components/_template/` as a shape reference. Add the HTML partial to page/section
-composition with `{{> name/name}}`. Register its SCSS in
+Use `markup/components/_template/` as a shape reference. Add a resume section to
+`markup/components/sections/sections.html` with `{{> name/name}}`. Register its SCSS in
 `markup/static/scss/entry/partials/_components.scss`. A non-underscore component `.js` file
 is automatically included by the concat workflow; do not wire it through the inactive
 `markup/static/js/main.js` entry. Use a self-contained IIFE with DOM guards and explicit event handling.
+
+After adding a localized component, run `tars run build-dev`. Check that the new namespace appears
+under `en`, `ru`, and `uk` in `dev/translations.json`, then verify the text and translated
+attributes by cycling languages on the page.
 
 Preserve localization attributes, semantic structure, ARIA state, keyboard behavior,
 focus indicators, mobile layout and print presentation. New state should fit existing DOM
@@ -119,10 +123,11 @@ When updating the package, also refresh its license notice in
 
 Put content images in `markup/static/img/` and files that need root-relative output placement
 in `markup/static/misc/`. Keep the `Resume-<language>.pdf` filename suffix expected by the switcher.
-`webp-lossless` converts content PNGs to WebP in the source folder when explicitly invoked;
-it is not part of the build and does not automatically rewrite template references.
 
 ### Build changes
+
+HTML minification uses Terser for inline JavaScript, including the language and theme pre-init
+scripts. The startup scripts stay inline so they run before the page renders.
 
 Prefer `tars/user-tasks/` for custom tasks/helpers. Existing `tars/tasks/` and watchers have
 project modifications, so inspect those implementations before replacing or updating TARS.

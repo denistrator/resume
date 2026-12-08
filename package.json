@@ -20,9 +20,8 @@
     "gulp": "^4.0.2",
     "gulp-htmlmin": "^3.0.0",
     "gulp-inline-source": "^3.0.0",
-    "gulp-webp": "^3.0.0",
     "playwright": "1.62.1",
-    "vinyl-ftp": "^0.6.0"
+    "terser": "5.48.0"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
