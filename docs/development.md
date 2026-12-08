@@ -49,7 +49,9 @@ The local package manifest intentionally does not contain the full TARS toolchai
 Edit `markup/components/<component>/data/data.js`. Add English, Russian and Ukrainian values
 or a sole `default` value for content shared across languages. Keep the component root key
 identical to its folder. Follow [the localization guide](i18n-pattern.md), including the camelCase
-runtime namespace for a hyphenated folder. Keep template array positions and translation keys aligned.
+runtime namespace for a hyphenated folder. Keep template array positions and translation keys
+aligned. Follow the [resume content guide](resume-content.md) for wording and the approved scope
+of experience claims.
 PDF downloads under `markup/static/misc/media/` are manual exports of the built resume page,
 not outputs of the TARS build. After changing resume content:
 
@@ -59,11 +61,16 @@ not outputs of the TARS build. After changing resume content:
    and background graphics. The five-page exports use 95% scale for English and 92% for
    Russian and Ukrainian. Restore the browser's default scale after exporting.
 3. Inspect every rendered page for glyphs, clipping and heading/item breaks, and verify the
-   extracted text, email and LinkedIn links. Confirm that language names stay beside their levels
+   extracted text and clickable email, LinkedIn, and canonical resume links. Compare text with
+   the localized website, including section order, dates, metrics, and language proficiency.
+   Confirm that language names stay beside their levels
    and that Cyrillic к (U+043A) extracts correctly with the Arial print font. Print styles keep
    headings with the following content and list items together where possible.
 4. Replace each existing `Belevtsov Denis - Resume-<locale>.pdf` source file, then rebuild to
    copy the replacements into production output. A successful build alone does not verify PDFs.
+
+PDF text extraction and reading-order checks provide local ATS evidence. External ATS ingestion
+requires testing with the service in question.
 
 ### Components and interactions
 
@@ -145,10 +152,15 @@ For interactive/style changes, serve output over HTTP and check:
 - System/Light/Dark appearance selection, persisted explicit choices and live system preference behavior.
 - AAA text contrast and focus indicator area/visibility in both themes and hover/selected/feedback states;
   see [accessibility policy](accessibility.md) for exact text, non-text and focus thresholds.
-- Desktop and narrow layouts, including the 768px panel transition and print preview.
+- Desktop and narrow layouts, including both sides of the 768px panel and 1024px sidebar
+  transitions, plus print preview.
 - Keyboard navigation, skip link, tooltip Enter/Space/Escape and outside-click closing.
 - Email copying in an environment where the Clipboard API is available.
 - Network failures for `translations.json` and console errors where relevant.
+
+After publishing a content change, check the GitHub Pages site and Cloudflare mirror against the
+reviewed build. Compare the localized content, metadata, discovery files, and each PDF download.
+Use [the SEO checks](seo.md) to verify canonical and missing-route behavior.
 
 `.eslintrc`, `.eslintignore` and Prettier configuration express formatting expectations, but
 linting is disabled in TARS and ESLint/Prettier are not declared local tools. If an appropriate

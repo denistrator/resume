@@ -1,5 +1,9 @@
 # Backlog
 
+## Analytics
+
+- [ ] Set up GA4 page views for the GitHub Pages resume and Cloudflare Pages mirror. Use one web data stream, compare traffic by hostname, and load analytics after the page load. Verify performance against a mobile baseline on both hosts. [Implementation plan](docs/superpowers/plans/2026-12-05-ga4-analytics.md)
+
 ## Projects
 
 - [ ] Review the **Job Application Tracker** for a future Independent Full-Stack Project entry. Locate the current source using the historical paths `/vue-test/vue-project` and `/php-api` as leads. Check the stack, implementation, and demo status against the current project. Add a public link only if it is available and approved.

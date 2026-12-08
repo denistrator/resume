@@ -1,9 +1,9 @@
 const data = {
     ['hard-skills']: {
         title: {
-            en: 'Technical Skills',
-            ru: 'Технические навыки',
-            uk: 'Технічні навички'
+            en: 'Skills',
+            ru: 'Навыки',
+            uk: 'Навички'
         },
         groups: [
             {

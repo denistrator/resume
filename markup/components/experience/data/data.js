@@ -13,9 +13,9 @@ const data = {
                     uk: 'Серверна розробка та бізнес-логіка'
                 },
                 description: {
-                    en: 'Built custom modules primarily for Magento 2, using dependency injection (DI), plugins, and ViewModels. Integrated services through REST APIs, customized checkout logic in PHP, and diagnosed module issues.',
-                    ru: 'Разрабатывал модули преимущественно для Magento 2, применяя внедрение зависимостей (DI), плагины и ViewModels. Подключал сервисы через REST API, дорабатывал логику чекаута на PHP и диагностировал ошибки в модулях.',
-                    uk: 'Розробляв модулі переважно для Magento 2, застосовуючи впровадження залежностей (DI), плагіни та ViewModels. Підключав сервіси через REST API, доопрацьовував логіку чекауту на PHP і діагностував помилки в модулях.'
+                    en: 'Applied dependency injection (DI), plugins, and ViewModels to build custom modules primarily for Magento 2. Integrated services through REST APIs, customized checkout logic in PHP, and diagnosed module issues.',
+                    ru: 'Применял внедрение зависимостей (DI), плагины и ViewModels при разработке собственных модулей преимущественно для Magento 2. Подключал сервисы через REST API, дорабатывал логику чекаута на PHP и диагностировал проблемы в модулях.',
+                    uk: 'Застосовував впровадження залежностей (DI), плагіни та ViewModels під час розробки власних модулів переважно для Magento 2. Підключав сервіси через REST API, доопрацьовував логіку чекауту на PHP і діагностував проблеми в модулях.'
                 }
             },
             {
@@ -25,9 +25,9 @@ const data = {
                     uk: 'Архітектура фронтенду'
                 },
                 description: {
-                    en: 'Built reusable storefront components with the Magento UI library on Blank and Luma. Used XML layouts, theme inheritance, and layout fallback to share components across child themes while allowing store-specific overrides.',
-                    ru: 'Создавал переиспользуемые компоненты фронтенда на базе Magento UI library в темах Blank и Luma. Применял XML-макеты, наследование тем и fallback макетов, чтобы использовать общие компоненты в дочерних темах и переопределять их для отдельных магазинов.',
-                    uk: 'Створював багаторазові компоненти фронтенду на базі Magento UI library в темах Blank і Luma. Застосовував XML-макети, успадкування тем і fallback макетів, щоб використовувати спільні компоненти в дочірніх темах і перевизначати їх для окремих магазинів.'
+                    en: 'Structured reusable storefront components around the Magento UI library on Blank and Luma. Shared them across child themes through XML layouts, theme inheritance, and layout fallback, allowing store-specific overrides.',
+                    ru: 'Проектировал переиспользуемые компоненты фронтенда на базе Magento UI library в темах Blank и Luma. Применял XML-макеты, наследование тем и fallback макетов, чтобы использовать общие компоненты в дочерних темах и переопределять их для отдельных магазинов.',
+                    uk: 'Проєктував компоненти фронтенду для повторного використання на базі Magento UI library у темах Blank і Luma. Застосовував XML-макети, успадкування тем і fallback макетів, щоб використовувати спільні компоненти в дочірніх темах і перевизначати їх для окремих магазинів.'
                 }
             },
             {
@@ -37,9 +37,9 @@ const data = {
                     uk: 'Екосистема Hyvä'
                 },
                 description: {
-                    en: 'Migrated storefronts from Luma to Hyvä and built compatibility modules for third-party extensions. Worked with Hyvä Themes, Hyvä UI, Alpine.js, Tailwind CSS, and Magewire.',
-                    ru: 'Переводил фронтенд с Luma на Hyvä и разрабатывал модули совместимости для сторонних расширений. Работал с Hyvä Themes, Hyvä UI, Alpine.js, Tailwind CSS и Magewire.',
-                    uk: 'Переводив фронтенд із Luma на Hyvä та розробляв модулі сумісності для сторонніх розширень. Працював із Hyvä Themes, Hyvä UI, Alpine.js, Tailwind CSS і Magewire.'
+                    en: 'Transitioned storefronts from Luma to Hyvä, built compatibility modules for third-party extensions, and used Hyvä Themes, Hyvä UI, Alpine.js, Tailwind CSS, and Magewire.',
+                    ru: 'Переводил фронтенд с Luma на Hyvä, разрабатывал модули совместимости для сторонних расширений и применял Hyvä Themes, Hyvä UI, Alpine.js, Tailwind CSS и Magewire.',
+                    uk: 'Переводив фронтенд із Luma на Hyvä, розробляв модулі сумісності для сторонніх розширень і застосовував Hyvä Themes, Hyvä UI, Alpine.js, Tailwind CSS і Magewire.'
                 }
             },
             {
@@ -61,9 +61,9 @@ const data = {
                     uk: 'CMS і функціональність фронтенду'
                 },
                 description: {
-                    en: 'Developed custom Magento Page Builder content types for marketing teams. Built widgets and UI components, adapted email templates, and customized checkout workflows.',
-                    ru: 'Разрабатывал собственные типы контента Magento Page Builder для команд маркетинга. Создавал виджеты и компоненты интерфейса, адаптировал шаблоны писем и дорабатывал чекаут.',
-                    uk: 'Розробляв власні типи вмісту Magento Page Builder для маркетингових команд. Створював віджети й компоненти інтерфейсу, адаптував шаблони листів і доопрацьовував чекаут.'
+                    en: 'Extended Magento Page Builder with custom content types for marketing teams. Built widgets and UI components, adapted email templates, and customized checkout workflows.',
+                    ru: 'Расширял возможности Magento Page Builder, добавляя собственные типы контента для команд маркетинга. Создавал виджеты и компоненты интерфейса, адаптировал шаблоны писем и дорабатывал чекаут.',
+                    uk: 'Розширював можливості Magento Page Builder, додаючи власні типи вмісту для маркетингових команд. Створював віджети й компоненти інтерфейсу, адаптував шаблони листів і доопрацьовував чекаут.'
                 }
             },
             {
@@ -73,7 +73,7 @@ const data = {
                     uk: 'Оптимізація продуктивності'
                 },
                 description: {
-                    en: 'Used Lighthouse and Core Web Vitals to evaluate Luma and Hyvä storefronts. Modernized legacy frontends, refactored modules, improved rendering performance, and reduced the impact of third-party widgets.',
+                    en: 'Evaluated Luma and Hyvä storefront performance with Lighthouse and Core Web Vitals. Modernized legacy frontends, refactored modules, improved rendering performance, and reduced the impact of third-party widgets.',
                     ru: 'Оценивал производительность фронтенда на Luma и Hyvä с помощью Lighthouse и Core Web Vitals. Модернизировал устаревший фронтенд, перерабатывал модули, ускорял отрисовку страниц и снижал влияние сторонних виджетов.',
                     uk: 'Оцінював продуктивність фронтенду на Luma й Hyvä за допомогою Lighthouse і Core Web Vitals. Модернізував застарілий фронтенд, переробляв модулі, пришвидшував відображення сторінок і зменшував вплив сторонніх віджетів.'
                 }

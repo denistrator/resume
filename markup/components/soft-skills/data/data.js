@@ -25,9 +25,9 @@ const data = {
                     uk: 'Перевірка коду й наставництво'
                 },
                 description: {
-                    en: 'Mentored 4 developers in PHP debugging and development with Hyvä and Alpine.js. Reviewed Magento code and set standards for storefront performance.',
-                    ru: 'Обучал 4 разработчиков отладке PHP и разработке с Hyvä и Alpine.js. Проводил ревью кода Magento и устанавливал требования к производительности фронтенда.',
-                    uk: 'Навчав 4 розробників налагоджувати PHP і розробляти з Hyvä та Alpine.js. Проводив рев’ю коду Magento й установлював вимоги до продуктивності фронтенду.'
+                    en: 'Mentored 4 developers in PHP debugging and development with Hyvä and Alpine.js. Reviewed Magento code and set performance standards across 9 storefronts.',
+                    ru: 'Обучал 4 разработчиков отладке PHP и разработке с Hyvä и Alpine.js. Проводил ревью кода Magento и устанавливал требования к производительности для 9 интернет-магазинов.',
+                    uk: 'Навчав 4 розробників налагоджувати PHP і розробляти з Hyvä та Alpine.js. Проводив рев’ю коду Magento й встановлював вимоги до продуктивності для 9 інтернет-магазинів.'
                 }
             },
             {
@@ -37,9 +37,9 @@ const data = {
                     uk: 'Відповідальність за розробку й випуск'
                 },
                 description: {
-                    en: 'Took backend and storefront changes from requirements analysis and technical planning through implementation, integration, and deployment. Identified delivery risks early and raised them before release.',
-                    ru: 'Отвечал за изменения серверной части и фронтенда от анализа требований и технического планирования до реализации, интеграции и выпуска. Выявлял риски на ранних этапах и сообщал о них до выпуска.',
-                    uk: 'Відповідав за зміни серверної частини та фронтенду від аналізу вимог і технічного планування до реалізації, інтеграції та випуску. Виявляв ризики на ранніх етапах і повідомляв про них до випуску.'
+                    en: 'Directed a team of 3 delivering changes across 6 storefronts and collaborated within a team of 10+. Took backend and frontend changes from requirements through implementation, integration, and deployment. Identified delivery risks early and raised them before release.',
+                    ru: 'Возглавлял группу из 3 человек, которая выпускала изменения для 6 интернет-магазинов, и работал в команде из 10+ специалистов. Вёл изменения серверной части и фронтенда от сбора требований до реализации, интеграции и развёртывания. Выявлял риски заранее и сообщал о них до релиза.',
+                    uk: 'Очолював групу з 3 людей, яка випускала зміни для 6 інтернет-магазинів, і працював у команді з 10+ фахівців. Супроводжував зміни серверної частини й фронтенду від збору вимог до реалізації, інтеграції та розгортання. Виявляв ризики завчасно й повідомляв про них до релізу.'
                 }
             },
             {

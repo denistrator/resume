@@ -63,8 +63,8 @@ text, links, hover/badge text, skip text, focus color, control borders, scrollba
 printed language levels. It accounts for the page's 98% surface over both background-gradient
 endpoints. Its alpha values describe the current component CSS; update the checker if those
 surfaces or opacities change. It is a focused regression guard, not a browser-wide accessibility
-scanner or a full AAA certification. It currently excludes the hardcoded copy checkmark,
-copy-button opacity and intermediate transition frames; passing it does not clear those states.
+scanner or a full AAA certification. The contact copy icon and success checkmark reuse the
+tested theme tokens. The checker does not measure focus geometry or intermediate transition frames.
 
 Also inspect computed rendered colors, both themes and every authored state. Check outline
 geometry and clipping with keyboard navigation. Test changed surfaces in all locales and

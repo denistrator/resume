@@ -71,7 +71,7 @@ function profilePage(data) {
 }
 
 function llmsText(data) {
-    const { header, employment, languages } = data;
+    const { header, employment, languages, education } = data;
     const person = personDetails(header);
     const date = (job, field) => job[`${field}Label`]?.en ?? job[field];
     const jobs = employment.items.flatMap((job) => [
@@ -103,6 +103,9 @@ function llmsText(data) {
         ...languages.items.flatMap(({ toefl }) =>
             toefl ? [`- ${english(toefl.title)} — ${english(toefl.dateLabel)}`] : []
         ),
+        '',
+        `## ${english(education.title)}`,
+        `- ${english(education.degree)} — ${english(education.location)} (${english(education.graduationYear)})`,
         '',
         '## Resume and profiles',
         `- [Canonical resume](${canonicalUrl})`,

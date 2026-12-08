@@ -63,7 +63,7 @@ The document head runs JS detection, language pre-init and theme selection befor
 The body injects the SVG symbols token and includes the header, main content and footer, then references the
 asynchronous concatenated JS bundle. `sections/sections.html` places employment, achievements,
 Magento engineering experience, leadership, modern full-stack development and AI-assisted engineering in
-the main column, followed by skills and languages in the sidebar.
+the main column, followed by skills, languages, and education in the sidebar.
 
 ## Build composition
 
@@ -121,7 +121,7 @@ Console/debugger removal is enabled through plugin settings for that minificatio
 | `header/language-switcher.js` | Fetches/caches translations, cycles en → ru → uk, updates text/attributes, root `lang`, preference and PDF URL |
 | `before-page-content/theme-switcher.html` | Pre-render theme resolution with guarded storage, valid light/dark values and system-preference listener |
 | `header/reading-mode-toggle.js` | Runtime System/Light/Dark cycling, guarded storage, system changes, native color-scheme, theme-color metadata and print restoration |
-| `header/copy-email.js` | Copies the mailto address using Clipboard API and briefly updates feedback |
+| `header/copy-contact.js` | Copies the email address or phone number using the Clipboard API and briefly announces success |
 | `languages/languages.js` | Opens TOEFL details, closes on outside click/Escape and updates ARIA state |
 
 Preferences are stored locally in the browser; there is no server-side language negotiation.

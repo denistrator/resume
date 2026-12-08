@@ -13,15 +13,28 @@
                 <span data-i18n="header.locationText">{{t 'header.locationText'}}</span>
             </p>
         </div>
-        <nav aria-label="Contact and actions">
+        <nav data-i18n-attr="aria-label:header.contactNavAria" aria-label="{{t 'header.contactNavAria'}}">
             <ul class="header-links">
-                <li class="header-links-item header-links-item--email">
-                    <a href="mailto:denistrators@gmail.com" class="header-link" data-i18n-attr="aria-label:header.emailAria" aria-label="{{t 'header.emailAria'}}">
+                <li class="header-links-item header-links-item--contact">
+                    <a href="mailto:{{header.email}}" class="header-link" data-i18n-attr="aria-label:header.emailAria" aria-label="{{t 'header.emailAria'}}">
                         {{PhosphorIcon iconName="envelope" className="header-icon" iconWidth="24" iconHeight="24"}}
-                        <span class="header-link-text"><span class="only-print">e-mail: </span>denistrators@gmail.com</span>
+                        <span class="header-link-text"><span class="only-print">e-mail: </span>{{header.email}}</span>
                     </a>
-                    <button type="button" class="copy-email-btn no-print only-js" data-i18n-attr="aria-label:header.copyEmailAria" aria-label="{{t 'header.copyEmailAria'}}" tabindex="-1">
-                        {{PhosphorIcon iconName="clipboard" className="copy-email-icon" iconWidth="20" iconHeight="20"}}
+                    <button type="button" class="copy-contact-btn no-print only-js" data-copy-value="{{header.email}}"
+                            data-i18n-attr="aria-label:header.copyEmailAria;data-copy-success:header.emailCopied"
+                            aria-label="{{t 'header.copyEmailAria'}}" data-copy-success="{{t 'header.emailCopied'}}">
+                        {{PhosphorIcon iconName="clipboard" className="copy-contact-icon" iconWidth="20" iconHeight="20"}}
+                    </button>
+                </li>
+                <li class="header-links-item header-links-item--contact">
+                    <a href="{{header.links.phone}}" class="header-link" data-i18n-attr="aria-label:header.phoneLabel" aria-label="{{t 'header.phoneLabel'}}">
+                        {{PhosphorIcon iconName="phone" className="header-icon" iconWidth="24" iconHeight="24"}}
+                        <span class="header-link-text"><span class="only-print"><span data-i18n="header.phoneLabel">{{t 'header.phoneLabel'}}</span>: </span>{{header.phone}}</span>
+                    </a>
+                    <button type="button" class="copy-contact-btn no-print only-js" data-copy-value="{{header.phone}}"
+                            data-i18n-attr="aria-label:header.copyPhoneAria;data-copy-success:header.phoneCopied"
+                            aria-label="{{t 'header.copyPhoneAria'}}" data-copy-success="{{t 'header.phoneCopied'}}">
+                        {{PhosphorIcon iconName="clipboard" className="copy-contact-icon" iconWidth="20" iconHeight="20"}}
                     </button>
                 </li>
                 <li class="header-links-item no-print">
@@ -86,6 +99,7 @@
                     </button>
                 </li>
             </ul>
+            <span class="copy-contact-status no-print" role="status"></span>
         </nav>
     </div>
 

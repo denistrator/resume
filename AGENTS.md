@@ -9,7 +9,8 @@ plain browser JavaScript. There is no backend, database, client router, or appli
 Read [docs/README.md](docs/README.md) for the documentation map,
 [docs/architecture.md](docs/architecture.md) for the system design,
 [docs/development.md](docs/development.md) for workflows and verification, and
-[docs/i18n-pattern.md](docs/i18n-pattern.md) before changing localized content.
+[docs/resume-content.md](docs/resume-content.md) and
+[docs/i18n-pattern.md](docs/i18n-pattern.md) before changing resume copy.
 The root READMEs provide matching English and Russian project overviews.
 `docs/en/` / `docs/ru/` describe upstream TARS defaults; the checked-in implementation
 and project-specific docs take precedence. Keep both root READMEs aligned when changing them.

@@ -13,9 +13,9 @@ const data = {
                     uk: 'Фронтенд-розробка'
                 },
                 description: {
-                    en: 'Built responsive React.js interfaces for freelance clients using JavaScript (ES6+), with reusable components and attention to accessibility.',
+                    en: 'Developed responsive React.js interfaces for freelance clients using JavaScript (ES6+), with reusable components and attention to accessibility.',
                     ru: 'Разрабатывал для фриланс-клиентов адаптивные интерфейсы на React.js и JavaScript (ES6+), использовал переиспользуемые компоненты и учитывал требования доступности.',
-                    uk: 'Розробляв для фриланс-клієнтів адаптивні інтерфейси на React.js і JavaScript (ES6+), використовував багаторазові компоненти й ураховував вимоги доступності.'
+                    uk: 'Розробляв для фриланс-клієнтів адаптивні інтерфейси на React.js і JavaScript (ES6+), використовував компоненти повторного використання й ураховував доступність.'
                 }
             },
             {
@@ -37,9 +37,9 @@ const data = {
                     uk: 'Незалежна розробка застосунків'
                 },
                 description: {
-                    en: 'Built independent web applications primarily with React and Next.js, developing reusable interfaces and working with application state. Also built interfaces with Vue.js.',
-                    ru: 'Разрабатывал независимые веб-приложения преимущественно на React и Next.js: создавал переиспользуемые интерфейсы и работал с состоянием приложений. Также создавал интерфейсы на Vue.js.',
-                    uk: 'Розробляв незалежні вебзастосунки переважно на React і Next.js: створював багаторазові інтерфейси й працював зі станом застосунків. Також створював інтерфейси на Vue.js.'
+                    en: 'Completed 4 demonstrable independent deliverables across web applications and substantial features. Focused on reusable interfaces and application state with React and Next.js, and built additional interfaces with Vue.js.',
+                    ru: 'Завершил 4 независимые работы, которые могу показать: веб-приложения или крупные функции. Сосредоточился на переиспользуемых интерфейсах и управлении состоянием приложений с React и Next.js, а также создавал интерфейсы на Vue.js.',
+                    uk: 'Завершив 4 незалежні роботи, які можу показати: вебзастосунки або великі функції. Зосередився на інтерфейсах для повторного використання й керуванні станом застосунків із React і Next.js, а також створював інтерфейси на Vue.js.'
                 }
             }
         ]

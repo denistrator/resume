@@ -13,9 +13,9 @@ const data = {
                     uk: 'Вимоги й архітектура'
                 },
                 description: {
-                    en: 'Used Agents to analyze requirements, draft technical specifications, map code dependencies, and compare architectural options before planning implementation.',
-                    ru: 'Использовал ИИ-агентов для анализа требований, подготовки технических спецификаций, выявления зависимостей в коде и сравнения архитектурных решений перед планированием реализации.',
-                    uk: 'Використовував ШІ-агентів для аналізу вимог, підготовки технічних специфікацій, виявлення залежностей у коді й порівняння архітектурних рішень перед плануванням реалізації.'
+                    en: 'Analyzed requirements, drafted technical specifications, mapped code dependencies, and compared architectural options with AI agents before planning implementation.',
+                    ru: 'Анализировал требования, готовил технические спецификации, описывал зависимости в коде и сравнивал варианты архитектуры с помощью ИИ-агентов перед планированием реализации.',
+                    uk: 'Аналізував вимоги, готував технічні специфікації, описував залежності в коді й порівнював варіанти архітектури за допомогою ШІ-агентів перед плануванням реалізації.'
                 }
             },
             {
@@ -25,9 +25,9 @@ const data = {
                     uk: 'Реалізація й перевірка'
                 },
                 description: {
-                    en: 'Used AI assistance to implement features, refactor existing code, investigate bugs, and prepare regression checks. Made the final technical decisions, reviewed generated code for correctness, security, and maintainability, and verified changes before committing.',
-                    ru: 'Использовал ИИ при реализации функций, рефакторинге, поиске причин ошибок и подготовке проверок на регрессии. Самостоятельно принимал технические решения, проверял корректность, безопасность и сопровождаемость сгенерированного кода и тестировал изменения перед коммитом.',
-                    uk: 'Використовував ШІ для реалізації функцій, рефакторингу, пошуку причин помилок і підготовки перевірок на регресії. Самостійно ухвалював технічні рішення, перевіряв коректність, безпеку й придатність згенерованого коду до супроводу та тестував зміни перед комітом.'
+                    en: 'Reduced combined planning, development, and review time by 50% with AI assistance. Implemented features, refactored code, investigated bugs, and prepared regression checks. Made the final technical decisions, reviewed generated code for correctness, security, and maintainability, and verified changes before committing.',
+                    ru: 'Сократил суммарное время на планирование, разработку и ревью на 50% с помощью ИИ. Реализовывал функции, рефакторил код, искал причины ошибок и готовил проверки на регрессии. Принимал окончательные технические решения, оценивал корректность, безопасность и удобство сопровождения сгенерированного кода и проверял изменения перед коммитом.',
+                    uk: 'Скоротив сумарний час на планування, розробку й рев’ю на 50% за допомогою ШІ. Реалізовував функції, рефакторив код, шукав причини помилок і готував перевірки на регресії. Ухвалював остаточні технічні рішення, оцінював коректність, безпеку й придатність згенерованого коду до супроводу та перевіряв зміни перед комітом.'
                 }
             },
             {
@@ -37,9 +37,9 @@ const data = {
                     uk: 'Робота з MCP і документацією'
                 },
                 description: {
-                    en: 'Used Model Context Protocol (MCP) integrations to retrieve structured data, compare it with source records, and document discrepancies for review. Used AI assistance to draft technical documentation and record engineering decisions.',
-                    ru: 'Использовал интеграции Model Context Protocol (MCP), чтобы получать структурированные данные, сверять их с исходными записями и фиксировать расхождения для проверки. Применял ИИ для подготовки технической документации и описания инженерных решений.',
-                    uk: 'Використовував інтеграції Model Context Protocol (MCP), щоб отримувати структуровані дані, звіряти їх із вихідними записами й фіксувати розбіжності для перевірки. Застосовував ШІ для підготовки технічної документації й опису інженерних рішень.'
+                    en: 'Compared structured data retrieved through Model Context Protocol (MCP) integrations with source records and documented discrepancies for review. Drafted technical documentation and recorded engineering decisions with AI assistance.',
+                    ru: 'Сверял структурированные данные, полученные через интеграции Model Context Protocol (MCP), с исходными записями и фиксировал расхождения для проверки. Готовил техническую документацию и описывал инженерные решения с помощью ИИ.',
+                    uk: 'Звіряв структуровані дані, отримані через інтеграції Model Context Protocol (MCP), з вихідними записами й фіксував розбіжності для перевірки. Готував технічну документацію й описував інженерні рішення за допомогою ШІ.'
                 }
             }
         ]

@@ -50,6 +50,15 @@
             font-variant-numeric: tabular-nums;
             color: var(--color-text-muted);
         }
+
+        @media print {
+            display: block;
+            margin-inline: 0;
+
+            &::before {
+                content: none;
+            }
+        }
     }
 
     &-list {

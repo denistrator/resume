@@ -94,8 +94,13 @@ $links-size: 40px !default;
             min-width: $links-size + 6;
             transition: max-width .45s linear, border-color var(--transition-theme);
 
-            &--email {
+            &--contact {
                 display: flex;
+                transition: max-width 200ms ease-out, border-color var(--transition-theme);
+
+                &:focus-within {
+                    max-width: 302px;
+                }
             }
 
             &:hover {
@@ -170,20 +175,27 @@ $links-size: 40px !default;
     }
 }
 
-.copy-email-btn {
+.copy-contact-btn {
     position: relative;
     background: none;
     border: none;
     padding: 4px;
     cursor: pointer;
-    opacity: 0.5;
-    transition: opacity .2s;
     display: flex;
     align-items: center;
-    color: inherit;
+    color: var(--color-text-muted);
 
-    &:hover {
-        opacity: 1;
+    &:hover,
+    &:focus-visible {
+        color: var(--color-link-hover);
+    }
+
+    &:focus-visible {
+        outline-offset: -2px;
+    }
+
+    &[hidden] {
+        display: none;
     }
 
     &::after {
@@ -194,18 +206,12 @@ $links-size: 40px !default;
         place-items: center;
         font-size: 14px;
         font-weight: 700;
-        color: #22c55e;
+        color: var(--color-link-hover);
         visibility: hidden;
     }
 
-    .copy-email-icon {
-
-    }
-
     &.copied {
-        opacity: 1;
-
-        .copy-email-icon {
+        .copy-contact-icon {
             visibility: hidden;
         }
 
@@ -213,6 +219,10 @@ $links-size: 40px !default;
             visibility: visible;
         }
     }
+}
+
+.copy-contact-status {
+    @include visually-hidden;
 }
 
 .appearance-text {

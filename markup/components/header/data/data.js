@@ -1,6 +1,9 @@
 const data = {
     header: {
+        email: 'denistrators@gmail.com',
+        phone: '+38 093 516 7644',
         links: {
+            phone: 'tel:+380935167644',
             github: 'https://github.com/denistrator/',
             linkedin: 'https://www.linkedin.com/in/denistrator/',
             djinni: 'https://djinni.co/q/6e7940584a/',
@@ -35,6 +38,16 @@ const data = {
             ru: 'Удалённо, Одесса, Украина',
             uk: 'Віддалено, Одеса, Україна'
         },
+        skipToContent: {
+            en: 'Skip to main content',
+            ru: 'Перейти к основному содержанию',
+            uk: 'Перейти до основного вмісту'
+        },
+        contactNavAria: {
+            en: 'Contact and actions',
+            ru: 'Контакты и действия',
+            uk: 'Контакти й дії'
+        },
         emailAria: {
             en: 'Email',
             ru: 'Электронная почта',
@@ -44,6 +57,26 @@ const data = {
             en: 'Copy email to clipboard',
             ru: 'Копировать email',
             uk: 'Копіювати email'
+        },
+        emailCopied: {
+            en: 'Email copied',
+            ru: 'Адрес скопирован',
+            uk: 'Адресу скопійовано'
+        },
+        phoneLabel: {
+            en: 'Phone',
+            ru: 'Телефон',
+            uk: 'Телефон'
+        },
+        copyPhoneAria: {
+            en: 'Copy phone number to clipboard',
+            ru: 'Копировать номер телефона',
+            uk: 'Копіювати номер телефону'
+        },
+        phoneCopied: {
+            en: 'Phone number copied',
+            ru: 'Номер телефона скопирован',
+            uk: 'Номер телефону скопійовано'
         },
         githubAria: {
             en: 'GitHub (opens in new tab)',
