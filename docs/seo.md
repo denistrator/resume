@@ -45,17 +45,17 @@ directive in `markup/static/misc/robots.txt` if the canonical host changes in
 
 ## Verify after deployment
 
-Run the Node 20+ checker from the repository root.
+Run the TARS SEO check from the repository root.
 
 ```sh
-npm run check:seo
+tars run check-seo
 ```
 
-Run `node scripts/check-seo.js` directly if you prefer. To check preview or local sites,
-pass their base URLs as arguments. The expected canonical URL remains the production URL.
+To check preview or local sites, pass each base URL with `--site`. The expected canonical
+URL remains the production URL.
 
 ```sh
-npm run check:seo -- http://localhost:3004/
+tars run check-seo --flags "--site http://localhost:3004/"
 ```
 
 The report shows status, media type and pass/fail by endpoint, with details for failures.

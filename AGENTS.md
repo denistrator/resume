@@ -21,15 +21,18 @@ Use Node >=20 (`package.json`); deployment CI uses Node 20. Install local depend
 with `npm ci` and install TARS-CLI separately if missing (`npm install -g tars-cli --ignore-scripts`,
 as in CI). Many builder dependencies come from TARS-CLI rather than this package's manifest.
 Do not run `tars init` on this already initialized checkout for routine development.
+For production builds, run `npx playwright install --only-shell chromium` to install the
+browser used by the [ResumeATS gate](docs/development.md#resumeats-gate).
 
 ```bash
 tars build-dev                 # one-shot build into dev/
 tars dev --lr                  # watchers + BrowserSync at http://localhost:3004
 tars dev                       # watchers, without BrowserSync unless --lr/--tunnel is set
-tars build                     # build into builds/, without selecting minified CSS/JS
-tars build --min               # minified production build; CI uses this
+tars build --min               # minified production build
+tars build --silent            # production build with ordinary CSS/JS references
 tars build --release           # minified CSS/JS with random build hash in filenames
-tars start check-public-repository
+tars run check-public-repository
+tars run check-ats --flags "--min"  # build, regenerate PDFs and check the English export
 ```
 
 `npx --no-install gulp <task>` only works if all required builder packages are locally
@@ -58,7 +61,7 @@ Do not claim lint or browser checks passed unless actually run.
 
 Production builds use `.build-staging/` for intermediate files so the development preview can keep serving `dev/`.
 Never hand-edit generated `dev/`, `.build-staging/`, `builds/`, sprite SCSS or generated
-`translations.json`. PDF downloads are maintained source assets, not generated from the HTML.
+`translations.json`. Production generates PDF downloads from staged HTML. Source PDFs serve as development downloads.
 Keep unrelated local/untracked files untouched.
 
 ## Runtime and content contracts
@@ -111,7 +114,7 @@ the project targets >=7:1 focus-color contrast. Measure outline area and clippin
 than assuming a 2px inset ring passes. Meaningful non-text
 cues still require >=3:1; do not invent a separate AAA 7:1 icon requirement.
 Check alpha, inherited opacity, hover/selected/feedback/print surfaces, and focus clipping.
-Run `npm run check:contrast` plus the production build after contrast-related changes.
+Run `tars run check-contrast` plus the production build after contrast-related changes.
 Read [docs/accessibility.md](docs/accessibility.md) for thresholds, coverage and verification limits.
 
 The pre-render `before-page-content/theme-switcher.html` applies the stored/system theme.

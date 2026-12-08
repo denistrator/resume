@@ -9,6 +9,7 @@ The builder additionally relies on TARS-CLI to supply packages missing from the 
 ```bash
 npm ci
 npm install -g tars-cli --ignore-scripts
+npx playwright install --only-shell chromium
 ```
 
 The CLI installation command matches deployment CI. It is needed only if TARS-CLI is missing.
@@ -23,10 +24,17 @@ source; `tars init` is a scaffolding/setup operation, not a normal prerequisite 
 | `tars build-dev` | Rebuilds `dev/` once, without watchers |
 | `tars dev --lr` | Rebuilds and watches; BrowserSync serves `http://localhost:3004` |
 | `tars dev` | Rebuilds and watches without starting BrowserSync |
-| `tars build` | Rebuilds staging and `builds/`; references ordinary CSS/JS |
-| `tars build --min` | Builds minified output; matches deployment CI |
+| `tars build --min` | Builds minified production output with both gates; matches deployment CI |
+| `tars build --silent` | Builds production output with ordinary CSS/JS references |
 | `tars build --release` | Selects minified assets with a random per-build filename hash |
-| `tars start check-public-repository` | Checks indexed paths and blobs for public-repository rules |
+| `tars run check-public-repository` | Checks indexed paths and blobs for public-repository rules |
+| `tars run generate-pdfs` | Regenerates PDFs in an existing `builds/` directory |
+| `tars run check-ats --flags "--min"` | Builds, generates PDFs, and requires 100/100 from ResumeATS |
+| `tars run check-ats-pdf --flags "--pdf ./resume.pdf"` | Scores the specified PDF without rebuilding |
+
+Use the TARS CLI for local development. It can exit with status 0 even when a task reports
+an error, so check the task log. CI runs `node tars/run-task.js build --min` to get Gulp’s
+actual exit status.
 
 Production builds stage files in `.build-staging/` and publishable output goes to `builds/`.
 You can run `tars build --min` during a live-reload session. BrowserSync keeps serving `dev/`.
@@ -52,22 +60,15 @@ identical to its folder. Follow [the localization guide](i18n-pattern.md), inclu
 runtime namespace for a hyphenated folder. Keep template array positions and translation keys
 aligned. Follow the [resume content guide](resume-content.md) for wording and the approved scope
 of experience claims.
-PDF downloads under `markup/static/misc/media/` are manual exports of the built resume page,
-not outputs of the TARS build. After changing resume content:
-
-1. Build and serve `builds/` over HTTP; choose the required locale and reload to verify its
-   saved-language load, title and complete employment location.
-2. In Chrome, export A4 portrait with 10 mm margins and disable browser headers, footers,
-   and background graphics. The five-page exports use 95% scale for English and 92% for
-   Russian and Ukrainian. Restore the browser's default scale after exporting.
-3. Inspect every rendered page for glyphs, clipping and heading/item breaks, and verify the
-   extracted text and clickable email, LinkedIn, and canonical resume links. Compare text with
-   the localized website, including section order, dates, metrics, and language proficiency.
-   Confirm that language names stay beside their levels
-   and that Cyrillic к (U+043A) extracts correctly with the Arial print font. Print styles keep
-   headings with the following content and list items together where possible.
-4. Replace each existing `Belevtsov Denis - Resume-<locale>.pdf` source file, then rebuild to
-   copy the replacements into production output. A successful build alone does not verify PDFs.
+Production exports all three downloadable PDFs from the staged site using Chromium.
+It prints A4 with 10 mm margins at 95% scale for English and 92% for Russian and Ukrainian.
+Run `tars run generate-pdfs` to regenerate PDFs from an existing `builds/` directory,
+or pass another built directory with `tars run generate-pdfs --flags "--directory path/to/site"`.
+For paths containing spaces, use `RESUME_PDF_DIRECTORY="/path/to/built site" tars run generate-pdfs`.
+The generator reports missing or empty translations by locale and key before writing PDFs.
+It checks both `data-i18n` content and `data-i18n-attr` attributes in the built page across all three locales.
+Source PDFs provide development download links. Production replaces their staged copies.
+Check the exported layout, text extraction, links, and localized content when changing print styles.
 
 PDF text extraction and reading-order checks provide local ATS evidence. External ATS ingestion
 requires testing with the service in question.
@@ -135,7 +136,7 @@ There is no automated unit/E2E suite. `npm test` always fails with the placehold
 For source/build changes, run:
 
 ```bash
-npm run check:contrast
+tars run check-contrast
 DISABLE_NOTIFIER=1 tars build --min
 ```
 
@@ -143,7 +144,7 @@ Read the full task log as well as the exit status. Several streams use error han
 can finish without failing the process. Confirm `builds/index.html`, `builds/translations.json`,
 referenced JavaScript, embedded CSS and required assets exist. Search HTML for missing-translation
 markers and unexpanded TARS/Handlebars tokens. Check all three PDF downloads are present.
-`build-dev` alone does not exercise the public-repository gate or production inlining.
+`build-dev` alone does not exercise the public-repository gate, ATS gate, or production inlining.
 
 For interactive/style changes, serve output over HTTP and check:
 
@@ -167,6 +168,42 @@ linting is disabled in TARS and ESLint/Prettier are not declared local tools. If
 ESLint version is already available, target JavaScript explicitly (for example,
 `eslint 'markup/**/*.js'`); an unqualified `npx eslint` may download an incompatible newer tool.
 Do not describe linting as an enforced build gate.
+
+### ResumeATS gate
+
+All production builds regenerate the PDFs, then check the new staged English PDF with the live ResumeATS checker before copying
+files to `builds/`. The check runs without a job description. The checker uses English headings and
+action verbs, so Russian and Ukrainian PDFs still use the separate localization and extraction
+checks. The development build does not run the gate.
+
+`tars run check-ats --flags "--min"` runs the production build and scores its fresh English export.
+To check an existing PDF, run `tars run check-ats-pdf --flags "--pdf ./resume.pdf"`.
+For paths containing spaces, use `RESUME_ATS_PDF="/path/to/Belevtsov Denis - Resume-en.pdf" tars run check-ats-pdf`.
+On Linux, install browser system libraries with
+`npx playwright install --with-deps --only-shell chromium`, as CI does.
+
+The gate requires a score of 100/100. If Chromium is missing, ResumeATS is unreachable, or its
+result format changes, the build fails until the check completes successfully. The browser
+loads the checker and its assets for local scoring and blocks other requests. The check never
+uses the optional AI review. See [ResumeATS](https://resumeats.io/) and its
+[scoring guide](https://resumeats.io/how-the-score-works).
+
+### PDF and ATS regression checks
+
+- In a temporary copy of `builds/`, record the three PDF checksums. Remove
+  `uk.header.summary` from the copied `translations.json` and run
+  `RESUME_PDF_DIRECTORY="$fixture" tars run generate-pdfs`, where `$fixture` points to the copy.
+  The task log should report `uk: header.summary` and all three checksums should match.
+  Repeat with `ru.header.contactNavAria` to exercise an attribute-only translation.
+  Restore the catalog, regenerate the PDFs, and compare the extracted Russian and Ukrainian
+  summaries with the catalog after accounting for line breaks.
+- Run `tars run check-ats-pdf` without a path. The task should report that a PDF is required.
+  Pass the fresh English export explicitly and verify the filename and score in the log.
+- Run `node tars/run-task.js build --min` on the complete resume. Expect three fresh PDFs, an
+  English score of 100/100, and exit status 0. In a disposable checkout, omit Education from
+  the page while keeping the source PDF intact. Repeat the CI command and expect a
+  missing-Education finding, exit status 1, and no new production output. This probe
+  scored 94/100 when verified.
 
 ## Troubleshooting
 

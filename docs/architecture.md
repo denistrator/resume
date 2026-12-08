@@ -86,8 +86,9 @@ variable is supplied, otherwise from local resolution. Project tasks also use or
 
 `main:build` runs that pipeline in `.build-staging/` so it can run alongside the development
 watcher. Production also generates sprite styles inside staging. It then runs the Git-index
-public-repository check, modifies HTML and optimizes images, copies staging files to `builds/` excluding `temp/`,
-compresses CSS and runs `inline-source`. Archiving is configured off.
+public-repository check, modifies HTML, optimizes images, and compresses CSS. It then generates
+PDFs, checks the staged English export with ResumeATS, copies staging files to `builds/` excluding
+`temp/`, and runs `inline-source`. Archiving is configured off.
 The stylesheet links have `inline`, so production HTML embeds the styles each page uses. The
 resume loads its JavaScript bundle separately.
 Both deployments use the same canonical URL, structured data and social metadata.
@@ -125,8 +126,8 @@ Console/debugger removal is enabled through plugin settings for that minificatio
 | `languages/languages.js` | Opens TOEFL details, closes on outside click/Escape and updates ARIA state |
 
 Preferences are stored locally in the browser; there is no server-side language negotiation.
-The PDFs under `markup/static/misc/media/` are separate maintained files. The build copies them;
-it does not render PDF documents from the current resume HTML.
+The PDFs under `markup/static/misc/media/` provide development downloads. Production replaces
+the staged copies with Chromium exports of the current resume HTML.
 
 ## Styles and assets
 

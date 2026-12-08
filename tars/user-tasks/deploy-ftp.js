@@ -22,7 +22,7 @@ module.exports = function () {
         return gulp.src('./builds/**', {buffer: false})
             .pipe(plumber({
                 errorHandler: function (error) {
-                    notifier.error('An error occurred while something.', error);
+                    notifier.error('An error occurred while deploying files over FTP.', error);
                 }
             }))
             .pipe(
@@ -32,7 +32,7 @@ module.exports = function () {
                 conn.dest('/public_html')
             )
             .pipe(
-                notifier.success('Project deployed successfully')
+                notifier.success('Project deployed over FTP')
             );
     });
 };

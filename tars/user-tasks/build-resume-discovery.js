@@ -25,6 +25,8 @@ module.exports = () => {
 
         fs.writeFileSync(path.join(output, 'sitemap.xml'), sitemap);
         fs.writeFileSync(path.join(output, 'llms.txt'), llmsText(data));
+        const { log, colors } = tars.packages.gutil;
+        log('Generated sitemap.xml and llms.txt in', colors.cyan(path.relative(process.cwd(), output)));
         done();
     });
 };

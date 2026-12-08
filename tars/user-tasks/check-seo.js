@@ -1,6 +1,6 @@
 'use strict';
 
-const { canonicalUrl } = require('../tars/user-tasks/helpers/resume-seo');
+const { canonicalUrl } = require('./helpers/resume-seo');
 
 const crawlers = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot'];
 const mirrorUrl = 'https://resume-56q.pages.dev/';
@@ -99,9 +99,10 @@ async function probe(base, check) {
     }
 }
 
-async function main() {
-    const requested = process.argv.slice(2);
+async function checkSeo() {
+    const requested = [tars.flags.site ?? []].flat();
     const targets = (requested.length ? requested : [canonicalUrl, mirrorUrl]).map((target) => {
+        if (typeof target !== 'string') throw new Error('Provide a site URL with --site.');
         const url = new URL(target);
         if (!['http:', 'https:'].includes(url.protocol) || url.search || url.hash) {
             throw new Error(`Expected an HTTP(S) site URL without a query or fragment: ${target}`);
@@ -129,26 +130,21 @@ async function main() {
         rows: await Promise.all((target === crawlerTarget ? [...checks, ...botChecks] : checks).map((check) => probe(target, check))),
     })));
 
-    console.log('\nResume SEO checks');
+    const { log, colors } = tars.packages.gutil;
     for (const { target, rows } of results) {
-        console.log(`\n${target.href}`);
-        console.table(rows.map(({ name, status, type, issue }) => ({
-            Check: name, HTTP: status, 'Content type': type, Result: issue ? 'FAIL' : 'PASS',
-        })));
-        for (const { name, issue } of rows.filter((row) => row.issue)) {
-            console.log(`  • ${name}: ${issue}`);
+        log('Resume SEO checks for', colors.cyan(target.href));
+        for (const { name, status, type, issue } of rows) {
+            const details = `${name} · HTTP ${status} · ${type}`;
+            log(issue ? colors.red('FAIL') : colors.green('PASS'), issue ? `${details} · ${issue}` : details);
         }
     }
 
     const rows = results.flatMap((result) => result.rows);
     const failures = rows.filter((row) => row.issue).length;
-    console.log(`\n${rows.length - failures}/${rows.length} checks passed${failures ? ` · ${failures} failed` : ''}.\n`);
     if (failures) {
-        process.exitCode = 1;
+        throw new Error(`SEO checks failed: ${rows.length - failures}/${rows.length} checks passed.`);
     }
+    log(colors.green(`${rows.length}/${rows.length} SEO checks passed.`));
 }
 
-main().catch((error) => {
-    console.error(`SEO checks could not run: ${error.message}`);
-    process.exitCode = 1;
-});
+module.exports = () => tars.packages.gulp.task('check-seo', checkSeo);

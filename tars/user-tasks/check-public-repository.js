@@ -1,6 +1,7 @@
 'use strict';
 
 const gulp = tars.packages.gulp;
+const { log, colors } = tars.packages.gutil;
 const {
     checkTrackedFiles,
     formatFinding,
@@ -13,20 +14,19 @@ module.exports = function() {
         try {
             findings = await checkTrackedFiles();
         } catch (error) {
-            console.error(error instanceof Error ? error.message : 'Public repository check failed.');
-            throw new Error('Public repository check could not be completed.');
+            const detail = error instanceof Error ? error.message : String(error);
+            throw new Error(`Public repository check could not be completed: ${detail}`);
         }
 
         if (findings.length === 0) {
-            console.log('Public repository check passed.');
+            log(colors.green('Public repository check passed.'));
             return;
         }
 
-        console.error(`Public repository check failed with ${findings.length} finding(s):`);
         for (const finding of findings) {
-            console.error(formatFinding(finding));
+            log(colors.red(formatFinding(finding)));
         }
 
-        throw new Error('Public repository check failed.');
+        throw new Error(`Public repository check failed with ${findings.length} finding(s).`);
     });
 };

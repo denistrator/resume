@@ -8,10 +8,13 @@ GitHub Pages, in sequence:
 
 1. Check out the repository and set up Node 20.
 2. Install local dependencies with `npm ci`.
-3. Install global TARS-CLI with `npm install -g tars-cli --ignore-scripts`.
-4. Run `tars build --min`.
+3. Install headless Chromium and global TARS-CLI.
+4. Run `node tars/run-task.js build --min`. The [ResumeATS gate](development.md#resumeats-gate) must pass before either deployment.
 5. Deploy `builds/` through `cloudflare/wrangler-action@v4`.
 6. Configure GitHub Pages, upload `builds/` and deploy the uploaded artifact.
+
+The CI mediator runs the same TARS build task through Gulp and passes its exit status back
+to the workflow. Use the TARS CLI for local development.
 
 Cloudflare requires repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`,
 and variable `CLOUDFLARE_PROJECT_NAME`. GitHub deployment uses the workflow's token, Pages
@@ -35,7 +38,7 @@ workflow. Their presence alone does not establish active CI coverage or IE suppo
 its staging build and before creating production output. It can also run independently:
 
 ```bash
-tars start check-public-repository
+tars run check-public-repository
 ```
 
 The checker enumerates Git index entries and reads their indexed blobs with Git commands.
@@ -66,9 +69,9 @@ vulnerabilities. Implemented UI mitigations are recorded in the HIG audit resolu
 | Clipboard feedback | Copy-email has no rejection handler and resets feedback to hardcoded English. Its button also has `tabindex="-1"`, so ordinary Tab navigation skips it. |
 | Appearance state | The pre-render partial applies the stored/system theme; `reading-mode-toggle.js` owns runtime cycling, native color-scheme, metadata and print restoration. Both phases guard storage; invalid saved values fall back to System. Safari chrome and real print output still need platform-specific checks. |
 | Task 3 accessibility recheck | Settled palette/runtime checks pass, but light copy feedback (~2.15:1), the 2px inset header focus area and intermediate theme-transition text (~4.24:1 sampled) fail current targets. See [accessibility policy and recheck](accessibility.md#latest-recheck-2026-10-26). The user moved feedback/focus fixes to Task 1 and excluded transition frames from contrast scope; Task 3 is complete for the agreed scope. |
-| PDF drift | Download PDFs are maintained independently of HTML/data. A successful build does not establish that PDF content matches the page. |
+| PDF drift | Production generates downloads from the staged page and checks the fresh English PDF. Development builds still copy the source PDF assets. |
 | Custom task paths | `inline-source`, `minify-html` and FTP tasks hardcode `./builds`; enabling build versioning or changing output paths requires reviewing those tasks. |
-| Verification coverage | No automated test suite, enforced lint gate or browser CI is configured. Build success cannot establish interaction, accessibility, print or cross-browser correctness. |
+| Verification coverage | The production build checks the staged English PDF in Chromium. It does not verify general site interactions, accessibility, print layout or cross-browser correctness. |
 
 Prioritize build error propagation and reliable visibility/language initialization when doing
 future reliability work. Any behavioral fix should include verification for the affected failure

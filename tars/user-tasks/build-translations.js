@@ -172,7 +172,8 @@ module.exports = function () {
         const jsonContent = tars.isDevMode ? JSON.stringify(translations, null, 2) : JSON.stringify(translations);
         const destPath = path.resolve(process.cwd(), tars.config.devPath, 'translations.json');
         fs.writeFileSync(destPath, jsonContent);
-        notifier.success('Translations generated from data.js files');
+        const { log, colors } = tars.packages.gutil;
+        log('Generated', colors.cyan(path.relative(process.cwd(), destPath)));
         done();
     });
 };

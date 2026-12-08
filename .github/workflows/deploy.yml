@@ -37,12 +37,15 @@ jobs:
             -   name: Install dependencies
                 run: npm ci
 
+            -   name: Install Chromium for ResumeATS
+                run: npx playwright install --with-deps --only-shell chromium
+
             -   name: Install TARS CLI
                 run: npm install -g tars-cli --ignore-scripts
 
             -   name: Build production
                 run: |
-                    tars build --min
+                    node tars/run-task.js build --min
                     test -s builds/static/css/main.min.css
                     test -s builds/static/css/404.min.css
 

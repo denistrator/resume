@@ -36,6 +36,9 @@ tars dev --lr
 Устанавливайте TARS-CLI, только если он ещё не доступен. Он предоставляет зависимости
 сборщика, которых нет в локальном списке пакетов. Проект уже инициализирован.
 
+Для сборки к публикации выполните `npx playwright install --only-shell chromium`. Сборка
+требует оценки ResumeATS **100/100** для английского PDF. [Проверка ATS](docs/development.md#resumeats-gate)
+
 Откройте [localhost:3004](http://localhost:3004). BrowserSync обслуживает каталог `dev/`
 и перезагружает страницу при изменении исходников. Порт можно изменить через `BROWSERSYNC_PORT`.
 
@@ -43,12 +46,15 @@ tars dev --lr
 | --- | --- |
 | `tars dev --lr` | Сборка для разработки, отслеживание файлов и BrowserSync |
 | `tars dev` | Сборка для разработки и отслеживание файлов без BrowserSync |
-| `npm run check:contrast` | Проверка AAA-контраста текста и целевых значений палитры для фокуса и элементов интерфейса |
+| `tars run check-contrast` | Проверка AAA-контраста текста и целевых значений палитры для фокуса и элементов интерфейса |
+| `tars run check-ats --flags "--min"` | Сборка, генерация PDF и проверка английского файла с помощью ResumeATS |
+| `tars run generate-pdfs` | Генерация PDF из существующей production-сборки |
+| `tars run check-seo` | Проверка доступности для поисковых роботов и метаданных на обоих сайтах |
 | `tars build-dev` | Однократная сборка для разработки в `dev/` |
-| `tars build` | Готовый сайт в `builds/` со ссылками на обычные CSS/JS |
-| `tars build --min` | Готовый сайт с минифицированными CSS/JS; используется в CI |
+| `tars build --min` | Готовый сайт в `builds/` с минифицированными CSS/JS и обеими проверками |
+| `tars build --silent` | Готовый сайт со ссылками на обычные CSS/JS |
 | `tars build --release` | Минифицированная сборка с хешами в именах CSS/JS |
-| `tars start check-public-repository` | Проверка содержимого индекса Git на отдельные типы конфиденциальных файлов и шаблоны учётных данных |
+| `tars run check-public-repository` | Проверка содержимого индекса Git на отдельные типы конфиденциальных файлов и шаблоны учётных данных |
 
 ## Структура проекта
 
@@ -97,7 +103,7 @@ PDF-резюме в `markup/static/misc/media/` поддерживаются о�
 Перед отправкой изменений исходников выполните сборку для публикации:
 
 ```bash
-npm run check:contrast
+tars run check-contrast
 DISABLE_NOTIFIER=1 tars build --min
 ```
 
@@ -114,7 +120,7 @@ DISABLE_NOTIFIER=1 tars build --min
 ## Публикация
 
 При отправке изменений в `master` или ручном запуске workflow сайт собирается командой
-`tars build --min`, после чего содержимое `builds/` публикуется в Cloudflare Pages и GitHub Pages.
+`node tars/run-task.js build --min`, после чего содержимое `builds/` публикуется в Cloudflare Pages и GitHub Pages.
 Для Cloudflare нужны секреты репозитория `CLOUDFLARE_API_TOKEN` и `CLOUDFLARE_ACCOUNT_ID`,
 а также переменная `CLOUDFLARE_PROJECT_NAME`. Настройки публикации и известные ограничения
 описаны в [документации по эксплуатации](docs/operations.md).

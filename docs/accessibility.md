@@ -54,7 +54,7 @@ restores appearance after temporary light printing. Both phases guard storage ac
 Run both commands when changing colors, opacity, states or themes:
 
 ```bash
-npm run check:contrast
+tars run check-contrast
 DISABLE_NOTIFIER=1 tars build --min
 ```
 

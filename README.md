@@ -36,6 +36,9 @@ tars dev --lr
 Install TARS-CLI only if it is not already available. It supplies builder dependencies that
 are not included in the local package manifest. The project is already initialized.
 
+For production builds, run `npx playwright install --only-shell chromium`. The build
+requires a ResumeATS score of **100/100** for the English PDF. [ATS gate](docs/development.md#resumeats-gate)
+
 Open [localhost:3004](http://localhost:3004). BrowserSync serves `dev/` and reloads the page
 when source files change. Use `BROWSERSYNC_PORT` to override the port.
 
@@ -43,12 +46,15 @@ when source files change. Use `BROWSERSYNC_PORT` to override the port.
 | --- | --- |
 | `tars dev --lr` | Development build, file watchers and BrowserSync |
 | `tars dev` | Development build and file watchers without BrowserSync |
-| `npm run check:contrast` | Check AAA text contrast and focus/non-text palette targets |
+| `tars run check-contrast` | Check AAA text contrast and focus/non-text palette targets |
+| `tars run check-ats --flags "--min"` | Build, regenerate PDFs, and check the English export with ResumeATS |
+| `tars run generate-pdfs` | Regenerate PDF downloads from the existing production build |
+| `tars run check-seo` | Check crawlability and metadata on both deployed sites |
 | `tars build-dev` | One-shot development build in `dev/` |
-| `tars build` | Production output in `builds/`, with ordinary CSS/JS references |
-| `tars build --min` | Production output with minified CSS/JS; used by CI |
+| `tars build --min` | Production output in `builds/` with minified CSS/JS and both checks |
+| `tars build --silent` | Production output with ordinary CSS/JS references |
 | `tars build --release` | Minified output with hashed CSS/JS filenames |
-| `tars start check-public-repository` | Check Git-index contents for selected sensitive paths and credential patterns |
+| `tars run check-public-repository` | Check Git-index contents for selected sensitive paths and credential patterns |
 
 ## Project structure
 
@@ -95,7 +101,7 @@ Update each language version when changing the resume; the build copies PDFs wit
 Run the production build before submitting source changes:
 
 ```bash
-npm run check:contrast
+tars run check-contrast
 DISABLE_NOTIFIER=1 tars build --min
 ```
 
@@ -110,7 +116,7 @@ the [development guide](docs/development.md).
 
 ## Deployment
 
-Pushes to `master` and manual workflow runs build the site with `tars build --min`, then publish
+Pushes to `master` and manual workflow runs build the site with `node tars/run-task.js build --min`, then publish
 `builds/` to Cloudflare Pages and GitHub Pages. Cloudflare requires the repository secrets
 `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, plus the variable `CLOUDFLARE_PROJECT_NAME`.
 See [operations](docs/operations.md) for deployment configuration and known limitations.
