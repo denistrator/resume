@@ -7,7 +7,7 @@ const readComponentData = require('./helpers/read-component-data');
 
 const { header } = readComponentData(path.resolve(__dirname, '../../markup/components/header/data/data.js'));
 const pdfName = (locale) => path.join('media', `${header.pdfBaseName}-${locale}.pdf`);
-const locales = ['en', 'ru', 'uk'];
+const locales = ['en', 'ru', 'uk', 'he'];
 
 async function validateTranslations(page, translations) {
     const keys = await page.evaluate(() => {
@@ -76,6 +76,7 @@ async function generatePdfs(directory) {
             await page.waitForFunction(
                 (language) =>
                     document.documentElement.lang === language &&
+                    document.documentElement.matches(language === 'he' ? '[dir="rtl"]' : ':dir(ltr)') &&
                     document.documentElement.hasAttribute('data-lang-ready'),
                 locale,
             );

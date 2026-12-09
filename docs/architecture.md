@@ -2,7 +2,7 @@
 
 ## Purpose and boundaries
 
-The application is a static, single-page resume with English, Russian and Ukrainian content,
+The application is a static, single-page resume with English, Russian, Ukrainian, and Hebrew content,
 system/light/dark appearance, contact links, PDF downloads and language-proficiency details.
 The browser receives pre-rendered HTML, CSS, a small JavaScript bundle and a translation JSON file.
 There is no server application, API, database, client router, authentication or runtime UI framework.
@@ -118,7 +118,7 @@ Console/debugger removal is enabled through plugin settings for that minificatio
 | Script | Responsibility and state |
 | --- | --- |
 | `before-page-content/language-pre-init.html` | Reads `preferred-lang`; sets `data-pending-lang` or `data-lang-ready` |
-| `header/language-switcher.js` | Fetches/caches translations, cycles en → ru → uk, updates text/attributes, root `lang`, preference and PDF URL |
+| `header/language-switcher.js` | Fetches/caches translations, cycles en → ru → uk → he, updates text/attributes, root `lang` and `dir`, preference and PDF URL |
 | `before-page-content/theme-switcher.html` | Pre-render theme resolution with guarded storage, valid light/dark values and system-preference listener |
 | `header/reading-mode-toggle.js` | Runtime System/Light/Dark cycling, guarded storage, system changes, native color-scheme, theme-color metadata and print restoration |
 | `header/copy-contact.js` | Copies the email address or phone number using the Clipboard API and briefly announces success |

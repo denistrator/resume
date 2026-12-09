@@ -2,7 +2,7 @@
 
 ## Sources and generated output
 
-The site supports `en`, `ru` and `uk`. English is rendered into the initial HTML.
+The site supports `en`, `ru`, `uk`, and `he`. English is rendered into the initial HTML.
 The build does not detect a visitor's language and does not emit separate localized pages.
 Browser JavaScript applies a stored preference or a language-toggle selection after load.
 
@@ -14,12 +14,14 @@ const data = {
         name: {
             en: 'Denis',
             ru: 'Денис',
-            uk: 'Денис'
+            uk: 'Денис',
+            he: 'דניס'
         },
         role: {
             en: 'Senior Magento 2 Full-Stack Developer',
             ru: 'Senior Magento 2 Full-stack разработчик',
-            uk: 'Senior Magento 2 Full-stack розробник'
+            uk: 'Senior Magento 2 Full-stack розробник',
+            he: 'מפתח Full-Stack בכיר ב־Magento 2'
         }
     }
 };
@@ -30,7 +32,7 @@ These are executable JS declarations consumed by the builder; do not convert the
 For example, `soft-skills/data/data.js` uses `'soft-skills'` as its data root.
 
 `tars/user-tasks/build-translations.js` scans non-underscore component directories, evaluates each
-`data/data.js`, expands objects whose only key is `default` into all three languages and extracts
+`data/data.js`, expands objects whose only key is `default` into all four languages and extracts
 objects whose keys consist solely of supported language codes. Development writes
 `dev/translations.json`. Production writes `.build-staging/translations.json` and copies it to
 `builds/translations.json`.
@@ -47,13 +49,14 @@ keys for array positions:
         "experience": { "items": { "0": { "title": "Example" } } }
     },
     "ru": {},
-    "uk": {}
+    "uk": {},
+    "he": {}
 }
 ```
 
 This abbreviated example illustrates paths, not a complete translation file.
 The generator only includes truthy values: empty strings are omitted. It does not validate
-locale completeness, so supply all three languages for each localized field.
+locale completeness, so supply all four languages for each localized field.
 Ordinary scalar values remain mock data and are not automatically runtime translations.
 Do not mix `default` and locale keys in one leaf; the shorthand requires `default` to be its sole key.
 
@@ -94,19 +97,28 @@ If array structure changes, keep nested/parent indices aligned with the generate
 1. `before-page-content/language-pre-init.html` hides the root only when it has the `js` class
    and lacks `data-lang-ready`. JavaScript-disabled pages remain visible.
 2. It reads localStorage key `preferred-lang` inside try/catch. Missing, English or unsupported
-   values, and storage errors, immediately set `data-lang-ready`. Saved `ru`/`uk` values are
+   values, and storage errors, immediately set `data-lang-ready`. Saved `ru`, `uk`, and `he` values are
    passed through `data-pending-lang`, with a five-second inline timer that sets readiness if
    startup stalls. This fallback also works when the main bundle fails to load.
-3. `header/language-switcher.js` initializes from that pending value or localStorage.
+3. `header/language-switcher.js` initializes from that pending value.
    Valid saved non-English values trigger a fetch of relative `translations.json`.
 4. The script sanitizes and caches the response for the page session, applies a supported
    saved language if available, then reveals the page. A failed fetch normally reveals English.
-5. Clicking `.lang-toggle` cycles `en → ru → uk → en`; translations load on first need.
+5. Clicking `.lang-toggle` cycles `en → ru → uk → he → en`; translations load on first need.
 
-Applying a language updates `[data-i18n]` innerHTML, declared attributes, the root `lang`,
+Applying a language updates `[data-i18n]` innerHTML, declared attributes, the root `lang` and `dir`,
 `preferred-lang`, the toggle text and the first link containing `Resume-`.
 Its PDF filename is rewritten to `Resume-<language>.pdf` while preserving the prefix/path.
-The three source PDFs must therefore stay available with the expected suffixes.
+The four source PDFs must therefore stay available with the expected suffixes.
+
+Hebrew sets `dir="rtl"` on the root after its catalog is applied. The English fallback and other
+locales use `dir="ltr"`. Keep the reading and tab order in the DOM and use logical CSS
+properties for placement. Isolate URLs, phone numbers, and the Latin technology subtitle so
+punctuation stays with the intended text. Let mixed-direction skill labels and localized dates
+choose their own direction with `dir="auto"`. Verify the layout in screen and print media.
+Print keeps the page content RTL inside an LTR pagination box to avoid clipping at reduced
+scales in Chromium.
+[W3C guidance on document direction](https://www.w3.org/International/questions/qa-html-dir)
 
 The runtime escapes `&`, angle brackets, quotes and apostrophes, then restores only `<br>` tags.
 Initial `SafeString`/triple-brace rendering trusts build input and can render more HTML than the
@@ -126,6 +138,4 @@ but do not invalidate that cache, so initial helper-rendered strings can stay st
 Runtime switching uses the newly generated file after a page reload.
 The inline fallback bounds hidden content to five seconds for saved non-English preferences,
 even if the bundle, control or translation request fails. It does not abort requests: a late
-response can still apply the saved language. Runtime storage operations remain unguarded and
-can interrupt language/theme controls, although the inline timer prevents an indefinitely hidden
-page. See [operations](operations.md).
+response can still apply the saved language. Language preference writes are optional when storage is unavailable. See [operations](operations.md).

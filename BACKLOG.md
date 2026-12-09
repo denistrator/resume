@@ -7,6 +7,7 @@
 ## Accessibility
 
 - [ ] Revisit the full [Apple HIG remediation plan](docs/superpowers/plans/2026-10-26-apple-hig-remediation.md) against the current build. Verify each finding, reconcile it with later design and accessibility decisions, and record the remaining work.
+- [ ] Prevent the [header actions](markup/components/header/header.scss) from reflowing when the email or phone control expands. At 390px in Hebrew, tabbing to the email copy button added a third row and moved the summary down by about 56px. Keep the contact text and copy buttons reachable and verify keyboard focus and stable layout at narrow widths in both LTR and RTL.
 
 ## Projects
 

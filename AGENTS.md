@@ -89,7 +89,7 @@ and avoid depending on glob order. The page loads the bundle with `async` at the
 
 Data files declare `const data = { '<component-folder>': { ... } };`; they are executable
 build input, not JSON or CommonJS exports. Keep the root key identical to the folder name.
-Translations use `{ en, ru, uk }` or a sole `{ default: 'shared value' }` object.
+Translations use `{ en, ru, uk, he }` or a sole `{ default: 'shared value' }` object.
 Use camelCase translation namespaces for hyphenated component folders (`soft-skills` → `softSkills`).
 Pair initial English rendering (`{{t 'key'}}` or `.en` fields in loops) with `data-i18n`
 and `data-i18n-attr` for runtime updates. Preserve array-index key alignment.
@@ -99,10 +99,11 @@ Keep these contracts synchronized across inline scripts, component JS and styles
 
 | Contract | Meaning |
 | --- | --- |
-| `preferred-lang` localStorage | `en`, `ru`, `uk`; language toggle cycles in that order |
+| `preferred-lang` localStorage | `en`, `ru`, `uk`, `he`; language toggle cycles in that order |
+| Root `lang` and `dir` | `he` uses `rtl`; `en`, `ru`, and `uk` use `ltr` |
 | `data-pending-lang` / `data-lang-ready` | pre-init to language-switcher handoff and page visibility |
 | `theme` localStorage / `data-theme` | persisted light/dark preference and CSS theme selector |
-| `Resume-en.pdf`, `Resume-ru.pdf`, `Resume-uk.pdf` suffixes | runtime PDF link rewriting |
+| `Resume-en.pdf`, `Resume-ru.pdf`, `Resume-uk.pdf`, `Resume-he.pdf` suffixes | runtime PDF link rewriting |
 
 ## Accessibility and contrast
 

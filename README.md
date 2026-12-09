@@ -4,14 +4,14 @@ English | [Русский](README_RU.md)
 
 Personal resume website for a Senior Magento 2 Full-Stack Developer, Hyvä expert and performance
 engineer. The resume covers PHP modules, business logic, integrations and storefront development. The site presents professional experience, skills, achievements and contact details
-in English, Russian and Ukrainian.
+in English, Russian, Ukrainian, and Hebrew. Hebrew uses a right-to-left layout.
 
 ## Features
 
 - Language switching with a saved browser preference.
 - An icon-only button cycling System, Light and Dark appearance, with saved preferences.
 - Responsive resume layout and print styles.
-- PDF downloads in all three languages.
+- PDF downloads in all four languages.
 - Interactive TOEFL score details and email copying.
 
 ## Technology
@@ -80,7 +80,7 @@ build output.
 ## Updating the resume
 
 Edit content in `markup/components/<component>/data/data.js`. Localized fields contain `en`,
-`ru` and `uk` values; shared strings can use a sole `default` value. The build generates
+`ru`, `uk`, and `he` values; shared strings can use a sole `default` value. The build generates
 `translations.json` from these files. Initial HTML is rendered in English, and browser scripts
 apply language changes. See the [localization guide](docs/i18n-pattern.md) for data and template contracts.
 
@@ -93,8 +93,8 @@ Only referenced Phosphor icons are embedded; no manual SVG copies or browser ico
 Local SVGs are also supported through `markup/static/img/svg/` and the original `Icon` helper,
 using the TARS symbols sprite injected into each page.
 
-PDF resumes in `markup/static/misc/media/` are maintained separately from the website content.
-Update each language version when changing the resume; the build copies PDFs without regenerating them.
+Production generates PDF downloads from the website content. The source copies in
+`markup/static/misc/media/` serve development downloads and should be refreshed after content changes.
 
 ## Verification
 

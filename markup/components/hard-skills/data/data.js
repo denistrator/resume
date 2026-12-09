@@ -3,7 +3,8 @@ const data = {
         title: {
             en: 'Skills',
             ru: 'Навыки',
-            uk: 'Навички'
+            uk: 'Навички',
+            he: 'כישורים'
         },
         groups: [
             {
@@ -13,21 +14,24 @@ const data = {
                         {
                             en: 'Magento 2 themes and custom modules',
                             ru: 'Темы и собственные модули Magento 2',
-                            uk: 'Теми й власні модулі Magento 2'
+                            uk: 'Теми й власні модулі Magento 2',
+                            he: 'ערכות עיצוב ומודולים מותאמים אישית ל-Magento\u00a02'
                         }
                     ],
                     [
                         {
                             en: 'Dependency injection (DI), plugins, ViewModels',
                             ru: 'Внедрение зависимостей (DI), плагины, ViewModels',
-                            uk: 'Впровадження залежностей (DI), плагіни, ViewModels'
+                            uk: 'Впровадження залежностей (DI), плагіни, ViewModels',
+                            he: 'הזרקת תלויות (DI), תוספים, ViewModels'
                         }
                     ],
                     [
                         {
                             en: 'XML layouts, theme inheritance and fallback',
                             ru: 'XML-макеты, наследование тем и механизм fallback',
-                            uk: 'XML-макети, успадкування тем і механізм fallback'
+                            uk: 'XML-макети, успадкування тем і механізм fallback',
+                            he: 'פריסות XML, הורשת ערכות עיצוב ומנגנון fallback'
                         }
                     ],
                     [{ default: 'Magento UI library' }, { default: 'Blank' }, { default: 'Luma' }],
@@ -35,14 +39,16 @@ const data = {
                         {
                             en: 'Page Builder, widgets, UI components and email templates',
                             ru: 'Page Builder, виджеты, компоненты интерфейса и шаблоны писем',
-                            uk: 'Page Builder, віджети, компоненти інтерфейсу та шаблони листів'
+                            uk: 'Page Builder, віджети, компоненти інтерфейсу та шаблони листів',
+                            he: 'Page Builder, וידג׳טים, רכיבי ממשק ותבניות דוא״ל'
                         }
                     ],
                     [
                         {
                             en: 'Checkout customization and extension integration',
                             ru: 'Доработка чекаута и интеграция расширений',
-                            uk: 'Доопрацювання чекауту та інтеграція розширень'
+                            uk: 'Доопрацювання чекауту та інтеграція розширень',
+                            he: 'התאמת תהליך השלמת ההזמנה ושילוב הרחבות'
                         }
                     ],
                     [{ default: 'Mirasvit' }, { default: 'Amasty' }, { default: 'Ubertheme' }],
@@ -51,7 +57,8 @@ const data = {
                         {
                             en: 'JavaScript mixins',
                             ru: 'Миксины JavaScript',
-                            uk: 'Міксини JavaScript'
+                            uk: 'Міксини JavaScript',
+                            he: 'מיקסינים ב-JavaScript'
                         }
                     ]
                 ]
@@ -64,7 +71,8 @@ const data = {
                         {
                             en: 'Compatibility modules and Luma-to-Hyvä migrations',
                             ru: 'Модули совместимости и переход с Luma на Hyvä',
-                            uk: 'Модулі сумісності й перехід із Luma на Hyvä'
+                            uk: 'Модулі сумісності й перехід із Luma на Hyvä',
+                            he: 'מודולי תאימות ומעבר מ-Luma ל-Hyvä'
                         }
                     ],
                     [{ default: 'Alpine.js' }, { default: 'Tailwind CSS' }, { default: 'Magewire' }]
@@ -74,7 +82,8 @@ const data = {
                 title: {
                     en: 'Programming languages',
                     ru: 'Языки программирования',
-                    uk: 'Мови програмування'
+                    uk: 'Мови програмування',
+                    he: 'שפות תכנות'
                 },
                 list: [[{ default: 'PHP' }, { default: 'JavaScript (ES6+)' }, { default: 'TypeScript' }]]
             },
@@ -82,7 +91,8 @@ const data = {
                 title: {
                     en: 'Backend engineering',
                     ru: 'Серверная разработка',
-                    uk: 'Серверна розробка'
+                    uk: 'Серверна розробка',
+                    he: 'פיתוח צד שרת'
                 },
                 list: [
                     [{ default: 'REST API' }, { default: 'Node.js' }, { default: 'MySQL' }, { default: 'PHP DOM' }],
@@ -90,7 +100,8 @@ const data = {
                         {
                             en: 'Object-oriented programming (OOP) and business logic',
                             ru: 'Объектно-ориентированное программирование (ООП) и бизнес-логика',
-                            uk: 'Об’єктно-орієнтоване програмування (ООП) і бізнес-логіка'
+                            uk: 'Об’єктно-орієнтоване програмування (ООП) і бізнес-логіка',
+                            he: 'תכנות מונחה עצמים (OOP) ולוגיקה עסקית'
                         }
                     ]
                 ]
@@ -99,21 +110,24 @@ const data = {
                 title: {
                     en: 'Architecture and code quality',
                     ru: 'Архитектура и качество кода',
-                    uk: 'Архітектура та якість коду'
+                    uk: 'Архітектура та якість коду',
+                    he: 'ארכיטקטורה ואיכות קוד'
                 },
                 list: [
                     [
                         {
                             en: 'Modular architecture and reusable components',
                             ru: 'Модульная архитектура и переиспользуемые компоненты',
-                            uk: 'Модульна архітектура й повторне використання компонентів'
+                            uk: 'Модульна архітектура й повторне використання компонентів',
+                            he: 'ארכיטקטורה מודולרית ורכיבים לשימוש חוזר'
                         }
                     ],
                     [
                         {
                             en: 'Code review, debugging and regression checks',
                             ru: 'Ревью кода, отладка и проверки на регрессии',
-                            uk: 'Рев’ю коду, налагодження та перевірки на регресії'
+                            uk: 'Рев’ю коду, налагодження та перевірки на регресії',
+                            he: 'סקירת קוד, איתור תקלות ובדיקות רגרסיה'
                         }
                     ]
                 ]
@@ -122,7 +136,8 @@ const data = {
                 title: {
                     en: 'Performance engineering',
                     ru: 'Оптимизация производительности',
-                    uk: 'Оптимізація продуктивності'
+                    uk: 'Оптимізація продуктивності',
+                    he: 'אופטימיזציה של ביצועים'
                 },
                 list: [
                     [{ default: 'Core Web Vitals' }, { default: 'Lighthouse' }],
@@ -131,7 +146,8 @@ const data = {
                         {
                             en: 'Rendering optimization and legacy frontend refactoring',
                             ru: 'Оптимизация отрисовки и рефакторинг устаревшего фронтенда',
-                            uk: 'Оптимізація відображення сторінок і рефакторинг застарілого фронтенду'
+                            uk: 'Оптимізація відображення сторінок і рефакторинг застарілого фронтенду',
+                            he: 'אופטימיזציה של הרינדור ורפקטורינג של קוד צד לקוח מיושן'
                         }
                     ]
                 ]
@@ -140,36 +156,43 @@ const data = {
                 title: {
                     en: 'Frontend and CMS',
                     ru: 'Фронтенд и CMS',
-                    uk: 'Фронтенд і CMS'
+                    uk: 'Фронтенд і CMS',
+                    he: 'פיתוח צד לקוח ומערכות CMS'
                 },
                 list: [
                     [{ default: 'React.js' }, { default: 'Next.js' }, { default: 'Vue.js' }],
                     [{ default: 'WordPress' }, { default: 'WooCommerce' }],
                     [{ default: 'jQuery' }, { default: 'Knockout.js' }],
-                    [{ en: 'Semantic HTML', ru: 'Семантический HTML', uk: 'Семантичний HTML' }, { default: 'CSS' }]
+                    [
+                        { en: 'Semantic HTML', ru: 'Семантический HTML', uk: 'Семантичний HTML', he: 'HTML סמנטי' },
+                        { default: 'CSS' }
+                    ]
                 ]
             },
             {
                 title: {
                     en: 'UI and accessibility',
                     ru: 'Интерфейсы и доступность',
-                    uk: 'Інтерфейси й доступність'
+                    uk: 'Інтерфейси й доступність',
+                    he: 'ממשקי משתמש ונגישות'
                 },
                 list: [
                     [
                         {
                             en: 'Responsive layouts and web accessibility (WCAG)',
                             ru: 'Адаптивная вёрстка и веб-доступность (WCAG)',
-                            uk: 'Адаптивна верстка й вебдоступність (WCAG)'
+                            uk: 'Адаптивна верстка й вебдоступність (WCAG)',
+                            he: 'פריסות רספונסיביות ונגישות אתרים (WCAG)'
                         }
                     ],
                     [
                         { default: 'SVG' },
-                        { en: 'Icon fonts', ru: 'Иконочные шрифты', uk: 'Іконкові шрифти' },
+                        { en: 'Icon fonts', ru: 'Иконочные шрифты', uk: 'Іконкові шрифти', he: 'גופני אייקונים' },
                         {
                             en: 'RTL layouts',
                             ru: 'Интерфейсы с письмом справа налево (RTL)',
-                            uk: 'Інтерфейси з письмом справа наліво (RTL)'
+                            uk: 'Інтерфейси з письмом справа наліво (RTL)',
+                            he: 'פריסות מימין לשמאל (RTL)'
                         }
                     ]
                 ]
@@ -178,7 +201,8 @@ const data = {
                 title: {
                     en: 'AI-assisted engineering',
                     ru: 'Разработка с поддержкой ИИ',
-                    uk: 'Розробка за підтримки ШІ'
+                    uk: 'Розробка за підтримки ШІ',
+                    he: 'פיתוח בסיוע בינה מלאכותית'
                 },
                 list: [
                     [{ default: 'Codex' }, { default: 'Model Context Protocol (MCP)' }],
@@ -186,7 +210,8 @@ const data = {
                         {
                             en: 'AI-assisted planning, refactoring and code analysis',
                             ru: 'Планирование, рефакторинг и анализ кода с помощью ИИ',
-                            uk: 'Планування, рефакторинг і аналіз коду за допомогою ШІ'
+                            uk: 'Планування, рефакторинг і аналіз коду за допомогою ШІ',
+                            he: 'תכנון, רפקטורינג וניתוח קוד בסיוע בינה מלאכותית'
                         }
                     ]
                 ]
@@ -195,7 +220,8 @@ const data = {
                 title: {
                     en: 'Development and build tools',
                     ru: 'Инструменты разработки и сборки',
-                    uk: 'Інструменти розробки та збирання'
+                    uk: 'Інструменти розробки та збирання',
+                    he: 'כלי פיתוח ובנייה'
                 },
                 list: [
                     [{ default: 'Git' }, { default: 'GitHub Actions (CI/CD)' }],

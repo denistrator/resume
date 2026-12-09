@@ -8,9 +8,9 @@
         <li class="employment-item">
             <h3 class="employment-title" data-i18n="employment.items.{{@index}}.title">{{{title.en}}}</h3>
             <span class="employment-date">
-                <time datetime="{{startDate}}"{{#if startDateLabel}} data-i18n="employment.items.{{@index}}.startDateLabel"{{/if}}>{{#if startDateLabel}}{{startDateLabel.en}}{{else}}{{startDate}}{{/if}}</time>
+                <time dir="auto" datetime="{{startDate}}"{{#if startDateLabel}} data-i18n="employment.items.{{@index}}.startDateLabel"{{/if}}>{{#if startDateLabel}}{{startDateLabel.en}}{{else}}{{startDate}}{{/if}}</time>
                 {{#if endDate}}
-                — <time datetime="{{endDate}}"{{#if endDateLabel}} data-i18n="employment.items.{{@index}}.endDateLabel"{{/if}}>{{#if endDateLabel}}{{endDateLabel.en}}{{else}}{{endDate}}{{/if}}</time>
+                — <time dir="auto" datetime="{{endDate}}"{{#if endDateLabel}} data-i18n="employment.items.{{@index}}.endDateLabel"{{/if}}>{{#if endDateLabel}}{{endDateLabel.en}}{{else}}{{endDate}}{{/if}}</time>
                 {{else}}
                 — <span data-i18n="employment.items.{{@index}}.present">{{present.en}}</span>
                 {{/if}}

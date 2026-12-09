@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const readComponentData = require('./helpers/read-component-data');
 
-const LANGS = ['en', 'ru', 'uk'];
+const LANGS = ['en', 'ru', 'uk', 'he'];
 const componentsDir = path.resolve(process.cwd(), 'markup/components');
 
 function expandDefaults(obj) {

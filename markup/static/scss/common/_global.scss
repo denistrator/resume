@@ -55,8 +55,9 @@ img {
 
     &:focus {
         position: fixed;
-        inset-block-start: 0;
-        inset-inline-start: 0;
+        // Allow room for the 2px outline and its 2px offset at the viewport edges.
+        inset-block-start: 6px;
+        inset-inline-start: 6px;
         z-index: 1000;
         width: auto;
         height: auto;
@@ -86,6 +87,15 @@ button {
 }
 
 @media print {
+    // Chromium offsets a scaled RTL page box. Keep the page content RTL within LTR pagination.
+    html[dir="rtl"] {
+        direction: ltr;
+
+        .page {
+            direction: rtl;
+        }
+    }
+
     body {
         background: none !important;
         line-height: 1.5;

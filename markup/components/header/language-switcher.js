@@ -1,6 +1,6 @@
 (() => {
     const STORAGE_KEY = 'preferred-lang';
-    const LANGS = ['en', 'ru', 'uk'];
+    const LANGS = ['en', 'ru', 'uk', 'he'];
     const DEFAULT_LANG = 'en';
 
     let translations = null;
@@ -101,8 +101,13 @@
         });
 
         document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
         currentLang = lang;
-        localStorage.setItem(STORAGE_KEY, lang);
+        try {
+            localStorage.setItem(STORAGE_KEY, lang);
+        } catch {
+            // Apply the current language even when storage is unavailable.
+        }
 
         const langText = toggle.querySelector('.lang-toggle-text');
 
@@ -143,8 +148,7 @@
         switchLanguage(next);
     });
 
-    /** @type {string|null} Language set by inline pre-init script via data-pending-lang attribute */
-    const savedLang = document.documentElement.getAttribute('data-pending-lang') || localStorage.getItem(STORAGE_KEY);
+    const savedLang = document.documentElement.getAttribute('data-pending-lang');
 
     if (savedLang && LANGS.includes(savedLang) && savedLang !== DEFAULT_LANG) {
         loadTranslations().then(() => {

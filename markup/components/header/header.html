@@ -7,7 +7,7 @@
                 <span data-i18n="header.surname">{{t 'header.surname'}}</span>
             </h1>
             <p class="header-pos" data-i18n="header.role">{{t 'header.role'}}</p>
-            <p class="header-stack" data-i18n="header.stack">{{t 'header.stack'}}</p>
+            <p class="header-stack"><bdi dir="ltr" data-i18n="header.stack">{{t 'header.stack'}}</bdi></p>
             <p class="header-location">
                 {{PhosphorIcon iconName="map-pin" iconWidth="18" iconHeight="18"}}
                 <span data-i18n="header.locationText">{{t 'header.locationText'}}</span>
@@ -18,7 +18,7 @@
                 <li class="header-links-item header-links-item--contact">
                     <a href="mailto:{{header.email}}" class="header-link" data-i18n-attr="aria-label:header.emailAria" aria-label="{{t 'header.emailAria'}}">
                         {{PhosphorIcon iconName="envelope" className="header-icon" iconWidth="24" iconHeight="24"}}
-                        <span class="header-link-text"><span class="only-print">e-mail: </span>{{header.email}}</span>
+                        <span class="header-link-text"><span class="only-print"><span data-i18n="header.printEmailLabel">{{t 'header.printEmailLabel'}}</span>: </span><bdi dir="ltr">{{header.email}}</bdi></span>
                     </a>
                     <button type="button" class="copy-contact-btn no-print only-js" data-copy-value="{{header.email}}"
                             data-i18n-attr="aria-label:header.copyEmailAria;data-copy-success:header.emailCopied"
@@ -29,7 +29,7 @@
                 <li class="header-links-item header-links-item--contact">
                     <a href="{{header.links.phone}}" class="header-link" data-i18n-attr="aria-label:header.phoneLabel" aria-label="{{t 'header.phoneLabel'}}">
                         {{PhosphorIcon iconName="phone" className="header-icon" iconWidth="24" iconHeight="24"}}
-                        <span class="header-link-text"><span class="only-print"><span data-i18n="header.phoneLabel">{{t 'header.phoneLabel'}}</span>: </span>{{header.phone}}</span>
+                        <span class="header-link-text"><span class="only-print"><span data-i18n="header.phoneLabel">{{t 'header.phoneLabel'}}</span>: </span><bdi dir="ltr">{{header.phone}}</bdi></span>
                     </a>
                     <button type="button" class="copy-contact-btn no-print only-js" data-copy-value="{{header.phone}}"
                             data-i18n-attr="aria-label:header.copyPhoneAria;data-copy-success:header.phoneCopied"
@@ -41,14 +41,14 @@
                     <a href="{{header.links.github}}" target="_blank" class="header-link" rel="noopener" data-i18n-attr="aria-label:header.githubAria" aria-label="{{t 'header.githubAria'}}">
                         {{PhosphorIcon iconName="github-logo" className="header-icon" iconWidth="24" iconHeight="24"}}
                         <span class="label" data-i18n="header.githubLabel">{{t 'header.githubLabel'}}</span>
-                        <span class="header-link-text only-print">github.com/denistrator</span>
+                        <span class="header-link-text only-print" dir="ltr">github.com/denistrator</span>
                     </a>
                 </li>
                 <li class="header-links-item">
                     <a href="{{header.links.linkedin}}" target="_blank" class="header-link" rel="noopener" data-i18n-attr="aria-label:header.linkedinAria" aria-label="{{t 'header.linkedinAria'}}">
                         {{PhosphorIcon iconName="linkedin-logo" className="header-icon" iconWidth="24" iconHeight="24"}}
                         <span class="label" data-i18n="header.linkedinLabel">{{t 'header.linkedinLabel'}}</span>
-                        <span class="header-link-text only-print">linkedin.com/in/denistrator</span>
+                        <span class="header-link-text only-print" dir="ltr">linkedin.com/in/denistrator</span>
                     </a>
                 </li>
                 <li class="header-links-item no-print">
@@ -66,7 +66,7 @@
                 <li class="header-links-item only-print">
                     <a href="{{resumeCanonical}}" class="header-link">
                         {{PhosphorIcon iconName="link" className="header-icon" iconWidth="24" iconHeight="24"}}
-                        <span class="header-link-text">{{resumeCanonicalLabel}}</span>
+                        <span class="header-link-text" dir="ltr">{{resumeCanonicalLabel}}</span>
                     </a>
                 </li>
                 <li class="header-links-item no-print">

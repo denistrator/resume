@@ -17,13 +17,13 @@
                 {{#each list}}
                 <li class="skills-item">
                     {{#each this}}
-                    <span class="skills-skill" data-i18n="hardSkills.groups.{{@../../index}}.list.{{@../index}}.{{@index}}">
+                    <span class="skills-skill"><bdi data-i18n="hardSkills.groups.{{@../../index}}.list.{{@../index}}.{{@index}}">
                                 {{#if default}}
                                     {{{default}}}
                                 {{else}}
                                     {{{en}}}
                                 {{/if}}
-                            </span>
+                            </bdi></span>
                     {{/each}}
                 </li>
                 {{/each}}

@@ -54,19 +54,19 @@ The local package manifest intentionally does not contain the full TARS toolchai
 
 ### Resume content and translations
 
-Edit `markup/components/<component>/data/data.js`. Add English, Russian and Ukrainian values
+Edit `markup/components/<component>/data/data.js`. Add English, Russian, Ukrainian, and Hebrew values
 or a sole `default` value for content shared across languages. Keep the component root key
 identical to its folder. Follow [the localization guide](i18n-pattern.md), including the camelCase
 runtime namespace for a hyphenated folder. Keep template array positions and translation keys
 aligned. Follow the [resume content guide](resume-content.md) for wording and the approved scope
 of experience claims.
-Production exports all three downloadable PDFs from the staged site using Chromium.
-It prints A4 with 10 mm margins at 95% scale for English and 92% for Russian and Ukrainian.
+Production exports all four downloadable PDFs from the staged site using Chromium.
+It prints A4 with 10 mm margins at 95% scale for English and 92% for Russian, Ukrainian, and Hebrew.
 Run `tars run generate-pdfs` to regenerate PDFs from an existing `builds/` directory,
 or pass another built directory with `tars run generate-pdfs --flags "--directory path/to/site"`.
 For paths containing spaces, use `RESUME_PDF_DIRECTORY="/path/to/built site" tars run generate-pdfs`.
 The generator reports missing or empty translations by locale and key before writing PDFs.
-It checks both `data-i18n` content and `data-i18n-attr` attributes in the built page across all three locales.
+It checks both `data-i18n` content and `data-i18n-attr` attributes in the built page across all four locales.
 Source PDFs provide development download links. Production replaces their staged copies.
 Check the exported layout, text extraction, links, and localized content when changing print styles.
 
@@ -82,7 +82,7 @@ is automatically included by the concat workflow; do not wire it through the ina
 `markup/static/js/main.js` entry. Use a self-contained IIFE with DOM guards and explicit event handling.
 
 After adding a localized component, run `tars run build-dev`. Check that the new namespace appears
-under `en`, `ru`, and `uk` in `dev/translations.json`, then verify the text and translated
+under `en`, `ru`, `uk`, and `he` in `dev/translations.json`, then verify the text and translated
 attributes by cycling languages on the page.
 
 Preserve localization attributes, semantic structure, ARIA state, keyboard behavior,
@@ -148,12 +148,14 @@ DISABLE_NOTIFIER=1 tars build --min
 Read the full task log as well as the exit status. Several streams use error handlers that
 can finish without failing the process. Confirm `builds/index.html`, `builds/translations.json`,
 referenced JavaScript, embedded CSS and required assets exist. Search HTML for missing-translation
-markers and unexpanded TARS/Handlebars tokens. Check all three PDF downloads are present.
+markers and unexpanded TARS/Handlebars tokens. Check all four PDF downloads are present.
 `build-dev` alone does not exercise the public-repository gate, ATS gate, or production inlining.
 
 For interactive/style changes, serve output over HTTP and check:
 
-- Initial English render and fresh loads with saved Russian/Ukrainian preferences.
+- Initial English render and fresh loads with saved Russian, Ukrainian, and Hebrew preferences.
+- Hebrew direction and mirrored layout at narrow and wide widths, including contact details,
+  dates, keyboard focus, and the Hebrew print view.
 - Full language cycle, translated attributes/title, root `lang` and PDF link suffixes.
 - System/Light/Dark appearance selection, persisted explicit choices and live system preference behavior.
 - AAA text contrast and focus indicator area/visibility in both themes and hover/selected/feedback states;
@@ -186,7 +188,7 @@ with its own separators.
 
 All production builds regenerate the PDFs, then check the new staged English PDF with the live ResumeATS checker before copying
 files to `builds/`. The check runs without a job description. The checker uses English headings and
-action verbs, so Russian and Ukrainian PDFs still use the separate localization and extraction
+action verbs, so Russian, Ukrainian, and Hebrew PDFs use the separate localization and extraction
 checks. The development build does not run the gate.
 
 `tars run check-ats --flags "--min"` runs the production build and scores its fresh English export.
@@ -203,16 +205,16 @@ uses the optional AI review. See [ResumeATS](https://resumeats.io/) and its
 
 ### PDF and ATS regression checks
 
-- In a temporary copy of `builds/`, record the three PDF checksums. Remove
+- In a temporary copy of `builds/`, record the four PDF checksums. Remove
   `uk.header.summary` from the copied `translations.json` and run
   `RESUME_PDF_DIRECTORY="$fixture" tars run generate-pdfs`, where `$fixture` points to the copy.
-  The task log should report `uk: header.summary` and all three checksums should match.
+  The task log should report `uk: header.summary` and all four checksums should match.
   Repeat with `ru.header.contactNavAria` to exercise an attribute-only translation.
   Restore the catalog, regenerate the PDFs, and compare the extracted Russian and Ukrainian
   summaries with the catalog after accounting for line breaks.
 - Run `tars run check-ats-pdf` without a path. The task should report that a PDF is required.
   Pass the fresh English export explicitly and verify the filename and score in the log.
-- Run `node tars/run-task.js build --min` on the complete resume. Expect three fresh PDFs, an
+- Run `node tars/run-task.js build --min` on the complete resume. Expect four fresh PDFs, an
   English score of 100/100, and exit status 0. In a disposable checkout, omit Education from
   the page while keeping the source PDF intact. Repeat the CI command and expect a
   missing-Education finding, exit status 1, and no new production output. This probe
@@ -226,7 +228,7 @@ uses the optional AI review. See [ResumeATS](https://resumeats.io/) and its
 | BrowserSync never starts | Use `--lr`; check port override and port 3004 availability |
 | Translation JSON changes but initial English HTML stays old in watch mode | Handlebars helper caches JSON; restart the dev process or use a fresh one-shot build |
 | `[missing: ...]` / `[missing lang: ...]` in HTML | Data root/schema, key casing and translation-task ordering |
-| Page remains hidden | Check the `.js` visibility rule and five-second inline fallback in language-pre-init; storage errors should reveal immediately, while pending ru/uk startup reveals after the timer |
+| Page remains hidden | Check the `.js` visibility rule and five-second inline fallback in language-pre-init; storage errors should reveal immediately, while pending non-English startup reveals after the timer |
 | Translation differs after switching | Runtime escapes HTML except `<br>`; initial `SafeString`/triple-brace rendering differs |
 | Public-repository check reports old content | It reads indexed blobs, not unstaged edits; inspect staging intentionally |
 | Successful command but missing output | Look for swallowed task errors and inspect artifacts directly |

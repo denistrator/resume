@@ -1,7 +1,7 @@
 # Resume content and profile maintenance
 
 Edit localized component data for website and discovery content. After content changes, refresh
-the three downloadable PDFs and verify the generated representations. See
+the four downloadable PDFs and verify the generated representations. See
 [Development](development.md), [Localization](i18n-pattern.md), and [SEO](seo.md).
 
 ## Editorial decisions
@@ -57,7 +57,7 @@ skills-only claims distinguishable.
   time fell 40%. The 50% AI-assisted time reduction covers planning, development, and review together.
 - Check the exported PDFs for selectable text, single-column reading order, dates, and contact links.
   Inspect first-page extraction to see whether the full name and each contact value read clearly.
-  Compare the three PDFs with their website locales and verify the discovery output after copy changes.
+  Compare the four PDFs with their website locales and verify the discovery output after copy changes.
   See the [PDF and ATS regression checks](development.md#pdf-and-ats-regression-checks).
 
 The English ResumeATS audit improved from 73/100 to 100/100. The final audit recognized the

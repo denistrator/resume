@@ -5,8 +5,8 @@
 [GitHub Pages](https://denistrator.github.io/resume/) is the canonical resume. The
 [Cloudflare Pages mirror](https://resume-56q.pages.dev/) remains available. Both
 deployments publish the same initial HTML with the GitHub Pages canonical link, Open
-Graph URL and ProfilePage URL. The sitemap contains one URL because English, Russian
-and Ukrainian are views of the same page selected with a browser preference.
+Graph URL and ProfilePage URL. The sitemap contains one URL because English, Russian, Ukrainian, and Hebrew
+are views of the same page selected with a browser preference.
 
 The head partial renders Open Graph and Twitter card metadata with the existing
 English title and description and the 512 × 512 resume icon. The `ProfilePage` and its

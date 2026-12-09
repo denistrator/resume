@@ -13,7 +13,7 @@
         try {
             const saved = localStorage.getItem('preferred-lang');
 
-            if (['ru', 'uk'].includes(saved)) {
+            if (['ru', 'uk', 'he'].includes(saved)) {
                 html.setAttribute('data-pending-lang', saved);
                 setTimeout(() => {
                     fallback();

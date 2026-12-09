@@ -49,6 +49,13 @@
             font-size: 70%;
             font-variant-numeric: tabular-nums;
             color: var(--color-text-muted);
+            direction: ltr;
+            unicode-bidi: isolate;
+            text-align: start;
+
+            [dir="rtl"] & {
+                text-align: end;
+            }
         }
 
         @media print {
