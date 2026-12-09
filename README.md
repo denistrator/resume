@@ -24,7 +24,7 @@ No application server or database is required to host the output.
 
 ## Local development
 
-Use Node.js **20 or newer**. The deployment workflow uses Node 20.
+Use Node.js **22.19 or newer**. The deployment workflow uses Node 22.
 Run the following commands from the repository root:
 
 ```bash

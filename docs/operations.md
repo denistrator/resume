@@ -6,10 +6,12 @@
 Despite its GitHub Pages title, the single deploy job publishes to both Cloudflare Pages and
 GitHub Pages, in sequence:
 
-1. Check out the repository and set up Node 20.
+1. Check out the repository and set up Node 22.19 or later.
 2. Install local dependencies with `npm ci`.
 3. Install headless Chromium and global TARS-CLI.
-4. Run `node tars/run-task.js build --min`. The [ResumeATS gate](development.md#resumeats-gate) must pass before either deployment.
+4. Run `node tars/run-task.js build --min`, then `npm run check:lighthouse`. Both the
+   [ResumeATS gate](development.md#resumeats-gate) and the
+   [Lighthouse gate](development.md#lighthouse-release-gate) must pass before either deployment.
 5. Deploy `builds/` through `cloudflare/wrangler-action@v4`.
 6. Configure GitHub Pages, upload `builds/` and deploy the uploaded artifact.
 

@@ -17,7 +17,7 @@ and project-specific docs take precedence. Keep both root READMEs aligned when c
 
 ## Setup and commands
 
-Use Node >=20 (`package.json`); deployment CI uses Node 20. Install local dependencies
+Use Node >=22.19 (`package.json`); deployment CI uses Node 22. Install local dependencies
 with `npm ci` and install TARS-CLI separately if missing (`npm install -g tars-cli --ignore-scripts`,
 as in CI). Many builder dependencies come from TARS-CLI rather than this package's manifest.
 Do not run `tars init` on this already initialized checkout for routine development.
@@ -33,6 +33,7 @@ tars build --silent            # production build with ordinary CSS/JS reference
 tars build --release           # minified CSS/JS with random build hash in filenames
 tars run check-public-repository
 tars run check-ats --flags "--min"  # build, regenerate PDFs and check the English export
+npm run check:lighthouse           # audit an existing minified production build
 ```
 
 `npx --no-install gulp <task>` only works if all required builder packages are locally

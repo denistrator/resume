@@ -8,7 +8,8 @@
       "!markup/components/_template",
       "markup/static/js/**/*.js",
       "tars/user-tasks/**/*.js",
-      "tars/run-task.js"
+      "tars/run-task.js",
+      "scripts/check-lighthouse.js"
     ]
   },
   "formatter": {

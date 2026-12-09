@@ -5,7 +5,7 @@
   "main": "gulpfile.js",
   "directories": {},
   "engines": {
-    "node": ">=20"
+    "node": ">=22.19"
   },
   "dependencies": {
     "@babel/core": "^7.12.10",
@@ -16,6 +16,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
+    "@lhci/cli": "0.16.1",
     "@phosphor-icons/core": "2.1.1",
     "gulp": "^4.0.2",
     "gulp-htmlmin": "^3.0.0",
@@ -27,7 +28,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "check": "biome check .",
     "lint": "biome lint .",
-    "format": "biome format --write ."
+    "format": "biome format --write .",
+    "check:lighthouse": "node scripts/check-lighthouse.js"
   },
   "author": "Denis Belevtsov",
   "license": "ISC"

@@ -32,13 +32,13 @@ jobs:
             -   name: Setup Node.js
                 uses: actions/setup-node@v4
                 with:
-                    node-version: 20
+                    node-version: 22
 
             -   name: Install dependencies
                 run: npm ci
 
-            -   name: Install Chromium for ResumeATS
-                run: npx playwright install --with-deps --only-shell chromium
+            -   name: Install Chromium for ResumeATS and Lighthouse
+                run: npx playwright install --with-deps chromium
 
             -   name: Install TARS CLI
                 run: npm install -g tars-cli --ignore-scripts
@@ -48,6 +48,23 @@ jobs:
                     node tars/run-task.js build --min
                     test -s builds/static/css/main.min.css
                     test -s builds/static/css/404.min.css
+
+            -   name: Check Lighthouse scores
+                id: lighthouse
+                run: npm run check:lighthouse
+                timeout-minutes: 15
+                env:
+                    # Ubuntu's AppArmor policy blocks Chrome for Testing's sandbox on this runner.
+                    LIGHTHOUSE_CHROME_NO_SANDBOX: '1'
+
+            -   name: Upload Lighthouse reports
+                if: ${{ !cancelled() && (steps.lighthouse.outcome == 'success' || steps.lighthouse.outcome == 'failure') }}
+                uses: actions/upload-artifact@v4
+                with:
+                    name: lighthouse-reports
+                    path: .lighthouse-reports/
+                    include-hidden-files: true
+                    retention-days: 7
 
             -   name: Deploy to Cloudflare Pages
                 uses: cloudflare/wrangler-action@v4

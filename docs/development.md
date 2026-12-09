@@ -2,8 +2,8 @@
 
 ## Prerequisites and setup
 
-Run commands from the repository root. `package.json` requires Node >=20; the deployment workflow
-uses Node 20. `package-lock.json` is checked in, so use `npm ci` for a locked local install.
+Run commands from the repository root. `package.json` requires Node >=22.19; the deployment workflow
+uses Node 22. `package-lock.json` is checked in, so use `npm ci` for a locked local install.
 The builder additionally relies on TARS-CLI to supply packages missing from the local manifest.
 
 ```bash
@@ -259,3 +259,41 @@ uses the optional AI review. See [ResumeATS](https://resumeats.io/) and its
 | Successful command but missing output | Look for swallowed task errors and inspect artifacts directly |
 
 See [operations and limitations](operations.md) for the precise boundaries of these behaviors.
+
+## Lighthouse release gate
+
+Build the production artifact, then audit it with the browser pinned by Playwright.
+
+```sh
+npx playwright install chromium
+node tars/run-task.js build --min
+npm run check:lighthouse
+```
+
+The command serves separate loopback origins for the root and `/resume/` mounts.
+Lighthouse CI runs three serial navigations per mount and device profile. Every
+run must score 100/100 in Performance, Accessibility, Best Practices and SEO.
+The Agentic Browsing fraction must include passing accessibility-tree and layout
+stability audits on both mounts. The root mount also requires a passing `llms.txt`
+audit. All other applicable, scored Agentic audits must pass.
+
+GitHub Pages currently serves `/resume/llms.txt` but returns 404 at the origin-root
+`/llms.txt` Lighthouse requests. That audit is inapplicable on the project mount,
+so the expected fractions are 3/3 at `/` and 2/2 at `/resume/`. The local server
+preserves this distinction. Artifact checks do not measure production latency or
+host headers. Keep the live SEO, RTL and manual accessibility checks.
+
+Local runs keep HTML and JSON under `.lighthouse-reports/`. The deploy workflow
+runs the same command before either host publishes and retains reports for seven
+days, even on a score failure. Compare the individual audits and device profiles
+in the report when diagnosing a failure.
+
+Run `npm run check:lighthouse -- --clean` when no audit is running. It removes
+local report directories older than seven days and keeps the newest run and the
+newest run without a recorded pass, including failed or interrupted audits.
+
+When updating Lighthouse or Chromium, verify all 12 runs with the pinned browser.
+In a disposable report fixture, check that a 99/100 category score, a failed
+Agentic audit, and a missing required audit each fail the gate. Verify the
+workflow on a hosted runner and confirm a deliberate failure skips both
+deployments while still uploading the reports.

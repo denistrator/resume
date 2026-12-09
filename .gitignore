@@ -18,3 +18,5 @@ phantomjsdriver.log
 .vscode
 builds
 /.build-staging/
+
+/.lighthouse-reports/
