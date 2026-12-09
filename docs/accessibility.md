@@ -36,18 +36,19 @@ The palette checks below verify settled states. Hover width
 effects retain their separate reduced-motion handling.
 
 Links/buttons use 2px outlines with a 3px offset; header links override the offset to -2px.
-The TOEFL disclosure uses 2px with a 2px offset. The current 40×40px appearance button has
-a 2px inset ring: even before rounded corners its area is 304px², below the 320px² reference
-for a 2px perimeter. Earlier 3px container-outline measurements do not describe this layout.
+The TOEFL disclosure uses 2px with a 2px offset. Both header pickers use a 2px
+outline with a 4px offset around the active control. The compact select transfers
+that visible indicator to its icon face.
 
-The icon-only System → Light → Dark cycling button shows the current preference’s Phosphor
-icon. Its translated purpose, current preference and next-action text stay visually hidden
-and form the accessible name. It is controlled in
-`markup/components/header/reading-mode-toggle.js`. The pre-render partial
-`before-page-content/theme-switcher.html` resolves valid saved light/dark values or the system preference through one function,
-with guarded storage reads, and reuses that function for system changes. Runtime logic initializes the button, guards storage, handles native
-activation and system changes, synchronizes `color-scheme` and theme-color metadata, and
-restores appearance after temporary light printing. Both phases guard storage access. The three-state button does not use `aria-pressed`.
+The icon-only appearance picker displays the icon for the current System, Light or
+Dark preference. Below `30rem` it uses a native select. At `30rem` and wider, a
+menu button exposes a localized name and current selection, and the menu marks the
+selected option with a checkmark and `aria-checked`. The language and appearance
+pickers share keyboard navigation, menu dismissal and focus handoff.
+`before-page-content/theme-switcher.html` applies the stored or system theme before render.
+`header/reading-mode-toggle.js` applies explicit selections, updates `color-scheme`
+and theme-color metadata, and restores appearance after temporary light printing.
+Both theme scripts guard storage access.
 
 ## Verification
 

@@ -102,13 +102,16 @@ If array structure changes, keep nested/parent indices aligned with the generate
    startup stalls. This fallback also works when the main bundle fails to load.
 3. `header/language-switcher.js` initializes from that pending value.
    Valid saved non-English values trigger a fetch of relative `translations.json`.
-4. The script sanitizes and caches the response for the page session, applies a supported
+4. The script caches the parsed catalog for the page session, applies a supported
    saved language if available, then reveals the page. A failed fetch normally reveals English.
-5. Clicking `.lang-toggle` cycles `en → ru → uk → he → en`; translations load on first need.
+5. The header globe icon exposes a native select below `30rem` and a keyboard-operable
+   dropdown from `30rem` up. Both select a language directly without navigating or changing
+   the URL. Their options come from `header.languageOptions`.
 
-Applying a language updates `[data-i18n]` innerHTML, declared attributes, the root `lang` and `dir`,
-`preferred-lang`, the toggle text and the first link containing `Resume-`.
-Its PDF filename is rewritten to `Resume-<language>.pdf` while preserving the prefix/path.
+Applying a language updates `[data-i18n]` text, declared attributes, the root `lang` and `dir`,
+the picker selection and the download link marked with `data-resume-pdf-base`. Explicit
+choices also update `preferred-lang`.
+The relative PDF path uses the template-provided base and a validated language suffix.
 The four source PDFs must therefore stay available with the expected suffixes.
 
 Hebrew sets `dir="rtl"` on the root after its catalog is applied. The English fallback and other
@@ -120,10 +123,12 @@ Print keeps the page content RTL inside an LTR pagination box to avoid clipping 
 scales in Chromium.
 [W3C guidance on document direction](https://www.w3.org/International/questions/qa-html-dir)
 
-The runtime escapes `&`, angle brackets, quotes and apostrophes, then restores only `<br>` tags.
-Initial `SafeString`/triple-brace rendering trusts build input and can render more HTML than the
-runtime allows. Keep translated copy to plain text and supported line breaks when possible.
-Do not treat the runtime sanitizer as protection for executable build data or arbitrary attributes.
+The runtime reads string values from own catalog properties. It writes text and
+template-declared attributes directly and creates DOM line breaks for bare `<br>`
+variants. Other markup in catalog text is displayed literally. Template authors
+control the attribute targets. Use `{{t key plain=true}}` for picker titles,
+attribute values and plain labels so Handlebars escapes the initial render.
+Existing `SafeString` and triple-brace rich text paths trust repository input.
 
 ## Editing and verification
 
@@ -137,5 +142,12 @@ The helper caches JSON once per Node process. Watchers regenerate JSON and recom
 but do not invalidate that cache, so initial helper-rendered strings can stay stale until restart.
 Runtime switching uses the newly generated file after a page reload.
 The inline fallback bounds hidden content to five seconds for saved non-English preferences,
-even if the bundle, control or translation request fails. It does not abort requests: a late
-response can still apply the saved language. Language preference writes are optional when storage is unavailable. See [operations](operations.md).
+even if the bundle or control fails. The runtime shares one in-flight translation request
+and aborts it after five seconds. While loading, the native select shows the requested
+language, so a visitor can change or cancel their selection. The page, desktop checked
+state and PDF link change only when a language applies. If the latest explicit request
+fails, the select returns to the applied language and a visible status announces that
+the visitor can retry. An automatic fallback preserves the saved preference. An explicit
+selection saves the applied language even when it was already displayed. Preference
+writes are optional when storage is unavailable.
+See [operations](operations.md).

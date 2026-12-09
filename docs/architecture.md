@@ -118,9 +118,10 @@ Console/debugger removal is enabled through plugin settings for that minificatio
 | Script | Responsibility and state |
 | --- | --- |
 | `before-page-content/language-pre-init.html` | Reads `preferred-lang`; sets `data-pending-lang` or `data-lang-ready` |
-| `header/language-switcher.js` | Fetches/caches translations, cycles en → ru → uk → he, updates text/attributes, root `lang` and `dir`, preference and PDF URL |
+| `header/language-switcher.js` | Handles direct choices from the native select or wide menu and updates translations, root `lang` and `dir`, preference and PDF URL |
 | `before-page-content/theme-switcher.html` | Pre-render theme resolution with guarded storage, valid light/dark values and system-preference listener |
-| `header/reading-mode-toggle.js` | Runtime System/Light/Dark cycling, guarded storage, system changes, native color-scheme, theme-color metadata and print restoration |
+| `header/header-picker.js` | Shared header picker interaction, including menu positioning, keyboard navigation and breakpoint focus handoff. Emits `pickerchange` with a requested option value |
+| `header/reading-mode-toggle.js` | Appearance selection, guarded storage, system changes, native color-scheme, theme-color metadata and print restoration |
 | `header/copy-contact.js` | Copies the email address or phone number using the Clipboard API and briefly announces success |
 | `languages/languages.js` | Opens TOEFL details, closes on outside click/Escape and updates ARIA state |
 

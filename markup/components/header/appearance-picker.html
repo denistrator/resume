@@ -1,0 +1,32 @@
+<li class="header-links-item header-picker appearance-picker no-print only-js">
+    <div class="header-picker-compact">
+        <select class="header-picker-select" aria-label="{{t 'header.appearanceLabel' plain=true}}" data-i18n-attr="aria-label:header.appearanceLabel">
+            {{#each header.appearanceOptions}}
+            <option value="{{code}}" data-i18n="{{label}}"{{#if isDefault}} selected{{/if}}>{{t label plain=true}}</option>
+            {{/each}}
+        </select>
+        <span class="header-picker-face header-link" aria-hidden="true">
+            {{> header/appearance-picker-icons}}
+        </span>
+    </div>
+    <button type="button" class="header-picker-trigger header-link" aria-label="{{t 'header.appearanceLabel' plain=true}}"
+            title="{{t 'header.appearanceLabel' plain=true}}" data-i18n-attr="aria-label:header.appearanceLabel;title:header.appearanceLabel"
+            aria-describedby="appearance-picker-current" aria-haspopup="menu" aria-expanded="false" aria-controls="appearance-picker-menu">
+        {{> header/appearance-picker-icons}}
+    </button>
+    <span id="appearance-picker-current" class="header-picker-announcement">
+        {{#each header.appearanceOptions}}
+        <span data-appearance-state="{{code}}" data-i18n="{{label}}"{{#unless isDefault}} hidden{{/unless}}>{{t label plain=true}}</span>
+        {{/each}}
+    </span>
+    <div id="appearance-picker-menu" class="header-picker-menu" role="menu"
+         aria-label="{{t 'header.appearanceLabel' plain=true}}" data-i18n-attr="aria-label:header.appearanceLabel" hidden>
+        {{#each header.appearanceOptions}}
+        <button type="button" class="header-picker-option" role="menuitemradio" tabindex="-1"
+                value="{{code}}" aria-checked="{{#if isDefault}}true{{else}}false{{/if}}">
+            <bdi data-i18n="{{label}}">{{t label plain=true}}</bdi>
+            {{PhosphorIcon iconName="check" className="header-picker-check" iconWidth="16" iconHeight="16"}}
+        </button>
+        {{/each}}
+    </div>
+</li>

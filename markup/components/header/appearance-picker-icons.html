@@ -1,0 +1,5 @@
+{{#each header.appearanceOptions}}
+<span data-appearance-state="{{code}}"{{#unless isDefault}} hidden{{/unless}}>
+    {{PhosphorIcon iconName=icon className="header-icon" iconWidth="24" iconHeight="24"}}
+</span>
+{{/each}}

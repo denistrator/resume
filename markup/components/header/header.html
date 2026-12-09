@@ -70,37 +70,16 @@
                     </a>
                 </li>
                 <li class="header-links-item no-print">
-                    <a href="media/{{header.pdfBaseName}}-{{langCode}}.pdf" class="header-link" data-i18n-attr="aria-label:header.pdfAria" aria-label="{{t 'header.pdfAria'}}">
+                    <a href="media/{{header.pdfBaseName}}-{{langCode}}.pdf" data-resume-pdf-base="media/{{header.pdfBaseName}}" class="header-link" data-i18n-attr="aria-label:header.pdfAria" aria-label="{{t 'header.pdfAria'}}">
                         {{PhosphorIcon iconName="file-pdf" className="header-icon" iconWidth="24" iconHeight="24"}}
                         <div class="label" data-i18n="header.pdfLabel">{{t 'header.pdfLabel'}}</div>
                     </a>
                 </li>
-                <li class="header-links-item no-print only-js">
-                    <button type="button" data-appearance-toggle class="reading-mode-toggle header-link">
-                        <span class="appearance-text" data-i18n="header.appearanceLabel">{{t 'header.appearanceLabel'}}</span>
-                        <span data-appearance-state="system">
-                            {{PhosphorIcon iconName="desktop" className="header-icon icon-desktop" iconWidth="24" iconHeight="24"}}
-                            <span class="appearance-text" data-i18n="header.appearanceSystem">{{t 'header.appearanceSystem'}}</span>
-                            <span class="appearance-text" data-i18n="header.appearanceNextLight">{{t 'header.appearanceNextLight'}}</span>
-                        </span>
-                        <span data-appearance-state="light" hidden>
-                            {{PhosphorIcon iconName="sun" className="header-icon icon-sun" iconWidth="24" iconHeight="24"}}
-                            <span class="appearance-text" data-i18n="header.appearanceLight">{{t 'header.appearanceLight'}}</span>
-                            <span class="appearance-text" data-i18n="header.appearanceNextDark">{{t 'header.appearanceNextDark'}}</span>
-                        </span>
-                        <span data-appearance-state="dark" hidden>
-                            {{PhosphorIcon iconName="moon" className="header-icon icon-moon" iconWidth="24" iconHeight="24"}}
-                            <span class="appearance-text" data-i18n="header.appearanceDark">{{t 'header.appearanceDark'}}</span>
-                            <span class="appearance-text" data-i18n="header.appearanceNextSystem">{{t 'header.appearanceNextSystem'}}</span>
-                        </span>
-                    </button>
-                </li>
-                <li class="header-links-item no-print only-js">
-                    <button class="lang-toggle header-link" data-i18n-attr="aria-label:header.langAria" aria-label="{{t 'header.langAria'}}">
-                        <span class="lang-toggle-text">{{langCode}}</span>
-                    </button>
-                </li>
+                {{> header/appearance-picker}}
+                {{> header/language-picker}}
             </ul>
+            <p class="language-picker-status no-print only-js" role="status"
+               data-error="{{t 'header.langLoadError' plain=true}}" data-i18n-attr="data-error:header.langLoadError"></p>
             <span class="copy-contact-status no-print" role="status"></span>
         </nav>
     </div>

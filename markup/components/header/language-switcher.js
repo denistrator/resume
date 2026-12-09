@@ -1,163 +1,150 @@
 (() => {
     const STORAGE_KEY = 'preferred-lang';
-    const LANGS = ['en', 'ru', 'uk', 'he'];
     const DEFAULT_LANG = 'en';
+    const picker = document.querySelector('.language-picker');
 
-    let translations = null;
-    let currentLang = DEFAULT_LANG;
-
-    function revealPage() {
-        document.documentElement.setAttribute('data-lang-ready', '');
-    }
-
-    const toggle = document.querySelector('.lang-toggle');
-
-    if (!toggle) {
+    if (!picker) {
         return;
     }
 
-    function getNestedValue(obj, keyPath) {
-        return keyPath.split('.').reduce((acc, part) => {
-            if (acc && typeof acc === 'object') {
-                return acc[part];
-            }
-            return void 0;
-        }, obj);
+    const html = document.documentElement;
+    const select = picker.querySelector('.header-picker-select');
+    const menuItems = [...picker.querySelectorAll('.header-picker-option')];
+    const currentLabel = picker.querySelector('#language-picker-current');
+    const status = document.querySelector('.language-picker-status');
+    const pdfLink = document.querySelector('[data-resume-pdf-base]');
+
+    let catalog = null;
+    let pendingCatalogRequest = null;
+    let appliedLanguage = DEFAULT_LANG;
+    let latestSelectionId = 0;
+
+    function getOwnValue(object, key) {
+        return object && typeof object === 'object' && Object.hasOwn(object, key) ? object[key] : undefined;
     }
 
-    function sanitize(html) {
-        return html
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;')
-            .replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+    function getTranslation(locale, keyPath) {
+        const value = keyPath.split('.').reduce(getOwnValue, locale);
+        return typeof value === 'string' ? value : undefined;
     }
 
-    function sanitizeStrings(obj) {
-        if (typeof obj === 'string') {
-            return sanitize(obj);
+    function renderText(element, value) {
+        const lines = value.split(/<br\s*\/?>/gi);
+        if (lines.length === 1) {
+            element.textContent = value;
+            return;
         }
-        if (Array.isArray(obj)) {
-            return obj.map(sanitizeStrings);
-        }
-        if (obj && typeof obj === 'object') {
-            const result = {};
-            for (const key of Object.keys(obj)) {
-                result[key] = sanitizeStrings(obj[key]);
-            }
-            return result;
-        }
-        return obj;
+        element.replaceChildren(
+            ...lines.flatMap((line, index) => (index === 0 ? [line] : [document.createElement('br'), line])),
+        );
     }
 
-    async function loadTranslations() {
-        if (translations) {
-            return translations;
-        }
-
+    async function loadCatalog() {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 5000);
         try {
-            const response = await fetch('translations.json');
-            const raw = await response.json();
-            translations = sanitizeStrings(raw);
-            return translations;
+            const response = await fetch('translations.json', { signal: controller.signal });
+            if (!response.ok) {
+                throw new Error(`Translation request returned HTTP ${response.status}.`);
+            }
+            catalog = await response.json();
         } catch (error) {
             console.error('Failed to load translations:', error);
-            return null;
+        } finally {
+            clearTimeout(timeout);
+            pendingCatalogRequest = null;
         }
     }
 
-    function applyTranslations(lang) {
-        if (!translations?.[lang]) {
-            return;
-        }
-
-        const langData = translations[lang];
-
-        document.querySelectorAll('[data-i18n]').forEach((element) => {
-            const key = element.getAttribute('data-i18n');
-            const value = getNestedValue(langData, key);
-
-            if (value !== void 0) {
-                element.innerHTML = value;
+    function renderAttributes(element, locale) {
+        for (const pair of element.dataset.i18nAttr.split(';')) {
+            const [attribute, key] = pair.split(':').map((part) => part.trim());
+            if (!attribute || !key) {
+                continue;
             }
-        });
+            const value = getTranslation(locale, key);
+            if (value !== undefined) {
+                element.setAttribute(attribute, value);
+            }
+        }
+    }
 
-        document.querySelectorAll('[data-i18n-attr]').forEach((element) => {
-            const pairs = element.getAttribute('data-i18n-attr').split(';');
-
-            pairs.forEach((pair) => {
-                const [attr, key] = pair.split(':');
-
-                if (attr && key) {
-                    const value = getNestedValue(langData, key.trim());
-
-                    if (value !== void 0) {
-                        element.setAttribute(attr.trim(), value);
-                    }
-                }
-            });
-        });
-
-        document.documentElement.lang = lang;
-        document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
-        currentLang = lang;
-        try {
-            localStorage.setItem(STORAGE_KEY, lang);
-        } catch {
-            // Apply the current language even when storage is unavailable.
+    function renderTranslations(locale) {
+        for (const element of document.querySelectorAll('[data-i18n]')) {
+            const value = getTranslation(locale, element.dataset.i18n);
+            if (value !== undefined) {
+                renderText(element, value);
+            }
         }
 
-        const langText = toggle.querySelector('.lang-toggle-text');
-
-        if (langText) {
-            langText.textContent = lang;
+        for (const element of document.querySelectorAll('[data-i18n-attr]')) {
+            renderAttributes(element, locale);
         }
+    }
 
-        const pdfLink = document.querySelector('a[href*="Resume-"]');
+    function applyLanguage(language, locale) {
+        renderTranslations(locale);
+        html.lang = language;
+        html.dir = language === 'he' ? 'rtl' : 'ltr';
+        appliedLanguage = language;
 
+        select.value = language;
+        currentLabel.lang = language;
+        currentLabel.textContent = select.selectedOptions[0].textContent.trim();
+        for (const item of menuItems) {
+            item.setAttribute('aria-checked', String(item.value === language));
+        }
         if (pdfLink) {
-            const basePath = pdfLink.href.substring(0, pdfLink.href.lastIndexOf('/') + 1);
-            const baseName = pdfLink.href.substring(pdfLink.href.lastIndexOf('/') + 1).replace(/Resume-\w+\.pdf/, '');
-            pdfLink.href = `${basePath}${baseName}Resume-${lang}.pdf`;
+            pdfLink.setAttribute('href', `${pdfLink.dataset.resumePdfBase}-${language}.pdf`);
         }
     }
 
-    async function switchLanguage(lang) {
-        if (lang === currentLang) {
+    function savePreference(language) {
+        try {
+            localStorage.setItem(STORAGE_KEY, language);
+        } catch {
+            // Keep the applied language when storage is unavailable.
+        }
+    }
+
+    function finishSelection(language, fromPicker) {
+        if (language !== appliedLanguage) {
+            const locale = getOwnValue(catalog, language);
+            if (!locale || typeof locale !== 'object' || Array.isArray(locale)) {
+                catalog = null;
+                select.value = appliedLanguage;
+                status.textContent = fromPicker ? status.dataset.error : '';
+                return;
+            }
+            applyLanguage(language, locale);
+        }
+        if (fromPicker) {
+            savePreference(language);
+        }
+    }
+
+    async function selectLanguage(language, source) {
+        if (!menuItems.some((item) => item.value === language)) {
             return;
         }
 
-        if (!translations) {
-            await loadTranslations();
+        const selectionId = ++latestSelectionId;
+        const fromPicker = source === 'picker';
+        status.textContent = '';
+        if (fromPicker) {
+            select.value = language;
         }
-
-        if (translations?.[lang]) {
-            applyTranslations(lang);
+        if (language !== appliedLanguage && !catalog) {
+            pendingCatalogRequest ??= loadCatalog();
+            await pendingCatalogRequest;
+        }
+        if (selectionId === latestSelectionId) {
+            finishSelection(language, fromPicker);
         }
     }
 
-    function getNextLang() {
-        const index = LANGS.indexOf(currentLang);
-        return LANGS[(index + 1) % LANGS.length];
-    }
+    picker.addEventListener('pickerchange', (event) => selectLanguage(event.detail, 'picker'));
 
-    toggle.addEventListener('click', () => {
-        const next = getNextLang();
-        switchLanguage(next);
-    });
-
-    const savedLang = document.documentElement.getAttribute('data-pending-lang');
-
-    if (savedLang && LANGS.includes(savedLang) && savedLang !== DEFAULT_LANG) {
-        loadTranslations().then(() => {
-            if (translations?.[savedLang]) {
-                applyTranslations(savedLang);
-            }
-            revealPage();
-        });
-    } else {
-        revealPage();
-    }
+    const savedLanguage = html.getAttribute('data-pending-lang');
+    selectLanguage(savedLanguage ?? DEFAULT_LANG, 'startup').finally(() => html.setAttribute('data-lang-ready', ''));
 })();

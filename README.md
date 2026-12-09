@@ -8,8 +8,8 @@ in English, Russian, Ukrainian, and Hebrew. Hebrew uses a right-to-left layout.
 
 ## Features
 
-- Language switching with a saved browser preference.
-- An icon-only button cycling System, Light and Dark appearance, with saved preferences.
+- Direct language selection with a native picker below `30rem` and a dropdown at wider widths. The browser remembers the choice.
+- An icon-only appearance picker with direct System, Light and Dark choices and saved preferences.
 - Responsive resume layout and print styles.
 - PDF downloads in all four languages.
 - Interactive TOEFL score details and email copying.

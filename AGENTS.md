@@ -93,13 +93,14 @@ Translations use `{ en, ru, uk, he }` or a sole `{ default: 'shared value' }` ob
 Use camelCase translation namespaces for hyphenated component folders (`soft-skills` → `softSkills`).
 Pair initial English rendering (`{{t 'key'}}` or `.en` fields in loops) with `data-i18n`
 and `data-i18n-attr` for runtime updates. Preserve array-index key alignment.
-Build-time helpers return trusted HTML; runtime translations escape markup except `<br>`.
+Use `{{t key plain=true}}` for picker labels and attributes that need build-time escaping.
+Runtime translations use text nodes, explicit `<br>` elements and template-declared attributes.
 
 Keep these contracts synchronized across inline scripts, component JS and styles:
 
 | Contract | Meaning |
 | --- | --- |
-| `preferred-lang` localStorage | `en`, `ru`, `uk`, `he`; language toggle cycles in that order |
+| `preferred-lang` localStorage | `en`, `ru`, `uk`, `he`; the header picker selects a locale directly |
 | Root `lang` and `dir` | `he` uses `rtl`; `en`, `ru`, and `uk` use `ltr` |
 | `data-pending-lang` / `data-lang-ready` | pre-init to language-switcher handoff and page visibility |
 | `theme` localStorage / `data-theme` | persisted light/dark preference and CSS theme selector |
@@ -119,8 +120,8 @@ Run `tars run check-contrast` plus the production build after contrast-related c
 Read [docs/accessibility.md](docs/accessibility.md) for thresholds, coverage and verification limits.
 
 The pre-render `before-page-content/theme-switcher.html` applies the stored/system theme.
-Runtime logic lives in `header/reading-mode-toggle.js` and owns the native
-`[data-appearance-toggle]` (system/light/dark), optional storage, system changes, color-scheme,
+Runtime logic lives in `header/reading-mode-toggle.js` and owns the responsive
+`.appearance-picker` (System, Light, Dark), optional storage, system changes, color-scheme,
 theme-color metadata and temporary print appearance. Keep that state synchronized.
 
 ## Builder and style conventions

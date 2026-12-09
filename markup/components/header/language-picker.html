@@ -1,0 +1,28 @@
+<li class="header-links-item header-picker language-picker no-print only-js">
+    <div class="header-picker-compact">
+        <select class="header-picker-select" aria-label="{{t 'header.langAria' plain=true}}" data-i18n-attr="aria-label:header.langAria">
+            {{#each header.languageOptions}}
+            <option value="{{code}}" lang="{{code}}" dir="auto"{{#if isDefault}} selected{{/if}}>{{name}}</option>
+            {{/each}}
+        </select>
+        <span class="header-picker-face header-link" aria-hidden="true">
+            {{PhosphorIcon iconName="globe-simple" className="header-icon" iconWidth="24" iconHeight="24"}}
+        </span>
+    </div>
+    <button type="button" class="header-picker-trigger header-link" aria-label="{{t 'header.langAria' plain=true}}"
+            title="{{t 'header.langAria' plain=true}}" data-i18n-attr="aria-label:header.langAria;title:header.langAria"
+            aria-describedby="language-picker-current" aria-haspopup="menu" aria-expanded="false" aria-controls="language-picker-menu">
+        {{PhosphorIcon iconName="globe-simple" className="header-icon" iconWidth="24" iconHeight="24"}}
+    </button>
+    <span id="language-picker-current" class="header-picker-announcement" lang="en" dir="auto">{{#each header.languageOptions}}{{#if isDefault}}{{name}}{{/if}}{{/each}}</span>
+    <div id="language-picker-menu" class="header-picker-menu" role="menu"
+         aria-label="{{t 'header.langAria' plain=true}}" data-i18n-attr="aria-label:header.langAria" hidden>
+        {{#each header.languageOptions}}
+        <button type="button" class="header-picker-option" lang="{{code}}" role="menuitemradio" tabindex="-1"
+                value="{{code}}" aria-checked="{{#if isDefault}}true{{else}}false{{/if}}">
+            <bdi>{{name}}</bdi>
+            {{PhosphorIcon iconName="check" className="header-picker-check" iconWidth="16" iconHeight="16"}}
+        </button>
+        {{/each}}
+    </div>
+</li>

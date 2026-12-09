@@ -1,9 +1,12 @@
 (() => {
-    const toggle = document.querySelector('[data-appearance-toggle]');
-    if (!toggle) {
+    const picker = document.querySelector('.appearance-picker');
+    if (!picker) {
         return;
     }
 
+    const select = picker.querySelector('.header-picker-select');
+    const menuItems = [...picker.querySelectorAll('.header-picker-option')];
+    const states = picker.querySelectorAll('[data-appearance-state]');
     const html = document.documentElement;
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
     const themeColor = document.querySelector('meta[name="theme-color"]');
@@ -31,15 +34,24 @@
         if (themeColor) {
             themeColor.setAttribute('content', theme === 'dark' ? '#1c1917' : '#fffbeb');
         }
-
-        document.querySelectorAll('[data-appearance-state]').forEach((state) => {
-            state.hidden = state.getAttribute('data-appearance-state') !== preference;
-        });
     }
 
-    toggle.addEventListener('click', () => {
-        const preferences = ['system', 'light', 'dark'];
-        preference = preferences[(preferences.indexOf(preference) + 1) % preferences.length];
+    function syncPicker() {
+        select.value = preference;
+        for (const option of menuItems) {
+            option.setAttribute('aria-checked', String(option.value === preference));
+        }
+        for (const state of states) {
+            state.hidden = state.dataset.appearanceState !== preference;
+        }
+    }
+
+    picker.addEventListener('pickerchange', (event) => {
+        const requestedPreference = event.detail;
+        if (!menuItems.some((item) => item.value === requestedPreference)) {
+            return;
+        }
+        preference = requestedPreference;
         try {
             if (preference === 'system') {
                 localStorage.removeItem('theme');
@@ -50,6 +62,7 @@
             // Keep the selected appearance for this page even if it cannot be saved.
         }
         applyTheme();
+        syncPicker();
     });
 
     prefersDark.addEventListener('change', applyTheme);
@@ -62,4 +75,5 @@
         applyTheme();
     });
     applyTheme();
+    syncPicker();
 })();

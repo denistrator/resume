@@ -156,8 +156,11 @@ For interactive/style changes, serve output over HTTP and check:
 - Initial English render and fresh loads with saved Russian, Ukrainian, and Hebrew preferences.
 - Hebrew direction and mirrored layout at narrow and wide widths, including contact details,
   dates, keyboard focus, and the Hebrew print view.
-- Full language cycle, translated attributes/title, root `lang` and PDF link suffixes.
-- System/Light/Dark appearance selection, persisted explicit choices and live system preference behavior.
+- Direct selection of all four languages, translated attributes and title, root `lang` and `dir`,
+  and PDF link suffixes. At `30rem`, verify focus transfer between the native select and the wide
+  menu. Test the menu by keyboard and pointer in both text directions and themes.
+- Direct System/Light/Dark selection with the native select and desktop menu, including
+  checked states, focus handoff, persisted choices and live system preference behavior.
 - AAA text contrast and focus indicator area/visibility in both themes and hover/selected/feedback states;
   see [accessibility policy](accessibility.md) for exact text, non-text and focus thresholds.
 - Desktop and narrow layouts, including both sides of the 768px panel and 1024px sidebar
@@ -165,6 +168,28 @@ For interactive/style changes, serve output over HTTP and check:
 - Keyboard navigation, skip link, tooltip Enter/Space/Escape and outside-click closing.
 - Email copying in an environment where the Clipboard API is available.
 - Network failures for `translations.json` and console errors where relevant.
+
+### Header picker regression checks
+
+- At 479px and 480px with the default browser font size, verify that each picker has
+  one visible control. Open each menu with Enter, Space and arrow keys. Check arrow
+  navigation, Home/End, Escape, Tab/Shift+Tab, outside dismissal and one open menu at a
+  time. Resize with focus inside and outside the picker. Check names and current-choice
+  descriptions in all four languages, including Hebrew RTL, enlarged text and print.
+- Delay the catalog and choose another language before the response arrives. Include
+  choosing the applied language to cancel a pending choice. Check failed and stalled
+  requests, retry, blocked storage and explicit preference persistence after startup
+  falls back. Verify visible error feedback and the PDF link at both `/` and `/resume/`.
+- In a disposable build, reorder the options and verify that English and System
+  remain the defaults. Test a missing translation, punctuation in a localized
+  attribute, supported line breaks and other markup displayed literally. Check that
+  the initially rendered picker labels match their values after switching back to English.
+- When profiling, compare the first catalog load and repeated cached selections on the
+  same build mode and browser. Record request count, scripting time and layout separately.
+  Check menu opening and resizing with the menu open in both text directions.
+
+Record physical-device native picker and spoken screen-reader checks separately from
+Chromium and WebKit automation.
 
 After publishing a content change, check the GitHub Pages site and Cloudflare mirror against the
 reviewed build. Compare the localized content, metadata, discovery files, and each PDF download.
@@ -228,7 +253,7 @@ uses the optional AI review. See [ResumeATS](https://resumeats.io/) and its
 | BrowserSync never starts | Use `--lr`; check port override and port 3004 availability |
 | Translation JSON changes but initial English HTML stays old in watch mode | Handlebars helper caches JSON; restart the dev process or use a fresh one-shot build |
 | `[missing: ...]` / `[missing lang: ...]` in HTML | Data root/schema, key casing and translation-task ordering |
-| Page remains hidden | Check the `.js` visibility rule and five-second inline fallback in language-pre-init; storage errors should reveal immediately, while pending non-English startup reveals after the timer |
+| Page remains hidden | Check the `.js` visibility rule and five-second inline fallback in language-pre-init. Storage errors reveal immediately, and the translation request also times out after five seconds. |
 | Translation differs after switching | Runtime escapes HTML except `<br>`; initial `SafeString`/triple-brace rendering differs |
 | Public-repository check reports old content | It reads indexed blobs, not unstaged edits; inspect staging intentionally |
 | Successful command but missing output | Look for swallowed task errors and inspect artifacts directly |

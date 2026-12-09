@@ -69,7 +69,7 @@ const handlebarsHelpers = {
         return new Handlebars.SafeString(svg.replace('<svg ', `<svg ${attributes} `));
     },
 
-    t(key) {
+    t(key, options) {
         if (!key || typeof key !== 'string') {
             return '';
         }
@@ -88,7 +88,7 @@ const handlebarsHelpers = {
             return new Handlebars.SafeString(`[missing: ${key}]`);
         }
 
-        return new Handlebars.SafeString(value);
+        return options.hash.plain ? value : new Handlebars.SafeString(value);
     },
 
     langCode() {

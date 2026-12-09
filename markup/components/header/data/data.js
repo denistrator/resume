@@ -10,6 +10,12 @@ const data = {
             telegram: 'https://t.me/denistrator'
         },
         pdfBaseName: 'Belevtsov Denis - Resume',
+        languageOptions: [
+            { code: 'en', name: 'English', isDefault: true },
+            { code: 'ru', name: 'Русский' },
+            { code: 'uk', name: 'Українська' },
+            { code: 'he', name: 'עברית' }
+        ],
         name: {
             en: 'Denis',
             ru: 'Денис',
@@ -181,29 +187,22 @@ const data = {
             uk: 'Темне',
             he: 'כהה'
         },
-        appearanceNextLight: {
-            en: 'Switch to Light.',
-            ru: 'Переключить на светлое.',
-            uk: 'Перемкнути на світле.',
-            he: 'מעבר למצב בהיר.'
-        },
-        appearanceNextDark: {
-            en: 'Switch to Dark.',
-            ru: 'Переключить на тёмное.',
-            uk: 'Перемкнути на темне.',
-            he: 'מעבר למצב כהה.'
-        },
-        appearanceNextSystem: {
-            en: 'Switch to System.',
-            ru: 'Переключить на системное.',
-            uk: 'Перемкнути на системне.',
-            he: 'מעבר למראה לפי הגדרות המערכת.'
-        },
+        appearanceOptions: [
+            { code: 'system', label: 'header.appearanceSystem', icon: 'desktop', isDefault: true },
+            { code: 'light', label: 'header.appearanceLight', icon: 'sun' },
+            { code: 'dark', label: 'header.appearanceDark', icon: 'moon' }
+        ],
         langAria: {
             en: 'Switch language',
             ru: 'Переключить язык',
             uk: 'Перемкнути мову',
             he: 'החלפת שפה'
+        },
+        langLoadError: {
+            en: 'Could not load the selected language. Try again.',
+            ru: 'Не удалось загрузить выбранный язык. Попробуйте ещё раз.',
+            uk: 'Не вдалося завантажити вибрану мову. Спробуйте ще раз.',
+            he: 'לא ניתן לטעון את השפה שנבחרה. נסו שוב.'
         }
     }
 };
