@@ -41,13 +41,13 @@ const data = {
             en: 'Full-Stack Developer with 10+ years of commercial web development and 10+ years of Magento development. I specialize in Magento 2 and Hyvä, building storefronts, PHP modules, and REST API integrations. Delivered 20+ Magento 2 storefronts and built a shared theme library adopted by 12 stores. Built React interfaces for clients and independent applications with React, Next.js, and Vue.js.',
             ru: 'Full-stack разработчик с 10+ годами коммерческой веб-разработки и 10+ годами разработки на Magento. Специализируюсь на Magento 2 и Hyvä: разрабатываю фронтенд интернет-магазинов, PHP-модули и интеграции через REST API. Реализовал фронтенд для 20+ магазинов на Magento 2 и создал общую библиотеку тем, которую используют 12 магазинов. Создавал интерфейсы на React для клиентов и независимые приложения на React, Next.js и Vue.js.',
             uk: 'Full-stack розробник із 10+ роками комерційної веброзробки та 10+ роками розробки на Magento. Спеціалізуюся на Magento 2 та Hyvä: розробляю фронтенд інтернет-магазинів, PHP-модулі й інтеграції через REST API. Реалізував фронтенд для 20+ магазинів на Magento 2 і створив спільну бібліотеку тем, яку використовують 12 магазинів. Створював інтерфейси на React для клієнтів і незалежні застосунки на React, Next.js і Vue.js.',
-            he: 'מפתח Full-Stack עם לפחות 10 שנות ניסיון בפיתוח אתרים מסחרי ולפחות 10 שנות ניסיון בפיתוח על גבי Magento. אני מתמחה ב־Magento\u00a02 וב־Hyvä ומפתח ממשקים לחנויות מקוונות, מודולים ב־PHP ואינטגרציות באמצעות REST API. פיתחתי ממשקים ליותר מ־20 חנויות על גבי Magento\u00a02 ובניתי ספריית ערכות עיצוב משותפת ש־12 חנויות אימצו. בניתי ממשקים ב־React עבור לקוחות ויישומים עצמאיים ב־React, Next.js ו־Vue.js.'
+            he: 'מפתח Full-Stack עם 10 שנות ניסיון לפחות בפיתוח מערכות ווב מסחריות ו־10 שנות ניסיון לפחות בפיתוח ב־Magento. אני מתמחה ב־Magento\u00a02 וב־Hyvä, מפתח ממשקי חנויות ומודולי PHP ומשלב שירותים באמצעות REST API. פיתחתי ממשקים ל־20 חנויות Magento\u00a02 לפחות ובניתי ספרייה משותפת של ערכות עיצוב שמשמשת 12 חנויות. ללקוחות פיתחתי ממשקים ב־React, ובפרויקטים עצמאיים בניתי יישומים ב־React, ב־Next.js וב־Vue.js.'
         },
         locationText: {
             en: 'Remote, Odesa, Ukraine',
             ru: 'Удалённо, Одесса, Украина',
             uk: 'Віддалено, Одеса, Україна',
-            he: 'עבודה מרחוק, אודסה, אוקראינה'
+            he: 'אודסה, אוקראינה · עבודה מרחוק'
         },
         skipToContent: {
             en: 'Skip to main content',
@@ -161,7 +161,7 @@ const data = {
             en: 'Download this resume in PDF',
             ru: 'Загрузить PDF версию этого резюме',
             uk: 'Завантажити PDF версію цього резюме',
-            he: 'הורדת קורות החיים האלה בפורמט PDF'
+            he: 'הורדת קורות החיים כקובץ PDF'
         },
         appearanceLabel: {
             en: 'Appearance',

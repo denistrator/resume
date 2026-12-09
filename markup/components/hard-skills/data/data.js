@@ -15,7 +15,7 @@ const data = {
                             en: 'Magento 2 themes and custom modules',
                             ru: 'Темы и собственные модули Magento 2',
                             uk: 'Теми й власні модулі Magento 2',
-                            he: 'ערכות עיצוב ומודולים מותאמים אישית ל-Magento\u00a02'
+                            he: 'ערכות עיצוב ומודולים מותאמים אישית ל־Magento\u00a02'
                         }
                     ],
                     [
@@ -23,7 +23,7 @@ const data = {
                             en: 'Dependency injection (DI), plugins, ViewModels',
                             ru: 'Внедрение зависимостей (DI), плагины, ViewModels',
                             uk: 'Впровадження залежностей (DI), плагіни, ViewModels',
-                            he: 'הזרקת תלויות (DI), תוספים, ViewModels'
+                            he: 'הזרקת תלויות (DI), מנגנון ה־Plugins ו־ViewModels'
                         }
                     ],
                     [
@@ -31,7 +31,7 @@ const data = {
                             en: 'XML layouts, theme inheritance and fallback',
                             ru: 'XML-макеты, наследование тем и механизм fallback',
                             uk: 'XML-макети, успадкування тем і механізм fallback',
-                            he: 'פריסות XML, הורשת ערכות עיצוב ומנגנון fallback'
+                            he: 'פריסות XML, ירושה בין ערכות עיצוב ומנגנון fallback'
                         }
                     ],
                     [{ default: 'Magento UI library' }, { default: 'Blank' }, { default: 'Luma' }],
@@ -48,7 +48,7 @@ const data = {
                             en: 'Checkout customization and extension integration',
                             ru: 'Доработка чекаута и интеграция расширений',
                             uk: 'Доопрацювання чекауту та інтеграція розширень',
-                            he: 'התאמת תהליך השלמת ההזמנה ושילוב הרחבות'
+                            he: 'התאמת תהליכי קופה ושילוב הרחבות'
                         }
                     ],
                     [{ default: 'Mirasvit' }, { default: 'Amasty' }, { default: 'Ubertheme' }],
@@ -58,7 +58,7 @@ const data = {
                             en: 'JavaScript mixins',
                             ru: 'Миксины JavaScript',
                             uk: 'Міксини JavaScript',
-                            he: 'מיקסינים ב-JavaScript'
+                            he: 'מיקסינים ב־JavaScript'
                         }
                     ]
                 ]
@@ -72,7 +72,7 @@ const data = {
                             en: 'Compatibility modules and Luma-to-Hyvä migrations',
                             ru: 'Модули совместимости и переход с Luma на Hyvä',
                             uk: 'Модулі сумісності й перехід із Luma на Hyvä',
-                            he: 'מודולי תאימות ומעבר מ-Luma ל-Hyvä'
+                            he: 'מודולי תאימות ומעבר מ־Luma ל־Hyvä'
                         }
                     ],
                     [{ default: 'Alpine.js' }, { default: 'Tailwind CSS' }, { default: 'Magewire' }]
@@ -147,7 +147,7 @@ const data = {
                             en: 'Rendering optimization and legacy frontend refactoring',
                             ru: 'Оптимизация отрисовки и рефакторинг устаревшего фронтенда',
                             uk: 'Оптимізація відображення сторінок і рефакторинг застарілого фронтенду',
-                            he: 'אופטימיזציה של הרינדור ורפקטורינג של קוד צד לקוח מיושן'
+                            he: 'שיפור ביצועי הרינדור וארגון מחדש של קוד ותיק בצד הלקוח'
                         }
                     ]
                 ]

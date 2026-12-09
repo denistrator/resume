@@ -10,7 +10,7 @@ const data = {
             en: 'Open to Magento development opportunities',
             ru: 'Рассматриваю предложения о работе с Magento',
             uk: 'Розглядаю пропозиції роботи з Magento',
-            he: 'פתוח להצעות עבודה בפיתוח על גבי Magento'
+            he: 'פתוח להצעות לתפקידי פיתוח ב־Magento'
         }
     }
 };
