@@ -85,3 +85,19 @@ languages. The five absent paths are `employment.items.0.startDate`,
 `employment.items.2.startDate` and `employment.items.2.endDate`; they are the scalar-date hooks
 described above. No interactive browser or print verification was performed for this
 documentation-only change.
+
+## Google Analytics
+
+The resume uses one GA4 Web stream on both production hosts. The tag loads
+automatically after page load during browser idle time. The main JavaScript
+bundle includes the loader from `markup/components/footer/analytics.js`. A visit
+can end before the tag loads. Page views use the actual host and path without
+query parameters or fragments. Local builds, preview deployments and 404 pages
+load no tag.
+
+Keep Enhanced measurement off in the GA4 stream for this page-view-only setup.
+After a release, verify one `page_view` per page load on each host in Tag
+Assistant and GA4 Realtime. In Explore, compare **Views** by **Hostname**. The
+[Lighthouse release gate](development.md#lighthouse-release-gate) covers the
+artifact on loopback. Use the [analytics rollout plan](superpowers/plans/2026-12-05-ga4-analytics.md)
+to measure performance with collection enabled before rollout.

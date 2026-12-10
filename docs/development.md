@@ -69,6 +69,8 @@ The generator reports missing or empty translations by locale and key before wri
 It checks both `data-i18n` content and `data-i18n-attr` attributes in the built page across all four locales.
 Source PDFs provide development download links. Production replaces their staged copies.
 Check the exported layout, text extraction, links, and localized content when changing print styles.
+For Hebrew, check that every PDF page contains selectable Hebrew text and that
+text and clickable contact links stay within the printed page bounds.
 
 PDF text extraction and reading-order checks provide local ATS evidence. External ATS ingestion
 requires testing with the service in question.
@@ -154,8 +156,9 @@ markers and unexpanded TARS/Handlebars tokens. Check all four PDF downloads are 
 For interactive/style changes, serve output over HTTP and check:
 
 - Initial English render and fresh loads with saved Russian, Ukrainian, and Hebrew preferences.
-- Hebrew direction and mirrored layout at narrow and wide widths, including contact details,
-  dates, keyboard focus, and the Hebrew print view.
+- Hebrew direction and mirrored layout at 320px, 390px, and a desktop width such as
+  1280px. Check contact details, dates, keyboard focus, disclosure controls, and the
+  Hebrew print view. Confirm that switching back to another locale restores LTR.
 - Direct selection of all four languages, translated attributes and title, root `lang` and `dir`,
   and PDF link suffixes. At `30rem`, verify focus transfer between the native select and the wide
   menu. Test the menu by keyboard and pointer in both text directions and themes.

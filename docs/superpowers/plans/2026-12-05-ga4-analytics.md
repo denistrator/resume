@@ -2,14 +2,15 @@
 
 **Goal** — Measure resume page views across GitHub Pages and Cloudflare Pages and compare traffic by hostname.
 
-**Architecture** — Use one GA4 property and one web data stream with the existing shared deployment artifact. Load the Google tag asynchronously after `window.load` during browser idle time, once analytics collection is allowed. GA4 records the hostname visitors open, while both deployments continue to declare the GitHub Pages URL as canonical.
+**Architecture** — Use one GA4 property and one web data stream with the existing shared deployment artifact. Load the Google tag asynchronously after `window.load` during browser idle time. GA4 records the hostname visitors open, while both deployments continue to declare the GitHub Pages URL as canonical.
 
 **Tech stack** — GA4, Google tag (`gtag.js`), Handlebars, TARS, and GitHub Actions.
 
 ## 1. Set up the GA4 stream
 
-- [ ] In GA4, create a web data stream with `https://denistrator.github.io/resume/` as the website URL. Copy its `G-…` measurement ID from **Admin → Data streams → Web**. Use the same ID on both hosts. [GA4 setup guide](https://support.google.com/analytics/answer/14183469?hl=en)
-- [ ] Start with page views. Turn off enhanced measurement for this first version to avoid collecting additional interactions. Confirm the site's consent and privacy requirements before enabling collection. If opt-in is required, load the Google tag only after consent. On withdrawal, persist the denied decision and set `window['ga-disable-' + measurementId] = true` for the current page. Clear that flag if the visitor grants consent again. Verify that declining or withdrawing consent stops collection. [Google tag privacy settings](https://developers.google.com/tag-platform/security/guides/privacy)
+- [x] In GA4, create a web data stream with `https://denistrator.github.io/resume/` as the website URL. Copy its `G-…` measurement ID from **Admin → Data streams → Web**. Use the same ID on both hosts. [GA4 setup guide](https://support.google.com/analytics/answer/14183469?hl=en)
+- [ ] Confirm Enhanced measurement is off in GA4 Admin before rollout to avoid
+  additional tracking such as outbound clicks and browser-history page views.
 
 ## 2. Capture a performance baseline
 
@@ -17,58 +18,13 @@
 
 ## 3. Add a deferred loader to the resume
 
-- [ ] Add the following inline loader near `</body>` in `markup/pages/index.html`. Keep it scoped to the resume and allowlist both production origins and paths so local, preview, and 404 pages send no traffic. Replace `G-XXXXXXXXXX` with the stream's measurement ID. In the snippet, `canCollect` is a function that returns the current consent decision. Pass `() => true` only if step 1 establishes that no opt-in is required. Otherwise, call `scheduleAnalytics` from the consent flow when consent is already stored or newly granted, reading the current decision each time `canCollect()` runs.
-
-  ```html
-  <script>
-      let analyticsStarted = false;
-
-      function scheduleAnalytics(canCollect) {
-          const productionPages = [
-              'https://denistrator.github.io/resume/',
-              'https://resume-56q.pages.dev/',
-          ];
-          if (!productionPages.includes(location.origin + location.pathname) || !canCollect()) {
-              return;
-          }
-
-          function loadAnalytics() {
-              if (analyticsStarted || !canCollect()) {
-                  return;
-              }
-              analyticsStarted = true;
-
-              const measurementId = 'G-XXXXXXXXXX';
-              window.dataLayer = window.dataLayer || [];
-              function gtag() { window.dataLayer.push(arguments); }
-              gtag('js', new Date());
-              gtag('config', measurementId);
-
-              const script = document.createElement('script');
-              script.async = true;
-              script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
-              document.head.appendChild(script);
-          }
-
-          function queueAnalytics() {
-              if (typeof window.requestIdleCallback === 'function') {
-                  window.requestIdleCallback(loadAnalytics);
-              } else {
-                  window.setTimeout(loadAnalytics, 1000);
-              }
-          }
-
-          if (document.readyState === 'complete') {
-              queueAnalytics();
-          } else {
-              window.addEventListener('load', queueAnalytics, { once: true });
-          }
-      }
-  </script>
-  ```
-
-- [ ] Use only `gtag.js` and its default `page_view`. Keep Google resource hints and extra tags out of the page. Delayed loading can miss very short visits, especially on busy devices. [Third-party JavaScript loading guidance](https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript)
-- [ ] Run `tars build --min` and review the task log. Inspect `builds/index.html` for one loader and one GA4 configuration call. Confirm the canonical still points to GitHub Pages and `builds/404.html` contains no GA4 tag. The workflow in `.github/workflows/deploy.yml` already publishes `builds/` to both hosts.
+- [x] Load GA4 automatically from `markup/components/footer/analytics.js` after
+  the page load and browser idle. The allowlist matches both production resume
+  URLs. Disable Google signals and advertising personalization. The tag sends
+  the default page view, with the actual origin and path as its location.
+- [x] Build with the existing deployment workflow. The 404 page, local builds and
+  preview origins send no analytics. Both production hosts keep the GitHub Pages
+  canonical URL.
 
 ## 4. Verify performance and collection
 
