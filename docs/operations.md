@@ -85,3 +85,41 @@ languages. The five absent paths are `employment.items.0.startDate`,
 `employment.items.2.startDate` and `employment.items.2.endDate`; they are the scalar-date hooks
 described above. No interactive browser or print verification was performed for this
 documentation-only change.
+
+## Google Analytics
+
+Both production hosts use the **Resume website** Web stream in one GA4 property.
+The stream URL is `https://denistrator.github.io/resume/`. Find the measurement ID
+under **Admin → Data streams → Resume website**. The main bundle includes the
+loader from `markup/components/footer/analytics.js`. It loads the Google tag
+after page load during browser idle on the two exact production resume URLs.
+Short visits can end before the tag loads. The loader uses the actual origin and
+path as the page location and disables Google signals and ad personalization.
+Local builds, preview deployments and 404 pages load no tag.
+[GA4 setup guide](https://support.google.com/analytics/answer/14183469?hl=en)
+
+In the stream's **Enhanced measurement** settings, Page views, Scrolls, Outbound
+clicks and File downloads are enabled. Site search, Form interactions and Video
+engagement are off. **Page views → Show advanced settings → Page changes based
+on browser history events** is off.
+
+After changing the loader or stream, connect Tag Assistant to each production
+resume URL separately. Verify one `page_view` per load, the same measurement ID,
+and the expected hostname in the page location. Check that GA4 receives the
+events in Realtime. For processed totals by host, open **Explore → Free form**.
+Import **Hostname** (**Имя хоста**) under **Variables → Dimensions** and add it
+to **Rows**. Import **Views** under **Metrics** and add it to **Values**. Choose
+a date range with visits to both hosts. Add a **Page location** filter if the
+stream later covers more pages.
+[Tag verification](https://developers.google.com/analytics/devguides/collection/ga4/troubleshoot) ·
+[GA4 Explore guide](https://support.google.com/analytics/answer/7579450)
+
+The [Lighthouse release gate](development.md#lighthouse-release-gate) runs on
+loopback, where the Google tag stays inactive. When changing analytics, compare
+production Chrome Performance traces with Google requests allowed and blocked.
+Record through deferred tag execution, check for analytics-related long tasks,
+and verify language switching, theme switching and PDF links with the tag blocked.
+
+The rollout was verified in December 2026. Tag Assistant showed a page view
+from each production host, the processed exploration showed both hostnames
+separately, and Denis confirmed the live performance check passed.

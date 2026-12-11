@@ -1,9 +1,5 @@
 # Backlog
 
-## Analytics
-
-- [ ] Set up GA4 page views for the GitHub Pages resume and Cloudflare Pages mirror. Use one web data stream, compare traffic by hostname, and load analytics after the page load. Verify performance against a mobile baseline on both hosts. [Implementation plan](docs/superpowers/plans/2026-12-05-ga4-analytics.md)
-
 ## Accessibility
 
 - [ ] Revisit the full [Apple HIG remediation plan](docs/superpowers/plans/2026-10-26-apple-hig-remediation.md) against the current build. Verify each finding, reconcile it with later design and accessibility decisions, and record the remaining work.
